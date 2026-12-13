@@ -63,22 +63,7 @@
     <menuitem id="menu_prof_resumes" name="Résumés IA" action="action_ensiasd_resume" parent="menu_prof_ia" sequence="2"/>
 
     <!-- ========================================================== ÉTUDIANT -->
-    <menuitem id="menu_ensiasd_etudiant"
-              name="Espace Étudiant"
-              sequence="30"
-              groups="group_ensiasd_etudiant"
-              parent="menu_ensiasd_root"/>
-
-    <menuitem id="menu_etu_mon_espace" name="Mon espace" parent="menu_ensiasd_etudiant" sequence="1"/>
-    <menuitem id="menu_etu_ma_filiere" name="Ma filière et mes modules" action="action_ensiasd_filiere" parent="menu_etu_mon_espace" sequence="1"/>
-    <menuitem id="menu_etu_mon_edt" name="Mon emploi du temps" action="action_ensiasd_seance" parent="menu_etu_mon_espace" sequence="2"/>
-
-    <menuitem id="menu_etu_calendriers" name="Calendriers" parent="menu_ensiasd_etudiant" sequence="2"/>
-    <menuitem id="menu_etu_controles" name="Mes contrôles" action="action_ensiasd_controle" parent="menu_etu_calendriers" sequence="1"/>
-    <menuitem id="menu_etu_examens" name="Mes examens" action="action_ensiasd_examen" parent="menu_etu_calendriers" sequence="2"/>
-    <menuitem id="menu_etu_notes" name="Mes notes" action="action_ensiasd_note" parent="menu_etu_calendriers" sequence="3"/>
-
-    <menuitem id="menu_etu_contenus" name="Contenus" parent="menu_ensiasd_etudiant" sequence="3"/>
-    <menuitem id="menu_etu_supports" name="Supports de cours" action="action_ensiasd_support" parent="menu_etu_contenus" sequence="1"/>
-    <menuitem id="menu_etu_resumes" name="Résumés IA" action="action_ensiasd_resume_etudiant" parent="menu_etu_contenus" sequence="2"/>
+    <!-- Correctif A-11 (audit V2) : l'étudiant est un utilisateur PORTAL.
+         Son espace n'est plus un menu de back-office mais le portail /my
+         (contrôleur ensiasd_portal), accessible après connexion. -->
 </odoo>

@@ -5,16 +5,19 @@
         <field name="name">ensiasd.controle.list</field>
         <field name="model">ensiasd.controle</field>
         <field name="arch" type="xml">
-            <list>
+            <list decoration-muted="state == 'annule'">
                 <field name="name"/>
                 <field name="module_id"/>
                 <field name="filiere_id"/>
-                <field name="date_eval"/>
+                <field name="date_activite"/>
                 <field name="heure_debut" widget="float_time"/>
                 <field name="duree_heures"/>
+                <field name="session"/>
                 <field name="professeur_id"/>
-                <field name="surveillant_ids" widget="many2many_tags"/>
+                <field name="surveillant_ids" widget="many2many_tags" optional="show"/>
                 <field name="salle"/>
+                <field name="state" widget="badge" decoration-success="state == 'planifie'"
+                       decoration-danger="state == 'annule'"/>
             </list>
         </field>
     </record>
@@ -23,7 +26,17 @@
         <field name="model">ensiasd.controle</field>
         <field name="arch" type="xml">
             <form string="Contrôle">
+                <header>
+                    <button name="action_annuler" type="object" string="Annuler l'évaluation"
+                            invisible="state != 'planifie'" confirm="L'événement d'agenda et les surveillances associées seront supprimés. Continuer ?"/>
+                    <button name="action_replanifier" type="object" class="btn-primary" string="Replanifier"
+                            invisible="state != 'annule'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="planifie"/>
+                </header>
                 <sheet>
+                    <div class="alert alert-warning" role="alert" invisible="state != 'annule'">
+                        Évaluation annulée : le créneau est libéré, l'événement d'agenda et les surveillances ont été supprimés.
+                    </div>
                     <group>
                         <group>
                             <field name="name"/>
@@ -32,10 +45,12 @@
                             <field name="professeur_id"/>
                         </group>
                         <group>
-                            <field name="date_eval"/>
+                            <field name="date_activite"/>
                             <field name="heure_debut" widget="float_time"/>
                             <field name="duree_heures"/>
+                            <field name="heure_fin" widget="float_time"/>
                             <field name="salle"/>
+                            <field name="session"/>
                             <field name="annee_id"/>
                         </group>
                     </group>
@@ -43,6 +58,10 @@
                         <field name="surveillant_ids" widget="many2many_tags"/>
                     </group>
                 </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="message_ids"/>
+                </div>
             </form>
         </field>
     </record>
@@ -51,10 +70,12 @@
         <field name="model">ensiasd.controle</field>
         <field name="arch" type="xml">
             <calendar date_start="calendrier_start" date_stop="calendrier_stop"
-                      mode="month" string="Calendrier des contrôles">
+                      mode="month" string="Calendrier des contrôles" color="session">
                 <field name="module_id"/>
                 <field name="filiere_id"/>
                 <field name="salle"/>
+                <field name="session"/>
+                <field name="state"/>
             </calendar>
         </field>
     </record>
@@ -69,16 +90,19 @@
         <field name="name">ensiasd.examen.list</field>
         <field name="model">ensiasd.examen</field>
         <field name="arch" type="xml">
-            <list>
+            <list decoration-muted="state == 'annule'">
                 <field name="name"/>
                 <field name="module_id"/>
                 <field name="filiere_id"/>
-                <field name="date_eval"/>
+                <field name="date_activite"/>
                 <field name="heure_debut" widget="float_time"/>
                 <field name="duree_heures"/>
+                <field name="session"/>
                 <field name="professeur_id"/>
-                <field name="surveillant_ids" widget="many2many_tags"/>
+                <field name="surveillant_ids" widget="many2many_tags" optional="show"/>
                 <field name="salle"/>
+                <field name="state" widget="badge" decoration-success="state == 'planifie'"
+                       decoration-danger="state == 'annule'"/>
             </list>
         </field>
     </record>
@@ -87,7 +111,17 @@
         <field name="model">ensiasd.examen</field>
         <field name="arch" type="xml">
             <form string="Examen">
+                <header>
+                    <button name="action_annuler" type="object" string="Annuler l'évaluation"
+                            invisible="state != 'planifie'" confirm="L'événement d'agenda et les surveillances associées seront supprimés. Continuer ?"/>
+                    <button name="action_replanifier" type="object" class="btn-primary" string="Replanifier"
+                            invisible="state != 'annule'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="planifie"/>
+                </header>
                 <sheet>
+                    <div class="alert alert-warning" role="alert" invisible="state != 'annule'">
+                        Évaluation annulée : le créneau est libéré, l'événement d'agenda et les surveillances ont été supprimés.
+                    </div>
                     <group>
                         <group>
                             <field name="name"/>
@@ -96,10 +130,12 @@
                             <field name="professeur_id"/>
                         </group>
                         <group>
-                            <field name="date_eval"/>
+                            <field name="date_activite"/>
                             <field name="heure_debut" widget="float_time"/>
                             <field name="duree_heures"/>
+                            <field name="heure_fin" widget="float_time"/>
                             <field name="salle"/>
+                            <field name="session"/>
                             <field name="annee_id"/>
                         </group>
                     </group>
@@ -107,6 +143,10 @@
                         <field name="surveillant_ids" widget="many2many_tags"/>
                     </group>
                 </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="message_ids"/>
+                </div>
             </form>
         </field>
     </record>
@@ -115,10 +155,12 @@
         <field name="model">ensiasd.examen</field>
         <field name="arch" type="xml">
             <calendar date_start="calendrier_start" date_stop="calendrier_stop"
-                      mode="month" string="Calendrier des examens">
+                      mode="month" string="Calendrier des examens" color="session">
                 <field name="module_id"/>
                 <field name="filiere_id"/>
                 <field name="salle"/>
+                <field name="session"/>
+                <field name="state"/>
             </calendar>
         </field>
     </record>

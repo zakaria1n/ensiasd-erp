@@ -1,9 +1,35 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <data noupdate="1">
+        <!-- Année universitaire de la simulation (chronologie cohérente avec les
+             données 2026-2027, correctif A-05 de l'audit V2) -->
         <record id="annee_2026_2027" model="ensiasd.annee">
             <field name="name">2026-2027</field>
+            <field name="date_debut">2026-09-01</field>
+            <field name="date_fin">2027-06-30</field>
             <field name="est_courante" eval="True"/>
+        </record>
+
+        <!-- Identité officielle de l'établissement (correctif A-01) :
+             ensiasd.uiz.ac.ma — Université Ibn Zohr -->
+        <record id="base.main_company" model="res.company">
+            <field name="name">ENSIASD Taroudant</field>
+            <field name="street">Université Ibn Zohr</field>
+            <field name="city">Taroudant</field>
+            <field name="country_id" ref="base.ma"/>
+            <field name="email">contact@ensiasd.uiz.ac.ma</field>
+        </record>
+        <record id="base.main_partner" model="res.partner">
+            <field name="name">ENSIASD — École Nationale Supérieure de l'Intelligence Artificielle et Sciences des Données de Taroudant</field>
+            <field name="street">Université Ibn Zohr</field>
+            <field name="city">Taroudant</field>
+            <field name="country_id" ref="base.ma"/>
+            <field name="email">contact@ensiasd.uiz.ac.ma</field>
+        </record>
+
+        <!-- L'administration Odoo porte le profil scolarité (calculs RG-19...) -->
+        <record id="base.user_admin" model="res.users">
+            <field name="group_ids" eval="[(4, ref('group_ensiasd_admin'))]"/>
         </record>
 
         <record id="param_poids_controle" model="ir.config_parameter">
@@ -16,7 +42,29 @@
         </record>
         <record id="param_modele_ia" model="ir.config_parameter">
             <field name="key">ensiasd_school.ai_model</field>
-            <field name="value">glm-4.7</field>
+            <field name="value">mistralai/mistral-large-4-1t-a52b</field>
+        </record>
+
+        <!-- Catégories de contacts (module Contacts) : le statut de la personne
+             reste visible dans l'annuaire standard. -->
+        <record id="partner_category_etudiant" model="res.partner.category">
+            <field name="name">Étudiants ENSIASD</field>
+        </record>
+        <record id="partner_category_professeur" model="res.partner.category">
+            <field name="name">Professeurs ENSIASD</field>
+        </record>
+
+        <!-- IA asynchrone : la file d'attente est traitée par cette tâche,
+             réveillée immédiatement par ir.cron._trigger() à chaque demande. -->
+        <record id="ir_cron_generer_resumes" model="ir.cron">
+            <field name="name">IA : générer les résumés de cours en attente</field>
+            <field name="model_id" ref="model_ensiasd_resume_ia"/>
+            <field name="state">code</field>
+            <field name="code">model._traiter_attente()</field>
+            <field name="interval_number">5</field>
+            <field name="interval_type">minutes</field>
+            <field name="user_id" ref="base.user_admin"/>
+            <field name="active">True</field>
         </record>
     </data>
 </odoo>

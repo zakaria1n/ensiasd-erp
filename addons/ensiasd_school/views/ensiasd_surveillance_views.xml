@@ -6,9 +6,8 @@
         <field name="arch" type="xml">
             <list>
                 <field name="name"/>
-                <field name="eval_type"/>
                 <field name="module_id"/>
-                <field name="date_eval"/>
+                <field name="date_activite"/>
                 <field name="heure_debut" widget="float_time"/>
                 <field name="heure_fin" widget="float_time"/>
                 <field name="professeur_id"/>
@@ -25,13 +24,12 @@
                     <group>
                         <group>
                             <field name="professeur_id"/>
-                            <field name="eval_type"/>
-                            <field name="controle_id" invisible="eval_type != 'controle'"/>
-                            <field name="examen_id" invisible="eval_type != 'examen'"/>
+                            <field name="controle_id"/>
+                            <field name="examen_id"/>
                         </group>
                         <group>
                             <field name="module_id"/>
-                            <field name="date_eval"/>
+                            <field name="date_activite"/>
                             <field name="heure_debut" widget="float_time"/>
                             <field name="heure_fin" widget="float_time"/>
                             <field name="salle"/>
@@ -55,7 +53,7 @@
             <search>
                 <field name="professeur_id"/>
                 <field name="module_id"/>
-                <filter name="groupe_date" string="Date" context="{'group_by': 'date_eval'}"/>
+                <filter name="groupe_date" string="Date" context="{'group_by': 'date_activite'}"/>
                 <filter name="group_professeur_id" string="Professeur" context="{'group_by': 'professeur_id'}"/>
             </search>
         </field>

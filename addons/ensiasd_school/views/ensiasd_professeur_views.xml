@@ -22,7 +22,7 @@
         <field name="arch" type="xml">
             <form string="Professeur">
                 <header>
-                    <button name="action_creer_utilisateur" type="object" class="btn-secondary"
+                    <button name="action_creer_compte" type="object" class="btn-secondary"
                             invisible="user_id" string="Créer le compte utilisateur"/>
                 </header>
                 <sheet>

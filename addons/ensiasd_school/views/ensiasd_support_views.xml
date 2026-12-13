@@ -20,7 +20,9 @@
         <field name="arch" type="xml">
             <form string="Support pédagogique">
                 <header>
-                    <button name="action_publier" type="object" class="btn-primary" string="Publier"
+                    <button name="action_generer_resume_ia" type="object" class="btn-primary"
+                            string="Générer un résumé IA"/>
+                    <button name="action_publier" type="object" string="Publier"
                             invisible="etat != 'brouillon'"/>
                     <button name="action_depublier" type="object" string="Dépublier"
                             invisible="etat != 'publie'"/>
@@ -45,9 +47,14 @@
                             <field name="resume_ids">
                                 <list>
                                     <field name="name"/>
-                                    <field name="etat" widget="badge" decoration-success="etat == 'publie'"/>
+                                    <field name="etat" widget="badge"
+                                           decoration-success="etat == 'publie'"
+                                           decoration-warning="etat == 'a_verifier'"
+                                           decoration-info="etat in ('attente', 'en_cours')"
+                                           decoration-danger="etat == 'erreur'"/>
                                     <field name="modele_utilise"/>
-                                    <field name="temps_generation"/>
+                                    <field name="nb_segments" optional="show"/>
+                                    <field name="verifie_par" optional="show"/>
                                 </list>
                             </field>
                         </page>

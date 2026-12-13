@@ -1,6 +1,14 @@
 # -*- coding: utf-8 -*-
-from odoo import _, api, fields, models
-from odoo.exceptions import ValidationError
+"""Supports pédagogiques : dépôt limité aux modules de son professeur (RG-12).
+
+Le contrôle RG-12 est appliqué côté serveur à la création comme à la
+modification : la visibilité côté étudiant (RG-14 : supports publiés de sa
+filière) relève des domaines de sécurité définis dans security/.
+"""
+from odoo import api, fields, models
+from odoo.exceptions import UserError, ValidationError
+
+from .ensiasd_rules import erreur
 
 MAX_FILE_MB = 10
 TYPES_FICHIER = [".pdf"]
@@ -61,13 +69,36 @@ class EnsiasdSupport(models.Model):
             ext = (rec.fichier_nom or "").lower()
             if ext and not ext.endswith(tuple(TYPES_FICHIER)):
                 raise ValidationError(
-                    _("Format non supporté : seuls les fichiers PDF textuels sont acceptés.")
+                    "Format non supporté : seuls les fichiers PDF textuels sont acceptés."
                 )
             taille = len(bytes(rec.with_context().fichier or b""))
             if taille > MAX_FILE_MB * 1024 * 1024:
                 raise ValidationError(
-                    _("Fichier trop volumineux : la limite est de %s Mo.") % MAX_FILE_MB
+                    "Fichier trop volumineux : la limite est de %s Mo." % MAX_FILE_MB
                 )
+
+    # ------------------------------------------------------------ RG-12
+    def _professeur_courant(self):
+        return self.env["ensiasd.professeur"].sudo().search(
+            [("user_id", "=", self.env.user.id)], limit=1)
+
+    def _verifier_professeur_module(self):
+        prof = self._professeur_courant()
+        if prof and not self.env.su:
+            interdits = self.filtered(lambda s: s.module_id not in prof.module_ids)
+            if interdits:
+                raise UserError(erreur("RG-12"))
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        records = super().create(vals_list)
+        records._verifier_professeur_module()
+        return records
+
+    def write(self, vals):
+        res = super().write(vals)
+        self._verifier_professeur_module()
+        return res
 
     def action_publier(self):
         for rec in self:
@@ -80,3 +111,26 @@ class EnsiasdSupport(models.Model):
 
     def action_depublier(self):
         self.write({"etat": "brouillon"})
+
+    def action_generer_resume_ia(self):
+        """Demande (ou re-demande) la génération IA du dernier résumé du support.
+
+        La génération est asynchrone : le résumé passe en file d'attente et la
+        tâche planifiée le traite (correction A-27). Toute demande en cours est
+        refusée par le modèle (pas de génération dupliquée).
+        """
+        for rec in self:
+            resume = (rec.resume_ids.filtered(lambda r: r.etat in ("attente", "en_cours"))[:1]
+                      or rec.resume_ids[:1]
+                      or self.env["ensiasd.resume_ia"].create({"support_id": rec.id}))
+            resume.action_generer()
+        return {
+            "type": "ir.actions.client",
+            "tag": "display_notification",
+            "params": {
+                "title": "Génération IA",
+                "message": "Le résumé est en file d'attente : il apparaîtra dans « Résumés IA » "
+                           "dès que le moteur d'IA aura terminé.",
+                "type": "info",
+            },
+        }

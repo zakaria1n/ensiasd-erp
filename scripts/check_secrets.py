@@ -24,13 +24,22 @@ MOTIFS_SECRETS = {
     "cle OpenAI (sk-…)": re.compile(r"\bsk-[A-Za-z0-9_-]{20,}"),
     "jeton JWT": re.compile(r"\beyJ[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]{20,}"),
     "mot de passe en clair dans du code": re.compile(
-        r"""(?i)(password|passwd|db_password)\s*[=:]\s*["'][^"'\s]{4,}["']"""
+        r"""(?i)(password|passwd|db_password)\s*[=:]\s*["'][^"'\s$]{4,}["']"""
     ),
 }
+# Références à des variables d'environnement (ex. PGPASSWORD="$ENSIASD_DB_PASSWORD") :
+# le secret reste hors code, seule la référence est présente — légitime.
+REFERENCE_VARIABLE = re.compile(r"\$\{?\w")
 
 
 def git(*args):
     return subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace")
+
+
+# Clés de .env considérées comme de VRAIS secrets (les identifiants de démonstration et les
+# réglages numériques ne sont pas des secrets : ils sont publics par définition).
+CLE_SECRETE = re.compile(r"KEY|PASSWORD|PASSWD|SECRET|TOKEN")
+CLE_EXCLUE = re.compile(r"DEMO_|_MAX_|TIMEOUT")
 
 
 def secrets_env():
@@ -40,7 +49,7 @@ def secrets_env():
         for ligne in env_path.read_text(encoding="utf-8").splitlines():
             if "=" in ligne and not ligne.startswith("#"):
                 cle, val = ligne.split("=", 1)
-                if val.strip() and re.search(r"KEY|PASSWORD|PASSWD|SECRET|TOKEN", cle):
+                if val.strip() and CLE_SECRETE.search(cle) and not CLE_EXCLUE.search(cle):
                     valeurs[cle.strip()] = val.strip()
     return valeurs
 
@@ -79,6 +88,8 @@ def main():
                     continue
                 if f == "scripts/check_secrets.py":
                     continue
+                if REFERENCE_VARIABLE.search(extrait):
+                    continue  # référence à une variable d'environnement, pas un littéral
                 fuites.append(f"motif « {nom} » dans {f} (occurrence masquée)")
 
     if fuites:

@@ -22,8 +22,8 @@
         <field name="arch" type="xml">
             <form string="Étudiant">
                 <header>
-                    <button name="action_creer_utilisateur" type="object" class="btn-secondary"
-                            invisible="user_id" string="Créer le compte utilisateur"/>
+                    <button name="action_creer_compte" type="object" class="btn-secondary"
+                            invisible="user_id" string="Créer le compte portail"/>
                 </header>
                 <sheet>
                     <div class="oe_title">

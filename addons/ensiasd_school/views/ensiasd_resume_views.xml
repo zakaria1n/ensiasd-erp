@@ -9,11 +9,13 @@
                 <field name="support_id"/>
                 <field name="module_id"/>
                 <field name="etat" widget="badge" decoration-success="etat == 'publie'"
-                       decoration-warning="etat == 'a_verifier'" decoration-info="etat == 'en_generation'"
+                       decoration-warning="etat == 'a_verifier'" decoration-info="etat in ('attente', 'en_cours')"
                        decoration-danger="etat == 'erreur'"/>
-                <field name="modele_utilise"/>
+                <field name="tentatives" optional="show"/>
+                <field name="modele_utilise" optional="show"/>
                 <field name="temps_generation" optional="show"/>
                 <field name="date_generation" optional="show"/>
+                <field name="verifie_par" optional="show"/>
             </list>
         </field>
     </record>
@@ -24,36 +26,48 @@
             <form string="Résumé IA">
                 <header>
                     <button name="action_generer" type="object" class="btn-primary" string="Générer le résumé"
-                            invisible="etat in ('en_generation', 'a_verifier', 'publie')"/>
-                    <button name="action_generer" type="object" string="Régénérer"
-                            invisible="etat != 'a_verifier'" confirm="Le résumé existant sera remplacé. Continuer ?"/>
+                            invisible="etat != 'attente'"/>
+                    <button name="action_reprendre" type="object" string="Relancer la génération"
+                            invisible="etat not in ('erreur', 'a_verifier')"
+                            confirm="Le résumé existant sera remplacé par une nouvelle génération. Continuer ?"/>
                     <button name="action_verifier" type="object" string="Marquer vérifié"
-                            invisible="etat != 'a_verifier'"/>
+                            invisible="etat != 'a_verifier' or verifie_par"/>
                     <button name="action_publier" type="object" class="btn-primary" string="Publier aux étudiants"
-                            invisible="etat not in ('a_verifier',)"/>
+                            invisible="etat != 'a_verifier' or not verifie_par"/>
                     <button name="action_depublier" type="object" string="Dépublier"
                             invisible="etat != 'publie'"/>
-                    <button name="action_reprendre" type="object" string="Retenter"
-                            invisible="etat != 'erreur'"/>
                     <field name="etat" widget="statusbar"
-                           statusbar_visible="brouillon,en_generation,a_verifier,publie"/>
+                           statusbar_visible="attente,en_cours,a_verifier,publie"/>
                 </header>
                 <sheet>
                     <div class="alert alert-danger" role="alert" invisible="not message_erreur">
                         <strong>Génération en échec :</strong> <field name="message_erreur"/>
                     </div>
+                    <div class="alert alert-info" role="alert" invisible="etat not in ('attente', 'en_cours')">
+                        <strong>En attente du moteur IA…</strong> La demande est traitée de façon asynchrone
+                        par la tâche planifiée : le professeur peut continuer à travailler pendant la génération.
+                    </div>
                     <group>
                         <group>
                             <field name="support_id"/>
                             <field name="module_id"/>
+                            <field name="tentatives" readonly="1"/>
                         </group>
                         <group>
-                            <field name="modele_utilise"/>
+                            <field name="modele_utilise" readonly="1"/>
                             <field name="temps_generation" widget="float_time" readonly="1"/>
                             <field name="nb_caracteres_source" readonly="1"/>
                             <field name="nb_segments" readonly="1"/>
+                            <field name="date_soumission" readonly="1"/>
                             <field name="date_generation" readonly="1"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Vérification humaine">
                             <field name="verifie_par" readonly="1"/>
+                            <field name="verifie_le" readonly="1"/>
+                        </group>
+                        <group string="Publication">
                             <field name="date_publication" readonly="1"/>
                         </group>
                     </group>

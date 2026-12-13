@@ -1,105 +1,94 @@
 # -*- coding: utf-8 -*-
-import re
-
-from odoo import _, api, fields, models
-from odoo.exceptions import ValidationError
+from odoo import api, fields, models
 
 
 class EnsiasdProfesseur(models.Model):
-    """Professeur, relié à un employé (module hr), un contact et un utilisateur."""
+    """Professeur : une identité (contact), une fiche employé (module Employés), un compte."""
 
     _name = "ensiasd.professeur"
     _description = "Professeur"
-    _inherit = ["mail.thread", "mail.activity.mixin"]
+    _inherit = ["ensiasd.person.mixin", "mail.thread", "mail.activity.mixin"]
     _order = "matricule"
 
-    nom = fields.Char("Nom", required=True, tracking=True)
-    prenom = fields.Char("Prénom", required=True, tracking=True)
-    matricule = fields.Char("Matricule", required=True, tracking=True, index=True)
-    email = fields.Char("Email")
-    telephone = fields.Char("Téléphone")
+    matricule = fields.Char("Identifiant", required=True, tracking=True, index=True)
     grade = fields.Selection(
-        [
-            ("pes", "PES"),
-            ("ph", "PH"),
-            ("pa", "PA"),
-            ("vacataire", "Vacataire"),
-        ],
-        "Grade",
-        default="vacataire",
+        [("pes", "PES"), ("ph", "PH"), ("pa", "PA"), ("vacataire", "Vacataire")],
+        "Grade", default="vacataire",
     )
     module_ids = fields.Many2many(
-        "ensiasd.module",
-        "ensiasd_module_prof_rel",
-        "professeur_id",
-        "module_id",
-        string="Modules enseignés",
-    )
-    employee_id = fields.Many2one(
-        "hr.employee", "Employé", help="Fiche employé standard Odoo associée au professeur."
-    )
-    partner_id = fields.Many2one("res.partner", "Contact")
-    user_id = fields.Many2one(
-        "res.users", "Utilisateur", help="Compte utilisateur (espace professeur)."
-    )
+        "ensiasd.module", "ensiasd_module_prof_rel", "professeur_id", "module_id",
+        string="Modules enseignés", tracking=True)
+    employee_id = fields.Many2one("hr.employee", "Fiche employé", ondelete="set null", copy=False)
+    seance_ids = fields.One2many("ensiasd.seance", "professeur_id", "Séances assurées")
+    support_ids = fields.One2many("ensiasd.support", "professeur_id", "Supports déposés")
     active = fields.Boolean(default=True, tracking=True)
+
+    _check_matricule_uniq = models.Constraint(
+        "UNIQUE(matricule)", "RG-02 — Identifiant professeur unique : cet identifiant existe déjà.")
 
     def _compute_display_name(self):
         for rec in self:
-            rec.display_name = f"{rec.matricule} — {rec.nom} {rec.prenom}"
+            rec.display_name = "%s — %s" % (rec.matricule, rec._nom_complet()) if rec.matricule else rec._nom_complet()
 
-    _check_matricule_uniq = models.Constraint(
-        "UNIQUE(matricule)", "RG-02 : l'identifiant professeur doit être unique."
-    )
-
-    @api.constrains("email")
-    def _check_email(self):
-        for rec in self:
-            if rec.email and not re.match(r"[^@\s]+@[^@\s]+\.[^@\s]+", rec.email):
-                raise ValidationError(_("Adresse email invalide : %s") % rec.email)
+    def _vals_partenaire_specifiques(self):
+        categorie = self.env.ref("ensiasd_school.partner_category_professeur", raise_if_not_found=False)
+        return {"category_id": [(6, 0, categorie.ids)]} if categorie else {}
 
     @api.model_create_multi
     def create(self, vals_list):
-        profs = super().create(vals_list)
-        group_ref = None
-        for rec in profs:
-            partner = self.env["res.partner"].create(
-                {
-                    "name": f"{rec.nom} {rec.prenom}",
-                    "email": rec.email or False,
-                    "phone": rec.telephone or False,
-                    "comment": f"Professeur {rec.matricule}.",
-                }
-            )
-            rec.partner_id = partner
-            employee = self.env["hr.employee"].create(
-                {
-                    "name": f"{rec.nom} {rec.prenom}",
-                    "work_email": rec.email or False,
-                    "work_phone": rec.telephone or False,
-                    "department_id": False,
-                    "job_title": f"Professeur ({dict(rec._fields['grade'].selection).get(rec.grade, '')})",
-                }
-            )
-            rec.employee_id = employee
-        return profs
+        professeurs = super().create(vals_list)
+        professeurs._creer_employes_manquants()
+        return professeurs
 
-    def action_creer_utilisateur(self):
-        """Crée le compte utilisateur (profil Professeur) du record ; usage admin."""
-        group_prof = self.env.ref("ensiasd_school.group_ensiasd_professeur")
-        internal = self.env.ref("base.group_user")
+    def write(self, vals):
+        res = super().write(vals)
+        if set(vals) & {"nom", "prenom", "grade", "module_ids"}:
+            self._sync_vers_employe()
+        return res
+
+    @api.model
+    def _get_professeur_courant(self):
+        """Identification fiable du professeur connecté (lecture sudo : l'accès
+        aux autres fiches ne doit pas conditionner les contrôles serveur)."""
+        return self.sudo().search([("user_id", "=", self.env.user.id)], limit=1)
+
+    def _libelle_grade(self):
+        self.ensure_one()
+        return dict(self._fields["grade"].selection).get(self.grade, "") if self.grade else ""
+
+    def _departement(self):
+        """Département Odoo = celui de la filière du premier module enseigné."""
+        self.ensure_one()
+        module = self.module_ids.sorted("code")[:1]
+        return module.filiere_id.department_id if module else self.env["hr.department"].browse()
+
+    def _vals_employe(self):
+        self.ensure_one()
+        return {
+            "name": self._nom_complet(),
+            "work_contact_id": self.partner_id.id,
+            "job_title": self._libelle_grade() or "Enseignant",
+            "department_id": self._departement().id,
+        }
+
+    def _creer_employes_manquants(self):
+        Employee = self.env["hr.employee"]
         for rec in self:
-            if rec.user_id:
-                continue
-            login = rec.email or f"{rec.matricule.lower()}@ensiasd.ac.ma"
-            user = self.env["res.users"].create(
-                {
-                    "name": f"{rec.nom} {rec.prenom}",
-                    "login": login,
-                    "email": rec.email or login,
-                    "group_ids": [(6, 0, [internal.id, group_prof.id])],
-                    "lang": "fr_FR",
-                }
-            )
-            rec.user_id = user
+            if not rec.employee_id:
+                rec.employee_id = Employee.create(rec._vals_employe())
+
+    def _sync_vers_employe(self):
+        """La fiche employé porte la même identité et les mêmes coordonnées que la fiche professeur."""
+        for rec in self:
+            if not rec.employee_id:
+                rec._creer_employes_manquants()
+            else:
+                rec.employee_id.write(rec._vals_employe())
+
+    def action_creer_compte(self):
+        self._creer_compte("ensiasd_school.group_ensiasd_professeur", "ENSIASD_DEMO_PASSWORD_PROF")
+        # Le compte est l'utilisateur de la fiche employé (un seul contact pour la personne)
+        for rec in self:
+            if rec.user_id and rec.employee_id and rec.employee_id.user_id != rec.user_id:
+                rec.employee_id.user_id = rec.user_id
         return True

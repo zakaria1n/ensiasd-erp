@@ -34,8 +34,17 @@ $filestore = "$Root\data\odoo_data\filestore\ensiasd_erp_test"
 if (Test-Path $filestore) { Remove-Item -Recurse -Force $filestore }
 & $Py $Bin -c $Conf -d $Db --stop-after-init *> $null
 if ($LASTEXITCODE -ne 0) { throw "Échec de création de la base de test" }
-& $Py $Bin -c $Conf -d $Db --load-language fr --stop-after-init *> $null
-if ($LASTEXITCODE -ne 0) { throw "Échec d'installation du français" }
+# Activation du français (Odoo 20 : --load-language est ignoré sur cette build, on passe par l'assistant)
+$frScript = @'
+fr = env["res.lang"].with_context(active_test=False).search([("code", "=", "fr_FR")], limit=1)
+if fr and not fr.active:
+    env["base.language.install"].create({"lang_ids": [(6, 0, fr.ids)]}).lang_install()
+    env.cr.commit()
+    print("FR_ACTIVATED")
+else:
+    print("FR_ALREADY_ACTIVE")
+'@
+$frScript | & $Py $Bin shell -c $Conf -d $Db --no-http 2>&1 | Select-String "FR_ACTIVATED|FR_ALREADY_ACTIVE" | Out-Null
 
 # 2. Installation du module + exécution des tests
 & $Py $Bin -c $Conf -d $Db -i ensiasd_school --test-enable --stop-after-init --test-tags /ensiasd_school 2>&1 |

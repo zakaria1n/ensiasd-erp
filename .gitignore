@@ -1,6 +1,7 @@
-# Secrets
+# Secrets (configurations générées par setup_config.py : jamais versions)
 .env
 config/odoo_ensiasd.conf
+config/odoo_ensiasd_test.conf
 
 # Python
 __pycache__/

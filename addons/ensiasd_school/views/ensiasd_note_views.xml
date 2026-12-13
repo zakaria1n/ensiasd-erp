@@ -4,11 +4,12 @@
         <field name="name">ensiasd.note.list</field>
         <field name="model">ensiasd.note</field>
         <field name="arch" type="xml">
-            <list>
+            <list decoration-muted="absent">
                 <field name="etudiant_id"/>
                 <field name="module_id"/>
                 <field name="type"/>
                 <field name="valeur"/>
+                <field name="absent" widget="boolean" optional="show"/>
                 <field name="appreciation"/>
                 <field name="session"/>
                 <field name="professeur_id" optional="show"/>
@@ -20,23 +21,24 @@
         <field name="model">ensiasd.note</field>
         <field name="arch" type="xml">
             <form string="Note">
-                <header>
-                    <button name="action_recalculer_finales_module" type="object" class="btn-primary"
-                            invisible="type != 'finale'" string="Recalculer les finales du module"/>
-                </header>
                 <sheet>
+                    <div class="alert alert-info" role="alert" invisible="type != 'finale'">
+                        RG-19 — Note finale calculée automatiquement par le système (formule configurable),
+                        non modifiable manuellement.
+                    </div>
                     <group>
                         <group>
-                            <field name="etudiant_id"/>
-                            <field name="module_id"/>
-                            <field name="type"/>
-                            <field name="session"/>
+                            <field name="etudiant_id" readonly="type == 'finale'"/>
+                            <field name="module_id" readonly="type == 'finale'"/>
+                            <field name="type" readonly="type == 'finale'"/>
+                            <field name="session" readonly="type == 'finale'"/>
                         </group>
                         <group>
-                            <field name="valeur"/>
+                            <field name="valeur" readonly="type == 'finale' or absent"/>
+                            <field name="absent" readonly="type == 'finale'"/>
                             <field name="appreciation"/>
-                            <field name="controle_id"/>
-                            <field name="examen_id"/>
+                            <field name="controle_id" invisible="type != 'controle'"/>
+                            <field name="examen_id" invisible="type != 'examen'"/>
                             <field name="professeur_id"/>
                         </group>
                     </group>
@@ -87,7 +89,8 @@
                 <field name="etudiant_id"/>
                 <field name="module_id"/>
                 <filter name="finales" string="Notes finales" domain="[('type', '=', 'finale')]"/>
-                <filter name="insuffisantes" string="Insuffisantes (&lt;10)" domain="[('valeur', '&lt;', 10)]"/>
+                <filter name="absences" string="Absences (AB)" domain="[('absent', '=', True)]"/>
+                <filter name="insuffisantes" string="Insuffisantes (&lt;10)" domain="[('valeur', '&lt;', 10), ('absent', '=', False)]"/>
                 <filter name="group_module_id" string="Module" context="{'group_by': 'module_id'}"/>
                 <filter name="group_filiere_id" string="Filière" context="{'group_by': 'filiere_id'}"/>
                 <filter name="group_etudiant_id" string="Étudiant" context="{'group_by': 'etudiant_id'}"/>

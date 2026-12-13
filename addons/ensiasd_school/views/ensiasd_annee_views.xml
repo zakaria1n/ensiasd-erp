@@ -6,6 +6,8 @@
         <field name="arch" type="xml">
             <list>
                 <field name="name"/>
+                <field name="date_debut"/>
+                <field name="date_fin"/>
                 <field name="est_courante"/>
             </list>
         </field>
@@ -17,8 +19,14 @@
             <form string="Année universitaire">
                 <sheet>
                     <group>
-                        <field name="name"/>
-                        <field name="est_courante"/>
+                        <group>
+                            <field name="name"/>
+                            <field name="est_courante"/>
+                        </group>
+                        <group>
+                            <field name="date_debut"/>
+                            <field name="date_fin"/>
+                        </group>
                     </group>
                 </sheet>
             </form>

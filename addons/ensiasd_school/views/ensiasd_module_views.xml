@@ -11,6 +11,7 @@
                 <field name="professeur_ids" widget="many2many_tags"/>
                 <field name="coefficient"/>
                 <field name="volume_horaire"/>
+                <field name="nb_notes_a_saisir" optional="show"/>
             </list>
         </field>
     </record>
@@ -19,6 +20,10 @@
         <field name="model">ensiasd.module</field>
         <field name="arch" type="xml">
             <form string="Module scolaire">
+                <header>
+                    <button name="action_calculer_finales" type="object" class="btn-primary"
+                            string="Calculer les notes finales" help="Réservé à l'administration (RG-19)"/>
+                </header>
                 <sheet>
                     <div class="oe_title">
                         <h1><field name="code" placeholder="Ex : GI-101"/></h1>
@@ -31,6 +36,8 @@
                         <group>
                             <field name="coefficient"/>
                             <field name="volume_horaire"/>
+                            <field name="date_debut_cours"/>
+                            <field name="date_fin_cours"/>
                             <field name="active"/>
                         </group>
                     </group>
@@ -40,16 +47,18 @@
                             <group>
                                 <field name="responsable_id"/>
                                 <field name="nb_etudiants"/>
+                                <field name="nb_notes_a_saisir"/>
                             </group>
                         </page>
                         <page string="Emploi du temps">
                             <field name="seance_ids">
                                 <list>
-                                    <field name="jour"/>
+                                    <field name="date_activite"/>
                                     <field name="heure_debut" widget="float_time"/>
                                     <field name="heure_fin" widget="float_time"/>
                                     <field name="salle"/>
                                     <field name="type_seance"/>
+                                    <field name="professeur_id"/>
                                 </list>
                             </field>
                         </page>

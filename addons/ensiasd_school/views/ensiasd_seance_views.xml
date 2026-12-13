@@ -5,14 +5,15 @@
         <field name="model">ensiasd.seance</field>
         <field name="arch" type="xml">
             <list>
-                <field name="jour"/>
+                <field name="date_activite"/>
                 <field name="heure_debut" widget="float_time"/>
                 <field name="heure_fin" widget="float_time"/>
                 <field name="module_id"/>
                 <field name="filiere_id"/>
                 <field name="professeur_id"/>
                 <field name="salle"/>
-                <field name="type_seance"/>
+                <field name="type_seance" widget="badge" decoration-info="type_seance == 'td'"
+                       decoration-success="type_seance == 'tp'"/>
             </list>
         </field>
     </record>
@@ -30,7 +31,7 @@
                             <field name="type_seance"/>
                         </group>
                         <group>
-                            <field name="jour"/>
+                            <field name="date_activite"/>
                             <field name="heure_debut" widget="float_time"/>
                             <field name="heure_fin" widget="float_time"/>
                             <field name="salle"/>
@@ -42,16 +43,18 @@
             </form>
         </field>
     </record>
+    <!-- Calendrier lisible : couleur par type de séance (cours / TD / TP) -->
     <record id="view_ensiasd_seance_calendar" model="ir.ui.view">
         <field name="name">ensiasd.seance.calendar</field>
         <field name="model">ensiasd.seance</field>
         <field name="arch" type="xml">
             <calendar date_start="calendrier_start" date_stop="calendrier_stop"
-                      mode="week" string="Emploi du temps">
+                      mode="week" string="Emploi du temps" color="type_seance">
                 <field name="module_id"/>
                 <field name="salle"/>
                 <field name="professeur_id"/>
                 <field name="filiere_id"/>
+                <field name="type_seance"/>
             </calendar>
         </field>
     </record>
@@ -70,9 +73,12 @@
                 <field name="professeur_id"/>
                 <field name="salle"/>
                 <field name="filiere_id"/>
+                <filter name="semaine_courante" string="Semaine en cours"
+                        domain="[('date_activite', '&gt;=', context_today().strftime('%Y-%m-%d')), ('date_activite', '&lt;=', (context_today() + datetime.timedelta(days=7)).strftime('%Y-%m-%d'))]"/>
                 <filter name="groupe_filiere" string="Filière" context="{'group_by': 'filiere_id'}"/>
                 <filter name="group_professeur_id" string="Professeur" context="{'group_by': 'professeur_id'}"/>
-                <filter name="group_jour" string="Jour" context="{'group_by': 'jour'}"/>
+                <filter name="group_date" string="Date" context="{'group_by': 'date_activite'}"/>
+                <filter name="group_type_seance" string="Type" context="{'group_by': 'type_seance'}"/>
             </search>
         </field>
     </record>

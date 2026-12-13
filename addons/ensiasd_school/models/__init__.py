@@ -1,4 +1,7 @@
 # -*- coding: utf-8 -*-
+from . import ensiasd_rules
+from . import ensiasd_activite
+from . import ensiasd_person_mixin
 from . import ensiasd_annee
 from . import ensiasd_filiere
 from . import ensiasd_module
