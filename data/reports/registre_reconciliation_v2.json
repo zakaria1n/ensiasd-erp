@@ -1,0 +1,133 @@
+{
+  "version": "2",
+  "description": "Registre de réconciliation exhaustif : chaque cellule corrigée ou ligne rejetée des 7 fichiers sources data/v2.",
+  "total_decisions": 14,
+  "decisions": [
+    {
+      "fichier": "Étudiants",
+      "ligne": 7,
+      "colonne": "cellule",
+      "valeur_initiale": null,
+      "decision": "téléphone manquant → laissé vide",
+      "statut_final": "CORRIGE",
+      "motif": "normalisation/qualification (règle de nettoyage V2)"
+    },
+    {
+      "fichier": "Étudiants",
+      "ligne": 27,
+      "colonne": "cellule",
+      "valeur_initiale": null,
+      "decision": "email manquant → email institutionnel généré",
+      "statut_final": "CORRIGE",
+      "motif": "normalisation/qualification (règle de nettoyage V2)"
+    },
+    {
+      "fichier": "Étudiants",
+      "ligne": 31,
+      "colonne": "cellule",
+      "valeur_initiale": null,
+      "decision": "téléphone manquant → laissé vide",
+      "statut_final": "CORRIGE",
+      "motif": "normalisation/qualification (règle de nettoyage V2)"
+    },
+    {
+      "fichier": "Étudiants",
+      "ligne": 35,
+      "colonne": "cellule",
+      "valeur_initiale": null,
+      "decision": "filière illisible 'IL-II' → SDBDIA (déduite du groupe S-G1)",
+      "statut_final": "CORRIGE",
+      "motif": "normalisation/qualification (règle de nettoyage V2)"
+    },
+    {
+      "fichier": "Professeurs",
+      "ligne": 4,
+      "colonne": "cellule",
+      "valeur_initiale": null,
+      "decision": "module inconnu 'GI-101' ignoré",
+      "statut_final": "CORRIGE",
+      "motif": "normalisation/qualification (règle de nettoyage V2)"
+    },
+    {
+      "fichier": "Modules_Filieres",
+      "ligne": 9,
+      "colonne": "cellule",
+      "valeur_initiale": null,
+      "decision": "coefficient manquant → défaut 1",
+      "statut_final": "CORRIGE",
+      "motif": "normalisation/qualification (règle de nettoyage V2)"
+    },
+    {
+      "fichier": "controles",
+      "ligne": 10,
+      "colonne": "cellule",
+      "valeur_initiale": null,
+      "decision": "surveillant inconnu 'P099' ignoré",
+      "statut_final": "CORRIGE",
+      "motif": "normalisation/qualification (règle de nettoyage V2)"
+    },
+    {
+      "fichier": "Notes.xlsx",
+      "ligne": 17,
+      "colonne": "ligne",
+      "valeur_initiale": null,
+      "decision": "rejetée",
+      "statut_final": "REJETE",
+      "motif": "note hors bornes (25.0)"
+    },
+    {
+      "fichier": "Notes.xlsx",
+      "ligne": 41,
+      "colonne": "ligne",
+      "valeur_initiale": null,
+      "decision": "rejetée",
+      "statut_final": "REJETE",
+      "motif": "note hors bornes (-3.0)"
+    },
+    {
+      "fichier": "Notes.xlsx",
+      "ligne": 73,
+      "colonne": "ligne",
+      "valeur_initiale": null,
+      "decision": "rejetée",
+      "statut_final": "REJETE",
+      "motif": "note manquante"
+    },
+    {
+      "fichier": "Notes.xlsx",
+      "ligne": 99,
+      "colonne": "Note",
+      "valeur_initiale": "AB",
+      "decision": "conservée avec absent=1, valeur 0",
+      "statut_final": "CORRIGE",
+      "motif": "hypothèse du projet : l'absence ne vaut pas zéro"
+    },
+    {
+      "fichier": "Notes.xlsx",
+      "ligne": 150,
+      "colonne": "ligne",
+      "valeur_initiale": null,
+      "decision": "rejetée",
+      "statut_final": "REJETE",
+      "motif": "étudiant inexistant (E2026999)"
+    },
+    {
+      "fichier": "Notes.xlsx",
+      "ligne": 200,
+      "colonne": "ligne",
+      "valeur_initiale": null,
+      "decision": "rejetée",
+      "statut_final": "REJETE",
+      "motif": "module inexistant (IL-999)"
+    },
+    {
+      "fichier": "Notes.xlsx",
+      "ligne": 233,
+      "colonne": "ligne",
+      "valeur_initiale": null,
+      "decision": "rejetée",
+      "statut_final": "REJETE",
+      "motif": "incohérence filière (E2026020 en IL, module SDB-201 en SDBDIA)"
+    }
+  ]
+}

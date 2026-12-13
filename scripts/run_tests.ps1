@@ -1,7 +1,7 @@
-# Exécute la suite de tests automatisés du module ensiasd_school sur une base de test RECRÉÉE.
+﻿# Exécute la suite de tests automatisés du module ensiasd_school sur une base de test RECRÉÉE.
 # La base ensiasd_erp_test est une base du projet (jamais les bases des autres projets).
 # Usage : .\scripts\run_tests.ps1 [-KeepLog]
-$ErrorActionPreference = "Stop"
+$ErrorActionPreference = "Continue"  # odoo-bin écrit son journal sur stderr : Stop transformerait chaque ligne en exception
 $Root = Split-Path -Parent $PSScriptRoot
 
 python -X utf8 "$Root\scripts\setup_config.py"
@@ -32,7 +32,7 @@ $exists = & $Psql -h localhost -p 5432 -U odoo -d postgres -t -A -c "SELECT 1 FR
 if ($exists -match "1") { & $DropDb -h localhost -p 5432 -U odoo -f $Db }
 $filestore = "$Root\data\odoo_data\filestore\ensiasd_erp_test"
 if (Test-Path $filestore) { Remove-Item -Recurse -Force $filestore }
-& $Py $Bin -c $Conf -d $Db --stop-after-init *> $null
+& $Py $Bin -c $Conf -d $Db --stop-after-init 2>&1 | Out-Null
 if ($LASTEXITCODE -ne 0) { throw "Échec de création de la base de test" }
 # Activation du français (Odoo 20 : --load-language est ignoré sur cette build, on passe par l'assistant)
 $frScript = @'

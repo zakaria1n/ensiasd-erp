@@ -1,0 +1,25 @@
+{
+  "created": {},
+  "skipped": {
+    "filieres": 2,
+    "modules": 12,
+    "professeurs": 10,
+    "etudiants": 40,
+    "ensiasd.controle": 11,
+    "ensiasd.examen": 11,
+    "seances": 12,
+    "notes": 474
+  },
+  "erreurs": [],
+  "notes_finales": {
+    "created": 0,
+    "updated": 233,
+    "skipped": 5
+  },
+  "controles_total": 11,
+  "examens_total": 11,
+  "seances_total": 12,
+  "notes_total": 707,
+  "surveillances_total": 42,
+  "evenements_agenda": 22
+}

@@ -18,6 +18,7 @@ Cycle de vie V2 (correction A-27 et exigence asynchrone de l'audit) :
 """
 import logging
 
+import odoo
 from odoo import _, api, fields, models
 from odoo.exceptions import UserError
 
@@ -83,6 +84,7 @@ class EnsiasdResumeIa(models.Model):
         en_cours = self.env["ensiasd.resume_ia"].search_count([
             ("support_id", "=", self.support_id.id),
             ("etat", "in", ["attente", "en_cours"]),
+            ("date_soumission", "!=", False),
             ("id", "!=", self.id),
         ])
         if en_cours:
@@ -100,7 +102,10 @@ class EnsiasdResumeIa(models.Model):
             "date_publication": False,
         })
         # La file doit être visible du thread cron avant le réveil pg_notify.
-        self.env.cr.commit()  # noqa: SLF001 — transfert explicite vers la file d'attente
+        # Interdit pendant les tests (curseur de test) : le savepoint du test
+        # suffit alors, la génération y est déclenchée explicitement.
+        if not odoo.tools.config["test_enable"]:
+            self.env.cr.commit()  # noqa: SLF001 — transfert explicite vers la file d'attente
         self._declencher_cron()
         self.message_post(body=_("Génération mise en file d'attente (tentative n°%s).")
                           % self.tentatives)
@@ -176,8 +181,11 @@ class EnsiasdResumeIa(models.Model):
             if rec.etat == "publie":
                 raise UserError(_(
                     "Un résumé publié ne peut pas être régénéré : dépubliez-le d'abord."))
-            if rec.etat == "en_cours":
-                raise UserError(_("Une génération est déjà en cours pour ce résumé."))
+            deja_demande = rec.date_soumission and rec.etat in ("attente", "en_cours")
+            if deja_demande:
+                raise UserError(_(
+                    "Une génération est déjà en file d'attente ou en cours pour ce résumé : "
+                    "attendez la fin (une seule demande à la fois)."))
             rec._mettre_en_attente()
         return True
 

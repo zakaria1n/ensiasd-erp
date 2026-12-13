@@ -29,9 +29,9 @@
       "Youssef"
     ],
     "Email": [
-      "a.elmansouri@ensiasd.ac.ma",
-      "f.benali@ensiasd.ac.ma",
-      "y.ouzzine@ensiasd.ac.ma"
+      "a.elmansouri@ensiasd.uiz.ac.ma",
+      "f.benali@ensiasd.uiz.ac.ma",
+      "y.ouzzine@ensiasd.uiz.ac.ma"
     ],
     "Téléphone": [
       "0661234501",
@@ -44,9 +44,9 @@
       "PES"
     ],
     "Modules enseignés": [
-      "GI-101, GI-103",
-      "GI-102, SD-202",
-      "GI-104"
+      "IL-101, IL-103",
+      "IL-102, SDB-202",
+      "IL-104"
     ]
   }
 }

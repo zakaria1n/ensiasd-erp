@@ -1,0 +1,11 @@
+﻿matricule,nom,prenom,email,telephone,grade,modules
+P001,El Mansouri,Ahmed,a.elmansouri@ensiasd.uiz.ac.ma,0661234501,pa,IL-101|IL-103
+P002,Benali,Fatima,f.benali@ensiasd.uiz.ac.ma,0661234502,pa,IL-102|SDB-202
+P003,Ouzzine,Youssef,y.ouzzine@ensiasd.uiz.ac.ma,0661234503,pes,IL-104
+P004,Chakir,Salma,s.chakir@ensiasd.uiz.ac.ma,0661234504,pa,IL-105
+P005,Tazi,Karim,k.tazi@ensiasd.uiz.ac.ma,0661234505,vacataire,IL-106|SDB-203
+P006,Lahlou,Nadia,n.lahlou@ensiasd.uiz.ac.ma,,ph,SDB-201|SDB-206
+P007,Berrada,Omar,o.berrada@ensiasd.uiz.ac.ma,0661234507,vacataire,SDB-202|SDB-204
+P008,Hakimi,Imane,i.hakimi@ensiasd.uiz.ac.ma,0661234508,pes,SDB-203|IL-103
+P009,Amrani,Rachid,r.amrani@ensiasd.uiz.ac.ma,0661234509,pa,SDB-204|SDB-201
+P010,Fassi,Leila,l.fassi@ensiasd.uiz.ac.ma,0661234510,ph,SDB-205|IL-106

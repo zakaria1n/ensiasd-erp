@@ -1,0 +1,41 @@
+﻿matricule,nom,prenom,email,telephone,date_naissance,ville,filiere,groupe
+E2026001,Alaoui,Mohamed,mohamed.alaoui@etu.ensiasd.ac.ma,0645356787,2004-01-26,Agadir,IL,I-G1
+E2026002,Bennani,Yassine,yassine.bennani@etu.ensiasd.ac.ma,0623809570,2004-05-22,Taroudant,IL,I-G2
+E2026003,Sabri,Amine,amine.sabri@etu.ensiasd.ac.ma,0621719176,2005-07-12,Taroudant,IL,I-G1
+E2026004,Idrissi,Sara,sara.idrissi@etu.ensiasd.ac.ma,0613198246,2004-02-02,Oulad Teima,IL,I-G2
+E2026005,Kabbaj,Hajar,hajar.kabbaj@etu.ensiasd.ac.ma,0674731262,2004-08-26,Taroudant,IL,I-G1
+E2026006,Moujahid,Walid,walid.moujahid@etu.ensiasd.ac.ma,0681308496,2004-01-28,Taroudant,IL,I-G2
+E2026007,El Amrani,Nada,nada.elamrani@etu.ensiasd.ac.ma,,2005-03-05,Tiznit,IL,I-G1
+E2026008,Rharbi,Anas,anas.rharbi@etu.ensiasd.ac.ma,0610895667,2004-10-11,Tiznit,IL,I-G2
+E2026009,Naciri,Sofia,sofia.naciri@etu.ensiasd.ac.ma,0699543143,2004-06-12,Taroudant,IL,I-G1
+E2026010,Bouzoubaa,Ilias,ilias.bouzoubaa@etu.ensiasd.ac.ma,0629325772,2004-10-11,Inezgane,IL,I-G2
+E2026011,Sqalli,Salma,salma.sqalli@etu.ensiasd.ac.ma,0621498382,2004-04-14,Inezgane,IL,I-G1
+E2026012,Zeroual,Hamza,hamza.zeroual@etu.ensiasd.ac.ma,0655988662,2004-04-09,Taroudant,IL,I-G2
+E2026013,Boukhris,Mariam,mariam.boukhris@etu.ensiasd.ac.ma,0615865179,2004-09-27,Inezgane,IL,I-G1
+E2026014,Lamrani,Ayoub,ayoub.lamrani@etu.ensiasd.ac.ma,0625496922,2005-07-03,Oulad Teima,IL,I-G2
+E2026015,Cherkaoui,Rim,rim.cherkaoui@etu.ensiasd.ac.ma,0680407419,2004-03-21,Taroudant,IL,I-G1
+E2026016,Benjelloun,Zakaria,zakaria.benjelloun@etu.ensiasd.ac.ma,0683301629,2005-01-05,Tiznit,IL,I-G2
+E2026017,Ouazzani,Lina,lina.ouazzani@etu.ensiasd.ac.ma,0694338968,2004-02-16,Agadir,IL,I-G1
+E2026018,Tahiri,Bilal,bilal.tahiri@etu.ensiasd.ac.ma,0620996865,2004-10-23,Taroudant,IL,I-G2
+E2026019,Mrini,Ghita,ghita.mrini@etu.ensiasd.ac.ma,0658391476,2004-04-13,13/04/2004,IL,I-G1
+E2026020,Jaidi,Reda,reda.jaidi@etu.ensiasd.ac.ma,0630488162,2005-01-08,Oulad Teima,IL,I-G2
+E2026021,Alaoui,Kenza,kenza.alaoui@etu.ensiasd.ac.ma,0636802729,2004-12-29,Taroudant,IL,I-G1
+E2026022,Bennani,Otmane,otmane.bennani@etu.ensiasd.ac.ma,0687765822,2004-03-14,Inezgane,IL,I-G2
+E2026023,Sabri,Aya,aya.sabri@etu.ensiasd.ac.ma,0641271339,2005-06-30,30.06.2005,SDBDIA,S-G1
+E2026024,Idrissi,Marouane,marouane.idrissi@etu.ensiasd.ac.ma,0658383060,2005-04-18,Taroudant,SDBDIA,S-G2
+E2026025,Kabbaj,Douae,douae.kabbaj@etu.ensiasd.ac.ma,0697440035,2004-08-12,Tiznit,SDBDIA,S-G1
+E2026026,Moujahid,Soufiane,soufiane.moujahid@etu.ensiasd.ac.ma,0614944151,2004-08-22,Agadir,SDBDIA,S-G2
+E2026027,El Amrani,Meryem,e2026027@etu.ensiasd.ac.ma,0661380746,2004-11-19,Taroudant,SDBDIA,S-G1
+E2026028,Rharbi,Ismail,ismail.rharbi@etu.ensiasd.ac.ma,0682852787,2004-08-04,Agadir,SDBDIA,S-G2
+E2026029,Naciri,Imane,imane.naciri@etu.ensiasd.ac.ma,0693623481,2004-08-05,Inezgane,SDBDIA,S-G1
+E2026030,Bouzoubaa,Adam,adam.bouzoubaa@etu.ensiasd.ac.ma,0692581141,2005-02-09,Taroudant,SDBDIA,S-G2
+E2026031,Sqalli,Rania,rania.sqalli@etu.ensiasd.ac.ma,,2004-09-28,Taroudant,SDBDIA,S-G1
+E2026032,Zeroual,Younes,younes.zeroual@etu.ensiasd.ac.ma,0643883300,2005-07-05,Tiznit,SDBDIA,S-G2
+E2026033,Boukhris,Assia,assia.boukhris@etu.ensiasd.ac.ma,0664711878,2005-08-21,Taroudant,SDBDIA,S-G1
+E2026034,Lamrani,Hicham,hicham.lamrani@etu.ensiasd.ac.ma,0638245051,2005-01-05,Oulad Teima,SDBDIA,S-G2
+E2026035,Cherkaoui,Bahae,bahae.cherkaoui@etu.ensiasd.ac.ma,0621892495,2005-05-20,Tiznit,SDBDIA,S-G1
+E2026036,Benjelloun,Achraf,achraf.benjelloun@etu.ensiasd.ac.ma,0624260265,2004-02-18,Taroudant,SDBDIA,S-G2
+E2026037,Ouazzani,Nouhaila,nouhaila.ouazzani@etu.ensiasd.ac.ma,0686166613,2005-03-08,Taroudant,SDBDIA,S-G1
+E2026038,Tahiri,Yahya,yahya.tahiri@etu.ensiasd.ac.ma,0686590785,2005-01-25,Oulad Teima,SDBDIA,S-G2
+E2026039,Mrini,Fatine,fatine.mrini@etu.ensiasd.ac.ma,0642680099,2005-06-25,Taroudant,SDBDIA,S-G1
+E2026040,Jaidi,Omar,omar.jaidi@etu.ensiasd.ac.ma,0697663054,2004-04-27,Agadir,SDBDIA,S-G2

@@ -1,0 +1,13 @@
+﻿code,nom,filiere,coefficient,volume_horaire
+IL-101,Algorithmique Avancée,IL,3,42
+IL-102,Bases De Données,IL,4,48
+IL-103,Génie Logiciel,IL,3,42
+IL-104,Réseaux Informatiques,IL,3,42
+IL-105,Systèmes D'Exploitation,IL,3,42
+IL-106,Programmation Web,IL,2,36
+SDB-201,Apprentissage Automatique,SDBDIA,4,48
+SDB-202,Administration De Bases De Données,SDBDIA,3,42
+SDB-203,Erp Et Systèmes D'Information,SDBDIA,1,42
+SDB-204,Big Data,SDBDIA,3,42
+SDB-205,Statistiques Appliquées,SDBDIA,2,36
+SDB-206,Intelligence Artificielle Symbolique,SDBDIA,2,36

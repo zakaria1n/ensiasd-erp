@@ -15,9 +15,9 @@
   },
   "exemples_formats": {
     "Code module": [
-      "GI-101",
-      "GI-102",
-      "GI-103"
+      "IL-101",
+      "IL-102",
+      "IL-103"
     ],
     "Nom module": [
       "Algorithmique avancée",
@@ -25,19 +25,19 @@
       "Génie logiciel"
     ],
     "Code filière": [
-      "GI2",
-      "GI2",
-      "GI2"
+      "IL",
+      "IL",
+      "IL"
     ],
     "Nom filière": [
-      "Génie Informatique",
-      "Génie Informatique",
-      "Genie Informatique"
+      "Ingénierie Logicielle",
+      "Ingénierie Logicielle",
+      "Ingenierie Logicielle"
     ],
     "Niveau": [
-      "2ème année",
-      "2ème année",
-      "2ème année"
+      "1re année du cycle ingénieur",
+      "1re année du cycle ingénieur",
+      "1re année du cycle ingénieur"
     ],
     "Année universitaire": [
       "2026-2027",
