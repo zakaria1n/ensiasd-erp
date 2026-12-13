@@ -1,21 +1,32 @@
 [options]
-; Configuration dediee au projet ENSIASD-ERP (instance isolee sur le port 8070)
-; Generee par scripts/setup_config.py depuis ce modele + .env (mots de passe hors Git)
-addons_path = C:\Program Files\Odoo 20.0.20261005\server\odoo\addons,D:\Dev\ERP_PROJET\addons
-data_dir = D:\Dev\ERP_PROJET\data\odoo_data
+; Instance DEDIEE au projet ENSIASD-ERP (generee par scripts/setup_config.py - ne pas editer a la main).
+; Modele sans secret : les valeurs sensibles viennent exclusivement du fichier .env (jamais versionne).
+addons_path = %ODOO_ROOT%/server/odoo/addons,%PROJECT_ROOT%/addons
+data_dir = %PROJECT_ROOT%/data/odoo_data
+bin_path = %ODOO_ROOT%/thirdparty
+pg_path = %ODOO_ROOT%/PostgreSQL/bin
+
+; --- PostgreSQL de l'installation existante (jamais reinitialisee) ---
 db_host = localhost
 db_port = 5432
 db_user = odoo
 db_password = %DB_PASSWORD%
-dbfilter = ^ensiasd_erp.*
-db_name =
-list_db = True
+
+; --- Isolement strict : cette instance ne sert QUE la base du projet ---
+db_name = ensiasd_erp
+dbfilter = ^ensiasd_erp$
+list_db = False
+
+; --- Reseau : ecoute locale uniquement, port dedie 8070 ---
+http_interface = 127.0.0.1
 http_port = 8070
 gevent_port = 8071
-admin_passwd = %ADMIN_PASSWD%
-bin_path = C:\Program Files\Odoo 20.0.20261005\thirdparty
-pg_path = C:\Program Files\Odoo 20.0.20261005\PostgreSQL\bin
 proxy_mode = False
+
+; --- Administration ---
+admin_passwd = %ADMIN_PASSWD%
+
+; --- Execution : serveur thread (workers=0), 1 thread de taches planifiees ---
 workers = 0
 max_cron_threads = 1
 limit_time_real = 1200

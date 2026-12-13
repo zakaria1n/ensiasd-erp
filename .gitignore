@@ -24,3 +24,9 @@ docs/rapport/build/
 
 # Odoo
 addons/*/__pycache__/
+
+# Binaires exterieurs (ex. plantuml.jar) : jamais versions
+tools/
+*.jar
+# Rapports d'audit temporaires
+audits/*.log
