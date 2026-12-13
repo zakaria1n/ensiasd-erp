@@ -31,6 +31,7 @@ et résumés de cours générés par intelligence artificielle.
         "views/ensiasd_resume_views.xml",
         "views/ensiasd_menus.xml",
         "views/ensiasd_settings_views.xml",
+        "views/ensiasd_portal_templates.xml",
     ],
     "demo": [],
     "installable": True,

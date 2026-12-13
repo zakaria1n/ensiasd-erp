@@ -13,6 +13,7 @@ access_ensiasd_etudiant_prof,ensiasd.etudiant.prof,ensiasd.etudiant,group_ensias
 access_ensiasd_etudiant_etudiant,ensiasd.etudiant.etudiant,ensiasd.etudiant,group_ensiasd_etudiant,r,"[('user_id', '=', user.id)]"
 access_ensiasd_professeur_admin,ensiasd.professeur.admin,ensiasd.professeur,group_ensiasd_admin,crud,
 access_ensiasd_professeur_prof,ensiasd.professeur.prof,ensiasd.professeur,group_ensiasd_professeur,r,
+access_ensiasd_professeur_etudiant,ensiasd.professeur.etudiant,ensiasd.professeur,group_ensiasd_etudiant,r,"[('module_ids.filiere_id', '=', user.ensiasd_etudiant_id.filiere_id.id)]"
 access_ensiasd_seance_admin,ensiasd.seance.admin,ensiasd.seance,group_ensiasd_admin,crud,
 access_ensiasd_seance_prof,ensiasd.seance.prof,ensiasd.seance,group_ensiasd_professeur,r,"[('professeur_id', '=', user.ensiasd_professeur_id.id)]"
 access_ensiasd_seance_etudiant,ensiasd.seance.etudiant,ensiasd.seance,group_ensiasd_etudiant,r,"[('filiere_id', '=', user.ensiasd_etudiant_id.filiere_id.id)]"
