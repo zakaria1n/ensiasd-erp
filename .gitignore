@@ -1,0 +1,26 @@
+# Secrets
+.env
+config/odoo_ensiasd.conf
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Données sensibles / lourdes
+data/odoo_data/
+data/sessions/
+logs/
+*.log
+addons/ensiasd_school/tests/*.attach
+
+# Sauvegardes de bases
+backups/
+*.dump
+*.sql
+
+# Rapport source intermédiaire
+docs/rapport/build/
+
+# Odoo
+addons/*/__pycache__/

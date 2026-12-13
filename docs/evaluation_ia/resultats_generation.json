@@ -1,0 +1,47 @@
+[
+  {
+    "support": "Intégration d'un ERP : méthodologie et bonnes pratiques",
+    "module": "SD-203",
+    "professeur": "Hakimi Imane",
+    "support_etat": "existant",
+    "taille_fichier_o": 4616,
+    "etat_apres_generation": "a_verifier",
+    "modele": "mistralai/mistral-large-4-1t-a52b",
+    "temps_generation_s": 141.9,
+    "nb_caracteres_source": 3545,
+    "nb_segments": 1,
+    "erreur": null,
+    "taille_resume": 3711,
+    "publie": true
+  },
+  {
+    "support": "Administration de bases de données : sauvegarde, sécurité et performances",
+    "module": "SD-202",
+    "professeur": "Berrada Omar",
+    "support_etat": "existant",
+    "taille_fichier_o": 3397,
+    "etat_apres_generation": "a_verifier",
+    "modele": "mistralai/mistral-large-4-1t-a52b",
+    "temps_generation_s": 146.3,
+    "nb_caracteres_source": 2546,
+    "nb_segments": 1,
+    "erreur": null,
+    "taille_resume": 3522,
+    "publie": true
+  },
+  {
+    "support": "Génie logiciel : modélisation UML et cycle de développement",
+    "module": "GI-103",
+    "professeur": "El Mansouri Ahmed",
+    "support_etat": "existant",
+    "taille_fichier_o": 4000,
+    "etat_apres_generation": "a_verifier",
+    "modele": "mistralai/mistral-large-4-1t-a52b",
+    "temps_generation_s": 101.5,
+    "nb_caracteres_source": 2646,
+    "nb_segments": 1,
+    "erreur": null,
+    "taille_resume": 3698,
+    "publie": true
+  }
+]

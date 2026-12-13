@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ============================== CONTRÔLES ============================== -->
+    <record id="view_ensiasd_controle_list" model="ir.ui.view">
+        <field name="name">ensiasd.controle.list</field>
+        <field name="model">ensiasd.controle</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="module_id"/>
+                <field name="filiere_id"/>
+                <field name="date_eval"/>
+                <field name="heure_debut" widget="float_time"/>
+                <field name="duree_heures"/>
+                <field name="professeur_id"/>
+                <field name="surveillant_ids" widget="many2many_tags"/>
+                <field name="salle"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_ensiasd_controle_form" model="ir.ui.view">
+        <field name="name">ensiasd.controle.form</field>
+        <field name="model">ensiasd.controle</field>
+        <field name="arch" type="xml">
+            <form string="Contrôle">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="module_id"/>
+                            <field name="filiere_id"/>
+                            <field name="professeur_id"/>
+                        </group>
+                        <group>
+                            <field name="date_eval"/>
+                            <field name="heure_debut" widget="float_time"/>
+                            <field name="duree_heures"/>
+                            <field name="salle"/>
+                            <field name="annee_id"/>
+                        </group>
+                    </group>
+                    <group string="Surveillants">
+                        <field name="surveillant_ids" widget="many2many_tags"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_ensiasd_controle_calendar" model="ir.ui.view">
+        <field name="name">ensiasd.controle.calendar</field>
+        <field name="model">ensiasd.controle</field>
+        <field name="arch" type="xml">
+            <calendar date_start="calendrier_start" date_stop="calendrier_stop"
+                      mode="month" string="Calendrier des contrôles">
+                <field name="module_id"/>
+                <field name="filiere_id"/>
+                <field name="salle"/>
+            </calendar>
+        </field>
+    </record>
+    <record id="action_ensiasd_controle" model="ir.actions.act_window">
+        <field name="name">Contrôles</field>
+        <field name="res_model">ensiasd.controle</field>
+        <field name="view_mode">calendar,list,form</field>
+    </record>
+
+    <!-- ============================== EXAMENS ============================== -->
+    <record id="view_ensiasd_examen_list" model="ir.ui.view">
+        <field name="name">ensiasd.examen.list</field>
+        <field name="model">ensiasd.examen</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="module_id"/>
+                <field name="filiere_id"/>
+                <field name="date_eval"/>
+                <field name="heure_debut" widget="float_time"/>
+                <field name="duree_heures"/>
+                <field name="professeur_id"/>
+                <field name="surveillant_ids" widget="many2many_tags"/>
+                <field name="salle"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_ensiasd_examen_form" model="ir.ui.view">
+        <field name="name">ensiasd.examen.form</field>
+        <field name="model">ensiasd.examen</field>
+        <field name="arch" type="xml">
+            <form string="Examen">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="module_id"/>
+                            <field name="filiere_id"/>
+                            <field name="professeur_id"/>
+                        </group>
+                        <group>
+                            <field name="date_eval"/>
+                            <field name="heure_debut" widget="float_time"/>
+                            <field name="duree_heures"/>
+                            <field name="salle"/>
+                            <field name="annee_id"/>
+                        </group>
+                    </group>
+                    <group string="Surveillants">
+                        <field name="surveillant_ids" widget="many2many_tags"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_ensiasd_examen_calendar" model="ir.ui.view">
+        <field name="name">ensiasd.examen.calendar</field>
+        <field name="model">ensiasd.examen</field>
+        <field name="arch" type="xml">
+            <calendar date_start="calendrier_start" date_stop="calendrier_stop"
+                      mode="month" string="Calendrier des examens">
+                <field name="module_id"/>
+                <field name="filiere_id"/>
+                <field name="salle"/>
+            </calendar>
+        </field>
+    </record>
+    <record id="action_ensiasd_examen" model="ir.actions.act_window">
+        <field name="name">Examens</field>
+        <field name="res_model">ensiasd.examen</field>
+        <field name="view_mode">calendar,list,form</field>
+    </record>
+</odoo>

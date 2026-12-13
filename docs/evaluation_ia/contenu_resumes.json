@@ -1,0 +1,32 @@
+[
+  {
+    "titre": "Résumé IA — Génie logiciel : modélisation UML et cycle de développement",
+    "module": "GI-103",
+    "etat": "publie",
+    "modele": "mistralai/mistral-large-4-1t-a52b",
+    "temps_s": 101.45,
+    "segments": 1,
+    "caracteres_resume": 3698,
+    "resume_extrait": "<h3>Introduction</h3>\n<p>Le génie logiciel applique une approche systématique, disciplinée et mesurable au développement, à l'exploitation et à la maintenance des logiciels, couvrant l'analyse, la conception, la programmation, les tests et la gestion de projet. Ce cours présente les fondamentaux de la modélisation UML, la traduction des modèles vers l'implémentation technique, ainsi que les pratiques agiles et d'intégration continue garantissant la qualité logicielle.</p>\n\n<h3>Concepts essentiels</h3>\n<ul>\n<li>Qualité logicielle évaluée selon des attributs externes (correction fonctionnelle, fiabilité, performance, utilisabilité) et internes (maintenabilité, testabilité, réutilisabilité)</li>\n<li>UML comme langage de modélisation visuelle standardisé pour représenter le système sous différ"
+  },
+  {
+    "titre": "Résumé IA — Administration de bases de données : sauvegarde, sécurité et performances",
+    "module": "SD-202",
+    "etat": "publie",
+    "modele": "mistralai/mistral-large-4-1t-a52b",
+    "temps_s": 146.3,
+    "segments": 1,
+    "caracteres_resume": 3522,
+    "resume_extrait": "<h3>Introduction</h3>\n<p>L'administrateur de bases de données (DBA) est garant de la disponibilité, de l'intégrité, de la sécurité et des performances du SGBD, en couvrant la conception physique, la gestion des droits, les sauvegardes et l'optimisation. Ce document présente trois piliers fondamentaux de son activité : la stratégie de sauvegarde et de restauration, la sécurisation des accès et la protection des données, ainsi que l'optimisation des performances.</p>\n\n<h3>Concepts essentiels</h3>\n<ul>\n<li>Responsabilités du DBA : disponibilité, intégrité, sécurité et performances du système, incluant la cohérence entre environnements (développement, test, production)</li>\n<li>Stratégies de sauvegarde mixtes combinant sauvegardes complètes, différentielles et incrémentales</li>\n<li>Principe d"
+  },
+  {
+    "titre": "Résumé IA — Intégration d'un ERP : méthodologie et bonnes pratiques",
+    "module": "SD-203",
+    "etat": "publie",
+    "modele": "mistralai/mistral-large-4-1t-a52b",
+    "temps_s": 141.78,
+    "segments": 1,
+    "caracteres_resume": 3711,
+    "resume_extrait": "<h3>Introduction</h3>\n<p>Un système ERP (Enterprise Resource Planning) est un logiciel intégré qui couvre l'ensemble des processus d'une organisation (achats, ventes, stocks, production, comptabilité, ressources humaines) sur une base de données unique et des processus standardisés. L'intégration ERP désigne l'ensemble des travaux permettant d'adapter le progiciel standard aux besoins spécifiques de l'organisation, incluant le paramétrage, les personnalisations, les migrations de données, les interfaces et la formation des utilisateurs. Ce document présente la méthodologie structurée en phases et les bonnes pratiques associées à ce type de projet.</p>\n\n<h3>Concepts essentiels</h3>\n<ul>\n<li>Base de données unique et processus standardisés, contrairement à une juxtaposition d'applications is"
+  }
+]

@@ -1,0 +1,53 @@
+===== PAGE 1 =====
+Projet de fin de module ERP : Système de gestion de 
+l'ENSIASD Taroudant 
+Modalités : trinômes - durée 15 jours - rapport PDF de 25 pages maximum · à soumettre sur 
+Classroom 
+1. Contexte 
+En admettant que L'ENSIASD Taroudant gère aujourd'hui sa scolarité avec des fichiers Excel 
+dispersés. La direction souhaite les remplacer par un ERP Odoo , qui centralise la gestion des 
+étudiants, des professeurs, des contrôles, des examens et des emplois du temps, et qui offre 
+aux étudiants un service de résumé de cours par intelligence artificielle. 
+Votre trinôme joue le rôle de l'équipe d'intégrateurs chargée de ce projet. 
+2. Données de départ (système existant) 
+L'école travaille avec 7 fichiers Excel, que vous devez constituer avec des données fictives 
+réalistes contenant du bruit (au moins 30 étudiants, 8 professeurs, 10 modules, 2 filières) : 
+ 
+Fichier Contenu 
+1 Étudiants Identité, coordonnées, filière 
+2 Professeurs Identité, coordonnées, modules enseignés 
+3 Modules et filières Modules et filières auxquelles ils sont rattachés 
+4 Horaires d'enseignement Emploi du temps des professeurs 
+5 Calendrier des contrôles Par filière et par module + professeurs surveillants 
+6 Calendrier des examens Par filière et par module + professeurs surveillants 
+7 Notes Notes de contrôles, d'examens et note finale par étudiant 
+Ces fichiers doivent contenir quelques imperfections réalistes (doublons, formats 
+incohérents, valeurs manquantes). Leur traitement fait partie du travail de migration. 
+3. Travail demandé 
+Mener le projet en suivant les étapes du cours : 
+1. Cadrage et analyse des besoins : acteurs, processus actuels, limites des fichiers Excel, 
+besoins fonctionnels et non fonctionnels. 
+2. Conception de la solution : choix des modules Odoo, architecture, modèle de 
+données, rôles et droits d'accès (administration, professeur, étudiant...). 
+3. Paramétrage d'Odoo : au moins 3 modules utilisés et justifiés (par exemple Contacts, 
+Employés, Calendrier, e-Learning...). 
+4. Développement d'un module personnalisé (voir section 4). 
+5. Migration des données : nettoyage, mapping, import, contrôle de qualité (lignes 
+rejetées et corrigées). 
+6. Tests et recette : scénarios de test et résultats. 
+===== PAGE 2 =====
+7. Déploiement et conduite du changement : plan de formation, gestion des 
+résistances. 
+4. Module à développer 
+Un module Odoo personnalisé, absent d'Odoo standard, qui comprend au minimum : 
+ Fonction intelligente de résumé de cours : le professeur dépose le support d'un 
+cours et l'étudiant accède, depuis Odoo, au résumé généré par un modèle d'IA. 
+L'intégration doit être réelle (bouton ou action dans Odoo, résumé enregistré et 
+consultable). 
+Le modèle d'IA est libre (API ou modèle local). Vous devez justifier votre choix, décrire la 
+méthode de résumé et évaluer la qualité des résultats sur quelques cours, en précisant les 
+limites constatées. 
+5. Livrable 
+Un rapport sous format PDF de 25 pages maximum, Ca doit aussi comporter des captures 
+d'écran, un tableau de répartition du travail par membre, et un lien vers le code source. 
+ 

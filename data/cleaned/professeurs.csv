@@ -1,0 +1,11 @@
+﻿matricule,nom,prenom,email,telephone,grade,modules
+P001,El Mansouri,Ahmed,a.elmansouri@ensiasd.ac.ma,0661234501,pa,GI-101|GI-103
+P002,Benali,Fatima,f.benali@ensiasd.ac.ma,0661234502,pa,GI-102|SD-202
+P003,Ouzzine,Youssef,y.ouzzine@ensiasd.ac.ma,0661234503,pes,GI-104
+P004,Chakir,Salma,s.chakir@ensiasd.ac.ma,0661234504,pa,GI-105|GI-101
+P005,Tazi,Karim,k.tazi@ensiasd.ac.ma,0661234505,vacataire,GI-106|SD-203
+P006,Lahlou,Nadia,n.lahlou@ensiasd.ac.ma,,ph,SD-201|SD-206
+P007,Berrada,Omar,o.berrada@ensiasd.ac.ma,0661234507,vacataire,SD-202|SD-204
+P008,Hakimi,Imane,i.hakimi@ensiasd.ac.ma,0661234508,pes,SD-203|GI-103
+P009,Amrani,Rachid,r.amrani@ensiasd.ac.ma,0661234509,pa,SD-204|SD-201
+P010,Fassi,Leila,l.fassi@ensiasd.ac.ma,0661234510,ph,SD-205|GI-106

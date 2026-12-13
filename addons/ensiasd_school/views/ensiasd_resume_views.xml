@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_ensiasd_resume_list" model="ir.ui.view">
+        <field name="name">ensiasd.resume_ia.list</field>
+        <field name="model">ensiasd.resume_ia</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="support_id"/>
+                <field name="module_id"/>
+                <field name="etat" widget="badge" decoration-success="etat == 'publie'"
+                       decoration-warning="etat == 'a_verifier'" decoration-info="etat == 'en_generation'"
+                       decoration-danger="etat == 'erreur'"/>
+                <field name="modele_utilise"/>
+                <field name="temps_generation" optional="show"/>
+                <field name="date_generation" optional="show"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_ensiasd_resume_form" model="ir.ui.view">
+        <field name="name">ensiasd.resume_ia.form</field>
+        <field name="model">ensiasd.resume_ia</field>
+        <field name="arch" type="xml">
+            <form string="Résumé IA">
+                <header>
+                    <button name="action_generer" type="object" class="btn-primary" string="Générer le résumé"
+                            invisible="etat in ('en_generation', 'a_verifier', 'publie')"/>
+                    <button name="action_generer" type="object" string="Régénérer"
+                            invisible="etat != 'a_verifier'" confirm="Le résumé existant sera remplacé. Continuer ?"/>
+                    <button name="action_verifier" type="object" string="Marquer vérifié"
+                            invisible="etat != 'a_verifier'"/>
+                    <button name="action_publier" type="object" class="btn-primary" string="Publier aux étudiants"
+                            invisible="etat not in ('a_verifier',)"/>
+                    <button name="action_depublier" type="object" string="Dépublier"
+                            invisible="etat != 'publie'"/>
+                    <button name="action_reprendre" type="object" string="Retenter"
+                            invisible="etat != 'erreur'"/>
+                    <field name="etat" widget="statusbar"
+                           statusbar_visible="brouillon,en_generation,a_verifier,publie"/>
+                </header>
+                <sheet>
+                    <div class="alert alert-danger" role="alert" invisible="not message_erreur">
+                        <strong>Génération en échec :</strong> <field name="message_erreur"/>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="support_id"/>
+                            <field name="module_id"/>
+                        </group>
+                        <group>
+                            <field name="modele_utilise"/>
+                            <field name="temps_generation" widget="float_time" readonly="1"/>
+                            <field name="nb_caracteres_source" readonly="1"/>
+                            <field name="nb_segments" readonly="1"/>
+                            <field name="date_generation" readonly="1"/>
+                            <field name="verifie_par" readonly="1"/>
+                            <field name="date_publication" readonly="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Résumé">
+                            <field name="resume" placeholder="Le résumé généré apparaîtra ici après la génération."/>
+                        </page>
+                    </notebook>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids"/>
+                        <field name="message_ids"/>
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_ensiasd_resume_etudiant_form" model="ir.ui.view">
+        <field name="name">ensiasd.resume_ia.etudiant.form</field>
+        <field name="model">ensiasd.resume_ia</field>
+        <field name="arch" type="xml">
+            <form string="Résumé de cours">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="module_id"/>
+                            <field name="support_id"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Résumé">
+                            <field name="resume" readonly="1"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_ensiasd_resume" model="ir.actions.act_window">
+        <field name="name">Résumés IA</field>
+        <field name="res_model">ensiasd.resume_ia</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <record id="action_ensiasd_resume_etudiant" model="ir.actions.act_window">
+        <field name="name">Résumés de cours (IA)</field>
+        <field name="res_model">ensiasd.resume_ia</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" eval="False"/>
+        <field name="views" eval="[(ref('view_ensiasd_resume_list'), 'list'), (ref('view_ensiasd_resume_etudiant_form'), 'form')]"/>
+    </record>
+</odoo>

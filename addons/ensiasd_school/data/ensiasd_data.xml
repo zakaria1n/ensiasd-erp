@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="annee_2026_2027" model="ensiasd.annee">
+            <field name="name">2026-2027</field>
+            <field name="est_courante" eval="True"/>
+        </record>
+
+        <record id="param_poids_controle" model="ir.config_parameter">
+            <field name="key">ensiasd_school.final_weight_control</field>
+            <field name="value">0.4</field>
+        </record>
+        <record id="param_fournisseur_ia" model="ir.config_parameter">
+            <field name="key">ensiasd_school.ai_provider</field>
+            <field name="value">openai_compatible</field>
+        </record>
+        <record id="param_modele_ia" model="ir.config_parameter">
+            <field name="key">ensiasd_school.ai_model</field>
+            <field name="value">glm-4.7</field>
+        </record>
+    </data>
+</odoo>

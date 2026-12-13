@@ -1,0 +1,35 @@
+id,name,model_id,group_id/id,operation,domain
+access_ensiasd_annee_admin,ensiasd.annee.admin,ensiasd.annee,group_ensiasd_admin,crud,
+access_ensiasd_annee_prof,ensiasd.annee.prof,ensiasd.annee,group_ensiasd_professeur,r,
+access_ensiasd_annee_etudiant,ensiasd.annee.etudiant,ensiasd.annee,group_ensiasd_etudiant,r,
+access_ensiasd_filiere_admin,ensiasd.filiere.admin,ensiasd.filiere,group_ensiasd_admin,crud,
+access_ensiasd_filiere_prof,ensiasd.filiere.prof,ensiasd.filiere,group_ensiasd_professeur,r,
+access_ensiasd_filiere_etudiant,ensiasd.filiere.etudiant,ensiasd.filiere,group_ensiasd_etudiant,r,
+access_ensiasd_module_admin,ensiasd.module.admin,ensiasd.module,group_ensiasd_admin,crud,
+access_ensiasd_module_prof,ensiasd.module.prof,ensiasd.module,group_ensiasd_professeur,r,
+access_ensiasd_module_etudiant,ensiasd.module.etudiant,ensiasd.module,group_ensiasd_etudiant,r,
+access_ensiasd_etudiant_admin,ensiasd.etudiant.admin,ensiasd.etudiant,group_ensiasd_admin,crud,
+access_ensiasd_etudiant_prof,ensiasd.etudiant.prof,ensiasd.etudiant,group_ensiasd_professeur,r,"[('filiere_id', 'in', user.ensiasd_professeur_id.module_ids.mapped('filiere_id').ids)]"
+access_ensiasd_etudiant_etudiant,ensiasd.etudiant.etudiant,ensiasd.etudiant,group_ensiasd_etudiant,r,"[('user_id', '=', user.id)]"
+access_ensiasd_professeur_admin,ensiasd.professeur.admin,ensiasd.professeur,group_ensiasd_admin,crud,
+access_ensiasd_professeur_prof,ensiasd.professeur.prof,ensiasd.professeur,group_ensiasd_professeur,r,
+access_ensiasd_seance_admin,ensiasd.seance.admin,ensiasd.seance,group_ensiasd_admin,crud,
+access_ensiasd_seance_prof,ensiasd.seance.prof,ensiasd.seance,group_ensiasd_professeur,r,"[('professeur_id', '=', user.ensiasd_professeur_id.id)]"
+access_ensiasd_seance_etudiant,ensiasd.seance.etudiant,ensiasd.seance,group_ensiasd_etudiant,r,"[('filiere_id', '=', user.ensiasd_etudiant_id.filiere_id.id)]"
+access_ensiasd_controle_admin,ensiasd.controle.admin,ensiasd.controle,group_ensiasd_admin,crud,
+access_ensiasd_controle_prof,ensiasd.controle.prof,ensiasd.controle,group_ensiasd_professeur,r,"['|', ('professeur_id', '=', user.ensiasd_professeur_id.id), ('surveillant_ids', 'in', user.ensiasd_professeur_id.id)]"
+access_ensiasd_controle_etudiant,ensiasd.controle.etudiant,ensiasd.controle,group_ensiasd_etudiant,r,"[('filiere_id', '=', user.ensiasd_etudiant_id.filiere_id.id)]"
+access_ensiasd_examen_admin,ensiasd.examen.admin,ensiasd.examen,group_ensiasd_admin,crud,
+access_ensiasd_examen_prof,ensiasd.examen.prof,ensiasd.examen,group_ensiasd_professeur,r,"['|', ('professeur_id', '=', user.ensiasd_professeur_id.id), ('surveillant_ids', 'in', user.ensiasd_professeur_id.id)]"
+access_ensiasd_examen_etudiant,ensiasd.examen.etudiant,ensiasd.examen,group_ensiasd_etudiant,r,"[('filiere_id', '=', user.ensiasd_etudiant_id.filiere_id.id)]"
+access_ensiasd_surveillance_admin,ensiasd.surveillance.admin,ensiasd.surveillance,group_ensiasd_admin,crud,
+access_ensiasd_surveillance_prof,ensiasd.surveillance.prof,ensiasd.surveillance,group_ensiasd_professeur,r,"[('professeur_id', '=', user.ensiasd_professeur_id.id)]"
+access_ensiasd_note_admin,ensiasd.note.admin,ensiasd.note,group_ensiasd_admin,crud,
+access_ensiasd_note_prof,ensiasd.note.prof,ensiasd.note,group_ensiasd_professeur,ru,"[('module_id', 'in', user.ensiasd_professeur_id.module_ids.ids)]"
+access_ensiasd_note_etudiant,ensiasd.note.etudiant,ensiasd.note,group_ensiasd_etudiant,r,"[('etudiant_id.user_id', '=', user.id)]"
+access_ensiasd_support_admin,ensiasd.support.admin,ensiasd.support,group_ensiasd_admin,crud,
+access_ensiasd_support_prof,ensiasd.support.prof,ensiasd.support,group_ensiasd_professeur,cru,"[('professeur_id', '=', user.ensiasd_professeur_id.id)]"
+access_ensiasd_support_etudiant,ensiasd.support.etudiant,ensiasd.support,group_ensiasd_etudiant,r,"['&', ('etat', '=', 'publie'), ('module_id.filiere_id', '=', user.ensiasd_etudiant_id.filiere_id.id)]"
+access_ensiasd_resume_admin,ensiasd.resume_ia.admin,ensiasd.resume_ia,group_ensiasd_admin,crud,
+access_ensiasd_resume_prof,ensiasd.resume_ia.prof,ensiasd.resume_ia,group_ensiasd_professeur,cru,"[('support_id.professeur_id', '=', user.ensiasd_professeur_id.id)]"
+access_ensiasd_resume_etudiant,ensiasd.resume_ia.etudiant,ensiasd.resume_ia,group_ensiasd_etudiant,r,"['&', ('etat', '=', 'publie'), ('module_id.filiere_id', '=', user.ensiasd_etudiant_id.filiere_id.id)]"

@@ -1,0 +1,33 @@
+{
+  "created": {},
+  "skipped": {
+    "filieres": 2,
+    "modules": 12,
+    "professeurs": 10,
+    "etudiants": 40,
+    "seances": 12,
+    "ensiasd.controle": 11,
+    "ensiasd.examen": 11,
+    "notes": 473
+  },
+  "erreurs": [],
+  "notes_finales": {
+    "created": 0,
+    "updated": 233,
+    "skipped": 5
+  },
+  "resume": {
+    "etudiants_total": 40,
+    "professeurs_total": 10,
+    "modules_total": 12,
+    "filieres_total": 2,
+    "seances_total": 12,
+    "controles_total": 11,
+    "examens_total": 11,
+    "notes_total": 706,
+    "contacts_total": 50,
+    "employes_total": 10,
+    "evenements_calendrier": 22
+  },
+  "horodatage": "2026-12-13T13:07:22.908756"
+}

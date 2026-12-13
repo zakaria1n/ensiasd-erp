@@ -1,0 +1,56 @@
+{
+  "colonnes": [
+    "Jour",
+    "Heure début",
+    "Heure fin",
+    "Module",
+    "Filière",
+    "Professeur",
+    "Salle",
+    "Type"
+  ],
+  "lignes": 15,
+  "valeurs_manquantes_par_colonne": {},
+  "exemples_formats": {
+    "Jour": [
+      "Lundi",
+      "Mardi",
+      "Mercredi"
+    ],
+    "Heure début": [
+      "08:30",
+      "10:45",
+      "14:00"
+    ],
+    "Heure fin": [
+      "10:30",
+      "12:45",
+      "16:00"
+    ],
+    "Module": [
+      "GI-101",
+      "GI-102",
+      "GI-103"
+    ],
+    "Filière": [
+      "GI2",
+      "GI2",
+      "GI2"
+    ],
+    "Professeur": [
+      "P001",
+      "P002",
+      "P001"
+    ],
+    "Salle": [
+      "A1",
+      "A2",
+      "B1"
+    ],
+    "Type": [
+      "Cours",
+      "TD",
+      "TP"
+    ]
+  }
+}

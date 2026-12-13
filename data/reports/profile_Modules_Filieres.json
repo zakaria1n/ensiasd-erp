@@ -1,0 +1,58 @@
+{
+  "colonnes": [
+    "Code module",
+    "Nom module",
+    "Code filière",
+    "Nom filière",
+    "Niveau",
+    "Année universitaire",
+    "Coefficient",
+    "Volume horaire"
+  ],
+  "lignes": 13,
+  "valeurs_manquantes_par_colonne": {
+    "Coefficient": 1
+  },
+  "exemples_formats": {
+    "Code module": [
+      "GI-101",
+      "GI-102",
+      "GI-103"
+    ],
+    "Nom module": [
+      "Algorithmique avancée",
+      "Bases de données",
+      "Génie logiciel"
+    ],
+    "Code filière": [
+      "GI2",
+      "GI2",
+      "GI2"
+    ],
+    "Nom filière": [
+      "Génie Informatique",
+      "Génie Informatique",
+      "Genie Informatique"
+    ],
+    "Niveau": [
+      "2ème année",
+      "2ème année",
+      "2ème année"
+    ],
+    "Année universitaire": [
+      "2026-2027",
+      "2026-2027",
+      "2026-2027"
+    ],
+    "Coefficient": [
+      "3",
+      "4",
+      "3"
+    ],
+    "Volume horaire": [
+      "42",
+      "48",
+      "42"
+    ]
+  }
+}

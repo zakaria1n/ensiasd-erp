@@ -1,0 +1,13 @@
+﻿jour,heure_debut,heure_fin,module,filiere,professeur,salle,type
+lundi,8.5,10.5,GI-101,GI2,P001,A1,cours
+mardi,10.75,12.75,GI-102,GI2,P002,A2,td
+mercredi,14.0,16.0,GI-103,GI2,P001,B1,tp
+jeudi,16.25,18.25,GI-104,GI2,P003,B2,cours
+vendredi,8.5,10.5,GI-105,GI2,P004,C1,td
+lundi,10.75,12.75,GI-106,GI2,P005,Amphi A,tp
+mardi,14.0,16.0,SD-201,SDIA2,P006,A1,cours
+mercredi,16.25,18.25,SD-202,SDIA2,P002,A2,td
+jeudi,8.5,10.5,SD-203,SDIA2,P005,B1,tp
+vendredi,10.75,12.75,SD-204,SDIA2,P007,B2,cours
+lundi,14.0,16.0,SD-205,SDIA2,P010,C1,td
+mardi,16.25,18.25,SD-206,SDIA2,P006,Amphi A,tp

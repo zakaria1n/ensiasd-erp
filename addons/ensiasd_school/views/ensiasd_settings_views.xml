@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_ensiasd_settings_form" model="ir.ui.view">
+        <field name="name">ensiasd.settings.form</field>
+        <field name="model">ensiasd.settings.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Paramètres ENSIASD" class="o_form_settings">
+                <header>
+                    <button name="execute" type="object" string="Enregistrer" class="btn-primary"/>
+                </header>
+                <sheet>
+                    <div class="app_settings_block" data-string="ENSIASD">
+                        <h2>Gestion scolaire</h2>
+                        <group>
+                            <group>
+                                <field name="poids_controle_final"/>
+                                <div colspan="2" class="text-muted">
+                                    Formule proposée (non officielle) : note finale = poids × contrôle + (1 − poids) × examen.
+                                    Défaut : 0,4 soit 40 % contrôle + 60 % examen.
+                                </div>
+                            </group>
+                        </group>
+                        <h2>Intelligence artificielle</h2>
+                        <group>
+                            <group>
+                                <field name="fournisseur_ia"/>
+                                <field name="modele_ia"/>
+                                <div colspan="2" class="text-muted">
+                                    La clé API n'est jamais stockée en base : elle est lue depuis la variable
+                                    d'environnement ENSIASD_AI_API_KEY (fichier .env du projet). Ne jamais saisir
+                                    une clé dans ces champs.
+                                </div>
+                            </group>
+                        </group>
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_ensiasd_settings" model="ir.actions.act_window">
+        <field name="name">Paramètres</field>
+        <field name="res_model">ensiasd.settings.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

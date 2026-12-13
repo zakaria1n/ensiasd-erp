@@ -1,0 +1,70 @@
+{
+  "colonnes": [
+    "Référence",
+    "Module",
+    "Filière",
+    "Date",
+    "Heure début",
+    "Durée (h)",
+    "Professeur responsable",
+    "Surveillant 1",
+    "Surveillant 2",
+    "Salle"
+  ],
+  "lignes": 13,
+  "valeurs_manquantes_par_colonne": {
+    "Professeur responsable": 1
+  },
+  "exemples_formats": {
+    "Référence": [
+      "EX-GI-101",
+      "EX-GI-102",
+      "EX-GI-103"
+    ],
+    "Module": [
+      "GI-101",
+      "GI-102",
+      "GI-103"
+    ],
+    "Filière": [
+      "GI2",
+      "GI2",
+      "GI2"
+    ],
+    "Date": [
+      "2026-05-25 00:00:00",
+      "2026-05-26 00:00:00",
+      "2026-05-27 00:00:00"
+    ],
+    "Heure début": [
+      "08:30",
+      "08:30",
+      "08:30"
+    ],
+    "Durée (h)": [
+      "2",
+      "2",
+      "2"
+    ],
+    "Professeur responsable": [
+      "P001",
+      "P002",
+      "P001"
+    ],
+    "Surveillant 1": [
+      "P003",
+      "P004",
+      "P005"
+    ],
+    "Surveillant 2": [
+      "P006",
+      "P007",
+      "P008"
+    ],
+    "Salle": [
+      "Amphi A",
+      "Amphi B",
+      "Amphi A"
+    ]
+  }
+}

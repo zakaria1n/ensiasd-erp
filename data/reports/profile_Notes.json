@@ -1,0 +1,46 @@
+{
+  "colonnes": [
+    "Matricule étudiant",
+    "Code module",
+    "Type",
+    "Note",
+    "Session",
+    "Année"
+  ],
+  "lignes": 480,
+  "valeurs_manquantes_par_colonne": {
+    "Note": 1
+  },
+  "exemples_formats": {
+    "Matricule étudiant": [
+      "E2026001",
+      "E2026001",
+      "E2026001"
+    ],
+    "Code module": [
+      "GI-101",
+      "GI-101",
+      "GI-102"
+    ],
+    "Type": [
+      "Contrôle",
+      "Examen",
+      "Contrôle"
+    ],
+    "Note": [
+      "12.6",
+      "7.38",
+      "14.13"
+    ],
+    "Session": [
+      "Normale",
+      "Normale",
+      "Normale"
+    ],
+    "Année": [
+      "2026-2027",
+      "2026-2027",
+      "2026-2027"
+    ]
+  }
+}

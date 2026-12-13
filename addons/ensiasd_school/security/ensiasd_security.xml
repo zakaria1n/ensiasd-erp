@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="res_groups_privilege_ensiasd" model="res.groups.privilege">
+            <field name="name">ENSIASD Scolarité</field>
+            <field name="description">Profils du système de gestion scolaire de l'ENSIASD Taroudant</field>
+            <field name="sequence">10</field>
+        </record>
+
+        <record id="group_ensiasd_admin" model="res.groups">
+            <field name="name">Administration scolarité</field>
+            <field name="sequence">10</field>
+            <field name="privilege_id" ref="res_groups_privilege_ensiasd"/>
+            <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+            <field name="comment">Gestion complète de la scolarité : étudiants, professeurs, filières, modules, emplois du temps, évaluations, notes, supports et résumés IA.</field>
+        </record>
+
+        <record id="group_ensiasd_professeur" model="res.groups">
+            <field name="name">Professeur</field>
+            <field name="sequence">20</field>
+            <field name="privilege_id" ref="res_groups_privilege_ensiasd"/>
+            <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+            <field name="comment">Saisie des notes de ses modules, dépôt de supports, génération et publication de résumés IA, consultation de son emploi du temps et de ses surveillances.</field>
+        </record>
+
+        <record id="group_ensiasd_etudiant" model="res.groups">
+            <field name="name">Étudiant</field>
+            <field name="sequence">30</field>
+            <field name="privilege_id" ref="res_groups_privilege_ensiasd"/>
+            <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+            <field name="comment">Consultation de ses informations, son emploi du temps, ses notes, les supports et résumés publiés de sa filière.</field>
+        </record>
+    </data>
+</odoo>

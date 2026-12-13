@@ -1,0 +1,65 @@
+{
+  "colonnes": [
+    "Matricule",
+    "Nom",
+    "Prénom",
+    "Email",
+    "Téléphone",
+    "Date de naissance",
+    "Ville",
+    "Filière",
+    "Groupe"
+  ],
+  "lignes": 41,
+  "valeurs_manquantes_par_colonne": {
+    "Email": 1,
+    "Téléphone": 1
+  },
+  "exemples_formats": {
+    "Matricule": [
+      "E2026001",
+      "E2026002",
+      "E2026003"
+    ],
+    "Nom": [
+      "Alaoui",
+      "Bennani",
+      " Sabri "
+    ],
+    "Prénom": [
+      "Mohamed",
+      "Yassine",
+      "Amine"
+    ],
+    "Email": [
+      "mohamed.alaoui@etu.ensiasd.ac.ma",
+      "yassine.bennani@etu.ensiasd.ac.ma",
+      "amine.sabri@etu.ensiasd.ac.ma"
+    ],
+    "Téléphone": [
+      "0645356787",
+      "0623809570",
+      "0621719176"
+    ],
+    "Date de naissance": [
+      "2004-01-26 00:00:00",
+      "2004-05-22 00:00:00",
+      "2005-07-12 00:00:00"
+    ],
+    "Ville": [
+      "Agadir",
+      "Taroudant",
+      "Taroudant"
+    ],
+    "Filière": [
+      "GI2",
+      "GI2",
+      "GI2"
+    ],
+    "Groupe": [
+      "G-G1",
+      "G-G2",
+      "G-G1"
+    ]
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "colonnes": [
+    "Matricule",
+    "Nom",
+    "Prénom",
+    "Email",
+    "Téléphone",
+    "Grade",
+    "Modules enseignés"
+  ],
+  "lignes": 11,
+  "valeurs_manquantes_par_colonne": {
+    "Téléphone": 1
+  },
+  "exemples_formats": {
+    "Matricule": [
+      "P001",
+      "P002",
+      "P003"
+    ],
+    "Nom": [
+      "El Mansouri",
+      "Benali",
+      "Ouzzine"
+    ],
+    "Prénom": [
+      "Ahmed",
+      "Fatima",
+      "Youssef"
+    ],
+    "Email": [
+      "a.elmansouri@ensiasd.ac.ma",
+      "f.benali@ensiasd.ac.ma",
+      "y.ouzzine@ensiasd.ac.ma"
+    ],
+    "Téléphone": [
+      "0661234501",
+      "0661234502",
+      "0661234503"
+    ],
+    "Grade": [
+      "PA",
+      "PA",
+      "PES"
+    ],
+    "Modules enseignés": [
+      "GI-101, GI-103",
+      "GI-102, SD-202",
+      "GI-104"
+    ]
+  }
+}

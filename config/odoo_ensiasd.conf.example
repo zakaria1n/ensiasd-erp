@@ -1,0 +1,24 @@
+[options]
+; Configuration dediee au projet ENSIASD-ERP (instance isolee sur le port 8070)
+; Generee par scripts/setup_config.py depuis ce modele + .env (mots de passe hors Git)
+addons_path = C:\Program Files\Odoo 20.0.20261005\server\odoo\addons,D:\Dev\ERP_PROJET\addons
+data_dir = D:\Dev\ERP_PROJET\data\odoo_data
+db_host = localhost
+db_port = 5432
+db_user = odoo
+db_password = %DB_PASSWORD%
+dbfilter = ^ensiasd_erp.*
+db_name =
+list_db = True
+http_port = 8070
+gevent_port = 8071
+admin_passwd = %ADMIN_PASSWD%
+bin_path = C:\Program Files\Odoo 20.0.20261005\thirdparty
+pg_path = C:\Program Files\Odoo 20.0.20261005\PostgreSQL\bin
+proxy_mode = False
+workers = 0
+max_cron_threads = 1
+limit_time_real = 1200
+limit_time_cpu = 600
+log_handler = :INFO
+logfile =

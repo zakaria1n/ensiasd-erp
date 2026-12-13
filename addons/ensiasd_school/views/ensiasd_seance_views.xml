@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_ensiasd_seance_list" model="ir.ui.view">
+        <field name="name">ensiasd.seance.list</field>
+        <field name="model">ensiasd.seance</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="jour"/>
+                <field name="heure_debut" widget="float_time"/>
+                <field name="heure_fin" widget="float_time"/>
+                <field name="module_id"/>
+                <field name="filiere_id"/>
+                <field name="professeur_id"/>
+                <field name="salle"/>
+                <field name="type_seance"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_ensiasd_seance_form" model="ir.ui.view">
+        <field name="name">ensiasd.seance.form</field>
+        <field name="model">ensiasd.seance</field>
+        <field name="arch" type="xml">
+            <form string="Séance d'enseignement">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="module_id"/>
+                            <field name="filiere_id"/>
+                            <field name="professeur_id"/>
+                            <field name="type_seance"/>
+                        </group>
+                        <group>
+                            <field name="jour"/>
+                            <field name="heure_debut" widget="float_time"/>
+                            <field name="heure_fin" widget="float_time"/>
+                            <field name="salle"/>
+                            <field name="annee_id"/>
+                            <field name="active"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_ensiasd_seance_calendar" model="ir.ui.view">
+        <field name="name">ensiasd.seance.calendar</field>
+        <field name="model">ensiasd.seance</field>
+        <field name="arch" type="xml">
+            <calendar date_start="calendrier_start" date_stop="calendrier_stop"
+                      mode="week" string="Emploi du temps">
+                <field name="module_id"/>
+                <field name="salle"/>
+                <field name="professeur_id"/>
+                <field name="filiere_id"/>
+            </calendar>
+        </field>
+    </record>
+    <record id="action_ensiasd_seance" model="ir.actions.act_window">
+        <field name="name">Emplois du temps</field>
+        <field name="res_model">ensiasd.seance</field>
+        <field name="view_mode">calendar,list,form</field>
+        <field name="context">{'search_default_groupe_filiere': 0}</field>
+    </record>
+    <record id="view_ensiasd_seance_search" model="ir.ui.view">
+        <field name="name">ensiasd.seance.search</field>
+        <field name="model">ensiasd.seance</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="module_id"/>
+                <field name="professeur_id"/>
+                <field name="salle"/>
+                <field name="filiere_id"/>
+                <filter name="groupe_filiere" string="Filière" context="{'group_by': 'filiere_id'}"/>
+                <filter name="group_professeur_id" string="Professeur" context="{'group_by': 'professeur_id'}"/>
+                <filter name="group_jour" string="Jour" context="{'group_by': 'jour'}"/>
+            </search>
+        </field>
+    </record>
+</odoo>
