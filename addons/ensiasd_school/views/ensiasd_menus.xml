@@ -13,7 +13,7 @@
               sequence="10"
               groups="group_ensiasd_admin"/>
 
-    <menuitem id="menu_admin_dashboard" name="Tableaux de bord" parent="menu_ensiasd_admin" sequence="1"/>
+    <menuitem id="menu_admin_dashboard" name="Tableau de bord" action="action_ensiasd_dashboard_admin" parent="menu_ensiasd_admin" sequence="0"/>
     <menuitem id="menu_admin_dashboard_filieres" name="Vue d'ensemble des filières"
               action="action_ensiasd_filiere" parent="menu_admin_dashboard" sequence="1"/>
     <menuitem id="menu_admin_dashboard_notes" name="Statistiques des notes"
@@ -47,6 +47,7 @@
               groups="group_ensiasd_professeur"
               parent="menu_ensiasd_root"/>
 
+    <menuitem id="menu_prof_ma_journee" name="Ma journée" action="action_ensiasd_dashboard_prof" parent="menu_ensiasd_prof" sequence="0"/>
     <menuitem id="menu_prof_mon_espace" name="Mon espace" parent="menu_ensiasd_prof" sequence="1"/>
     <menuitem id="menu_prof_mes_modules" name="Mes modules" action="action_ensiasd_module" parent="menu_prof_mon_espace" sequence="1"/>
     <menuitem id="menu_prof_mon_edt" name="Mon emploi du temps" action="action_ensiasd_seance" parent="menu_prof_mon_espace" sequence="2"/>

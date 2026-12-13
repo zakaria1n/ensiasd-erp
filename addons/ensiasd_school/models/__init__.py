@@ -13,5 +13,6 @@ from . import ensiasd_surveillance
 from . import ensiasd_note
 from . import ensiasd_support
 from . import ensiasd_resume
+from . import ensiasd_dashboard
 from . import ensiasd_settings
 from . import res_users

@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates xml:space="preserve">
+    <t t-name="ensiasd_school.DashboardAdmin">
+        <div class="o_ensiasd_dashboard p-3">
+            <t t-if="!this.state.graph">
+                <div class="text-muted p-4">Chargement des indicateurs…</div>
+            </t>
+            <t t-else="">
+            <h4 class="mb-3">Tableau de bord — ENSIASD Taroudant</h4>
+            <div class="row g-3 mb-3">
+                <div class="col-6 col-md-2" t-foreach="[['etudiants', 'Étudiants'], ['professeurs', 'Professeurs'], ['filieres', 'Filières'], ['modules', 'Modules'], ['seances_7j', 'Séances (7 j)'], ['evaluations_7j', 'Évaluations (7 j)']]" t-as="kpi" t-key="kpi[0]">
+                    <div class="o_ensiasd_kpi card h-100 border-0 shadow-sm" t-att-data-kpi="kpi[0]">
+                        <div class="card-body text-center py-3">
+                            <div class="fs-2 fw-bold text-primary" t-out="this.state.kpis[kpi[0]] ?? '—'"/>
+                            <div class="text-muted small" t-out="kpi[1]"/>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row g-3 mb-3">
+                <div class="col-6 col-md-3">
+                    <div class="card border-0 shadow-sm o_ensiasd_kpi" role="button" t-on-click="ouvrirNotes">
+                        <div class="card-body py-3 text-center">
+                            <div class="fs-2 fw-bold text-warning" t-out="this.state.kpis.notes_a_saisir ?? '—'"/>
+                            <div class="text-muted small">Évaluations avec notes manquantes</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="card border-0 shadow-sm o_ensiasd_kpi" role="button" t-on-click="ouvrirResumes">
+                        <div class="card-body py-3 text-center">
+                            <div class="fs-4">
+                                <span class="badge text-bg-info me-1" t-out="'attente/en cours : ' + (this.state.kpis.resumes_attente ?? 0)"/>
+                                <span class="badge text-bg-warning me-1" t-out="'à vérifier : ' + (this.state.kpis.resumes_a_verifier ?? 0)"/>
+                                <span class="badge text-bg-danger" t-out="'erreurs : ' + (this.state.kpis.resumes_erreur ?? 0)"/>
+                            </div>
+                            <div class="text-muted small">Résumés IA (file d'attente asynchrone)</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card border-0 shadow-sm h-100" role="button" t-on-click="ouvrirFilieres">
+                        <div class="card-body py-2">
+                            <canvas t-ref="this.anneauChart.ref" style="max-height: 170px;"/>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="card border-0 shadow-sm">
+                <div class="card-body py-3">
+                    <div style="height: 260px;">
+                        <canvas t-ref="this.barreChart.ref"/>
+                    </div>
+                </div>
+            </div>
+            </t>
+        </div>
+    </t>
+</templates>

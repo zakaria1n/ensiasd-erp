@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates xml:space="preserve">
+    <t t-name="ensiasd_school.DashboardProf">
+        <div class="o_ensiasd_dashboard p-3">
+            <t t-if="!this.state.data">
+                <div class="alert alert-warning">Aucun profil professeur n'est rattaché à votre compte utilisateur.</div>
+            </t>
+            <t t-else="">
+                <h4 class="mb-1">Bonjour <t t-out="this.state.data.prof.nom"/></h4>
+                <div class="text-muted mb-3">Profil <t t-out="this.state.data.prof.matricule"/> — ENSIASD Taroudant</div>
+                <div class="row g-3 mb-3">
+                    <div class="col-6 col-md-2" t-foreach="[['modules', 'Mes modules'], ['etudiants', 'Mes étudiants'], ['notes_a_saisir', 'Notes à saisir'], ['seances_7j', 'Séances (7 j)'], ['surveillances_7j', 'Surveillances (7 j)']]" t-as="kpi" t-key="kpi[0]">
+                        <div class="card h-100 border-0 shadow-sm" t-att-data-kpi="kpi[0]">
+                            <div class="card-body text-center py-3">
+                                <div class="fs-2 fw-bold" t-att-class="kpi[0] === 'notes_a_saisir' ? 'text-warning' : 'text-primary'"
+                                     t-out="this.state.data.kpis[kpi[0]] ?? '—'"/>
+                                <div class="text-muted small" t-out="kpi[1]"/>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row g-3">
+                    <div class="col-lg-6">
+                        <div class="card border-0 shadow-sm h-100">
+                            <div class="card-header bg-white fw-bold">Mes modules</div>
+                            <div class="table-responsive">
+                                <table class="table table-sm align-middle mb-0">
+                                    <thead class="table-light">
+                                        <tr><th>Code</th><th>Module</th><th>Filière</th><th class="text-center">Étudiants</th><th class="text-center">À saisir</th></tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr t-foreach="this.state.data.modules" t-as="m" t-key="m.code">
+                                            <td><strong t-out="m.code"/></td>
+                                            <td t-out="m.nom"/>
+                                            <td t-out="m.filiere"/>
+                                            <td class="text-center" t-out="m.etudiants"/>
+                                            <td class="text-center">
+                                                <span t-att-class="m.notes_a_saisir ? 'badge text-bg-warning' : 'badge text-bg-success'"
+                                                      t-out="m.notes_a_saisir"/>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="card-footer bg-white">
+                                <button class="btn btn-primary btn-sm" t-on-click="ouvrirNotes">
+                                    Saisir les notes
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="card border-0 shadow-sm mb-3">
+                            <div class="card-header bg-white fw-bold">Mes prochaines séances</div>
+                            <div class="card-body py-2">
+                                <t t-if="!this.state.data.seances.length">
+                                    <div class="text-muted">Aucune séance à venir.</div>
+                                </t>
+                                <ul class="list-group list-group-flush">
+                                    <li class="list-group-item px-0 d-flex justify-content-between" t-foreach="this.state.data.seances" t-as="s" t-key="s.date + s.heures">
+                                        <span><strong t-out="s.date"/> · <t t-out="s.heures"/></span>
+                                        <span>
+                                            <span class="badge text-bg-primary me-1" t-out="s.type"/>
+                                            <t t-out="s.module"/> — <t t-out="s.salle"/>
+                                        </span>
+                                    </li>
+                                </ul>
+                                <button class="btn btn-outline-primary btn-sm mt-2" t-on-click="ouvrirEdt">
+                                    Mon emploi du temps
+                                </button>
+                            </div>
+                        </div>
+                        <div class="card border-0 shadow-sm mb-3" t-if="this.state.data.surveillances.length">
+                            <div class="card-header bg-white fw-bold">Mes surveillances</div>
+                            <div class="card-body py-2">
+                                <ul class="list-group list-group-flush">
+                                    <li class="list-group-item px-0 d-flex justify-content-between" t-foreach="this.state.data.surveillances" t-as="sv" t-key="sv.date + sv.heures">
+                                        <span><strong t-out="sv.date"/> · <t t-out="sv.heures"/></span>
+                                        <span><t t-out="sv.module"/> — <t t-out="sv.salle"/></span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="card border-0 shadow-sm">
+                            <div class="card-header bg-white fw-bold">Mes résumés IA</div>
+                            <div class="card-body py-2">
+                                <t t-if="!this.state.data.resumes.length">
+                                    <div class="text-muted">Aucun résumé IA. Déposez un support puis demandez la génération.</div>
+                                </t>
+                                <ul class="list-group list-group-flush" t-else="">
+                                    <li class="list-group-item px-0 d-flex justify-content-between" t-foreach="this.state.data.resumes" t-as="r" t-key="r.nom">
+                                        <span class="text-truncate" t-out="r.nom"/>
+                                        <span>
+                                            <span class="badge" t-att-class="badgeEtat(r.etat)" t-out="r.etat_label"/>
+                                        </span>
+                                    </li>
+                                </ul>
+                                <button class="btn btn-outline-primary btn-sm mt-2" t-on-click="ouvrirResumes">
+                                    Voir les résumés IA
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </t>
+        </div>
+    </t>
+</templates>

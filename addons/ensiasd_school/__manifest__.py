@@ -29,10 +29,16 @@ et résumés de cours générés par intelligence artificielle.
         "views/ensiasd_note_views.xml",
         "views/ensiasd_support_views.xml",
         "views/ensiasd_resume_views.xml",
+        "views/ensiasd_dashboard_views.xml",
         "views/ensiasd_menus.xml",
         "views/ensiasd_settings_views.xml",
         "views/ensiasd_portal_templates.xml",
     ],
+    "assets": {
+        "web.assets_backend": [
+            "ensiasd_school/static/src/ensiasd_dashboard/*",
+        ],
+    },
     "demo": [],
     "installable": True,
     "application": True,

@@ -23,6 +23,8 @@ access_ensiasd_controle_etudiant,ensiasd.controle.etudiant,ensiasd.controle,grou
 access_ensiasd_examen_admin,ensiasd.examen.admin,ensiasd.examen,group_ensiasd_admin,crud,
 access_ensiasd_examen_prof,ensiasd.examen.prof,ensiasd.examen,group_ensiasd_professeur,r,"['|', ('professeur_id', '=', user.ensiasd_professeur_id.id), ('surveillant_ids', 'in', user.ensiasd_professeur_id.id)]"
 access_ensiasd_examen_etudiant,ensiasd.examen.etudiant,ensiasd.examen,group_ensiasd_etudiant,r,"[('filiere_id', '=', user.ensiasd_etudiant_id.filiere_id.id)]"
+access_ensiasd_dashboard_admin,ensiasd.dashboard.admin,ensiasd.dashboard,group_ensiasd_admin,r,
+access_ensiasd_dashboard_prof,ensiasd.dashboard.prof,ensiasd.dashboard,group_ensiasd_professeur,r,
 access_ensiasd_surveillance_admin,ensiasd.surveillance.admin,ensiasd.surveillance,group_ensiasd_admin,crud,
 access_ensiasd_surveillance_prof,ensiasd.surveillance.prof,ensiasd.surveillance,group_ensiasd_professeur,r,"[('professeur_id', '=', user.ensiasd_professeur_id.id)]"
 access_ensiasd_note_admin,ensiasd.note.admin,ensiasd.note,group_ensiasd_admin,crud,
