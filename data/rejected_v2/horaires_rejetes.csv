@@ -1,4 +1,4 @@
 ﻿ligne_brut,jour,module,professeur,motif
-13,lundi,IL-103,P001,conflit d'emploi du temps (prof déjà occupé)
+13,lundi,MGS-103,P001,conflit d'emploi du temps (prof déjà occupé)
 14,jeudi,SDB-205,P010,heure fin (18.0) <= début (19.0)
-15,vendredi,IL-104,P099,professeur inexistant (P099)
+15,vendredi,MGS-104,P099,professeur inexistant (P099)

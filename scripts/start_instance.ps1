@@ -1,7 +1,7 @@
-# Lance l'instance Odoo DÉDIÉE au projet (http://localhost:8070 — base ensiasd_erp uniquement).
+﻿# Lance l'instance Odoo DÉDIÉE au projet (http://localhost:8070 — base ensiasd_erp uniquement).
 # Ne touche ni au service Windows odoo-server-20.0 (port 8069), ni aux bases des autres projets.
 # La configuration est régénérée depuis le modèle + .env (secrets jamais codés en dur).
-$ErrorActionPreference = "Stop"
+$ErrorActionPreference = "Continue"  # odoo-bin journalise sur stderr : Stop casserait le démarrage
 $Root = Split-Path -Parent $PSScriptRoot
 
 python -X utf8 "$Root\scripts\setup_config.py"

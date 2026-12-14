@@ -20,8 +20,12 @@ backups/
 *.dump
 *.sql
 
-# Rapport source intermédiaire
+# Rapport source intermédiaire et aperçus locaux
 docs/rapport/build/
+docs/rapport/_build_final/
+docs/rapport/_crops/
+docs/rapport/final_previews/
+docs/rapport/prototype/
 
 # Odoo
 addons/*/__pycache__/

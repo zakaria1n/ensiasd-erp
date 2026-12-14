@@ -3,8 +3,8 @@
 
 Version 2 du jeu source : chronologie cohérente avec l'année 2026-2027
 (correctif A-05 de l'audit V2 — la V1 datait contrôles et examens en mars/mai
-2026, hors année courante), filières officielles de l'établissement
-(SDBDIA et IL — correctif A-01), domaine mail officiel ensiasd.uiz.ac.ma.
+2026, hors année courante), filières officielles de la simulation
+(SDBDIA et MGSI), domaine mail officiel ensiasd.uiz.ac.ma.
 Les fichiers sont écrits dans data/v2/ (versionnés) ; les fichiers bruts V1
 restent archivés sans modification dans data/raw/. Un manifeste JSON documente
 chaque anomalie injectée : il alimente le registre de réconciliation V2.
@@ -24,17 +24,17 @@ random.seed(42)
 
 # ---------------------------------------------------------------- référentiels
 FILIERES = [
-    {"code": "IL", "nom": "Ingénierie Logicielle", "niveau": "1re année du cycle ingénieur", "annee": "2026-2027"},
+    {"code": "MGSI", "nom": "Management et Gouvernance des Systèmes d'Information", "niveau": "1re année du cycle ingénieur", "annee": "2026-2027"},
     {"code": "SDBDIA", "nom": "Systèmes Distribués, Big Data et Intelligence Artificielle", "niveau": "1re année du cycle ingénieur", "annee": "2026-2027"},
 ]
 
 MODULES = [
-    {"code": "IL-101", "nom": "Algorithmique avancée", "filiere": "IL", "coefficient": 3, "volume": 42},
-    {"code": "IL-102", "nom": "Bases de données", "filiere": "IL", "coefficient": 4, "volume": 48},
-    {"code": "IL-103", "nom": "Génie logiciel", "filiere": "IL", "coefficient": 3, "volume": 42},
-    {"code": "IL-104", "nom": "Réseaux informatiques", "filiere": "IL", "coefficient": 3, "volume": 42},
-    {"code": "IL-105", "nom": "Systèmes d'exploitation", "filiere": "IL", "coefficient": 3, "volume": 42},
-    {"code": "IL-106", "nom": "Programmation Web", "filiere": "IL", "coefficient": 2, "volume": 36},
+    {"code": "MGS-101", "nom": "Algorithmique avancée", "filiere": "MGSI", "coefficient": 3, "volume": 42},
+    {"code": "MGS-102", "nom": "Bases de données", "filiere": "MGSI", "coefficient": 4, "volume": 48},
+    {"code": "MGS-103", "nom": "Génie logiciel", "filiere": "MGSI", "coefficient": 3, "volume": 42},
+    {"code": "MGS-104", "nom": "Réseaux informatiques", "filiere": "MGSI", "coefficient": 3, "volume": 42},
+    {"code": "MGS-105", "nom": "Systèmes d'exploitation", "filiere": "MGSI", "coefficient": 3, "volume": 42},
+    {"code": "MGS-106", "nom": "Programmation Web", "filiere": "MGSI", "coefficient": 2, "volume": 36},
     {"code": "SDB-201", "nom": "Apprentissage automatique", "filiere": "SDBDIA", "coefficient": 4, "volume": 48},
     {"code": "SDB-202", "nom": "Administration de bases de données", "filiere": "SDBDIA", "coefficient": 3, "volume": 42},
     {"code": "SDB-203", "nom": "ERP et systèmes d'information", "filiere": "SDBDIA", "coefficient": 3, "volume": 42},
@@ -44,16 +44,16 @@ MODULES = [
 ]
 
 PROFESSEURS = [
-    {"matricule": "P001", "nom": "El Mansouri", "prenom": "Ahmed", "email": "a.elmansouri@ensiasd.uiz.ac.ma", "tel": "0661234501", "modules": ["IL-101", "IL-103"]},
-    {"matricule": "P002", "nom": "Benali", "prenom": "Fatima", "email": "f.benali@ensiasd.uiz.ac.ma", "tel": "0661234502", "modules": ["IL-102", "SDB-202"]},
-    {"matricule": "P003", "nom": "Ouzzine", "prenom": "Youssef", "email": "y.ouzzine@ensiasd.uiz.ac.ma", "tel": "0661234503", "modules": ["IL-104"]},
-    {"matricule": "P004", "nom": "Chakir", "prenom": "Salma", "email": "s.chakir@ensiasd.uiz.ac.ma", "tel": "0661234504", "modules": ["IL-105", "IL-101"]},
-    {"matricule": "P005", "nom": "Tazi", "prenom": "Karim", "email": "k.tazi@ensiasd.uiz.ac.ma", "tel": "0661234505", "modules": ["IL-106", "SDB-203"]},
+    {"matricule": "P001", "nom": "El Mansouri", "prenom": "Ahmed", "email": "a.elmansouri@ensiasd.uiz.ac.ma", "tel": "0661234501", "modules": ["MGS-101", "MGS-103"]},
+    {"matricule": "P002", "nom": "Benali", "prenom": "Fatima", "email": "f.benali@ensiasd.uiz.ac.ma", "tel": "0661234502", "modules": ["MGS-102", "SDB-202"]},
+    {"matricule": "P003", "nom": "Ouzzine", "prenom": "Youssef", "email": "y.ouzzine@ensiasd.uiz.ac.ma", "tel": "0661234503", "modules": ["MGS-104"]},
+    {"matricule": "P004", "nom": "Chakir", "prenom": "Salma", "email": "s.chakir@ensiasd.uiz.ac.ma", "tel": "0661234504", "modules": ["MGS-105", "MGS-101"]},
+    {"matricule": "P005", "nom": "Tazi", "prenom": "Karim", "email": "k.tazi@ensiasd.uiz.ac.ma", "tel": "0661234505", "modules": ["MGS-106", "SDB-203"]},
     {"matricule": "P006", "nom": "Lahlou", "prenom": "Nadia", "email": "n.lahlou@ensiasd.uiz.ac.ma", "tel": "0661234506", "modules": ["SDB-201", "SDB-206"]},
     {"matricule": "P007", "nom": "Berrada", "prenom": "Omar", "email": "o.berrada@ensiasd.uiz.ac.ma", "tel": "0661234507", "modules": ["SDB-202", "SDB-204"]},
-    {"matricule": "P008", "nom": "Hakimi", "prenom": "Imane", "email": "i.hakimi@ensiasd.uiz.ac.ma", "tel": "0661234508", "modules": ["SDB-203", "IL-103"]},
+    {"matricule": "P008", "nom": "Hakimi", "prenom": "Imane", "email": "i.hakimi@ensiasd.uiz.ac.ma", "tel": "0661234508", "modules": ["SDB-203", "MGS-103"]},
     {"matricule": "P009", "nom": "Amrani", "prenom": "Rachid", "email": "r.amrani@ensiasd.uiz.ac.ma", "tel": "0661234509", "modules": ["SDB-204", "SDB-201"]},
-    {"matricule": "P010", "nom": "Fassi", "prenom": "Leila", "email": "l.fassi@ensiasd.uiz.ac.ma", "tel": "0661234510", "modules": ["SDB-205", "IL-106"]},
+    {"matricule": "P010", "nom": "Fassi", "prenom": "Leila", "email": "l.fassi@ensiasd.uiz.ac.ma", "tel": "0661234510", "modules": ["SDB-205", "MGS-106"]},
 ]
 
 PRENOMS = ["Mohamed", "Yassine", "Amine", "Sara", "Hajar", "Walid", "Nada", "Anas", "Sofia", "Ilias",
@@ -94,8 +94,8 @@ gi_count, sdia_count = 22, 18
 for i in range(1, 41):
     matricule = f"E2026{i:03d}"
     nom, prenom = NOMS[(i - 1) % len(NOMS)], PRENOMS[(i - 1) % len(PRENOMS)]
-    filiere = "IL" if i <= gi_count else "SDBDIA"
-    groupe = f"{filiere[0]}-G{1 if (i - 1) % 2 == 0 else 2}"
+    filiere = "MGSI" if i <= gi_count else "SDBDIA"
+    groupe = f"{'M' if filiere == 'MGSI' else 'S'}-G{1 if (i - 1) % 2 == 0 else 2}"
     ville = VILLE_DEPART if i % 3 == 0 else random.choice(["Agadir", "Taroudant", "Inezgane", "Oulad Teima", "Tiznit"])
     naissance = date(2004, 1, 1) + timedelta(days=random.randint(0, 600))
     tel = f"06{random.randint(10, 99)}{random.randint(100000, 999999)}"
@@ -114,7 +114,7 @@ for i, e in enumerate(etudiants, start=1):
         anomalies_etu.append(f"L{i}: espaces inutiles dans le nom ({nom!r})")
     if i == 7:  # casse
         row[2] = prenom.upper()
-        row[4] = e["email"].upper()
+        row[3] = e["email"].upper()
         anomalies_etu.append(f"L{i}: casse incohérente (prénom/email en majuscules)")
     if i == 11:  # téléphone international avec espaces
         row[4] = tel_variants(tel)["international"]
@@ -123,11 +123,11 @@ for i, e in enumerate(etudiants, start=1):
         row[4] = tel_variants(tel)["tirets"]
         anomalies_etu.append(f"L{i}: téléphone avec tirets ({row[4]})")
     if i == 19:  # date au format français texte
-        row[6] = nais.strftime("%d/%m/%Y")
-        anomalies_etu.append(f"L{i}: date de naissance en format jj/aaaa texte ({row[6]})")
+        row[5] = nais.strftime("%d/%m/%Y")
+        anomalies_etu.append(f"L{i}: date de naissance en format jj/aaaa texte ({row[5]})")
     if i == 23:  # date au format point
-        row[6] = nais.strftime("%d.%m.%Y")
-        anomalies_etu.append(f"L{i}: date de naissance en format jj.mm.aaaa ({row[6]})")
+        row[5] = nais.strftime("%d.%m.%Y")
+        anomalies_etu.append(f"L{i}: date de naissance en format jj.mm.aaaa ({row[5]})")
     if i == 27:  # email manquant
         row[3] = None
         anomalies_etu.append(f"L{i}: email manquant")
@@ -135,7 +135,7 @@ for i, e in enumerate(etudiants, start=1):
         row[4] = None
         anomalies_etu.append(f"L{i}: téléphone manquant")
     if i == 35:  # filière avec typo
-        row[7] = "IL-II"
+        row[7] = "MGSI-II"
         anomalies_etu.append(f"L{i}: filière avec faute ({row[7]})")
     if i == 38:  # ville en casse exotique
         row[6] = e["ville"].upper() + " "
@@ -160,7 +160,7 @@ for i, p in enumerate(PROFESSEURS, start=1):
     row = [p["matricule"], p["nom"], p["prenom"], p["email"], p["tel"],
            random.choice(["PES", "PH", "PA", "Vacataire"]), ", ".join(p["modules"])]
     if i == 4:  # modules enseignés avec espaces et casse
-        row[6] = " IL-105 ,  gi-101"
+        row[6] = " MGS-105 ,  gi-101"
         anomalies_prof.append("L4: modules enseignés avec espaces et casse minuscule")
     if i == 6:  # téléphone manquant
         row[4] = None
@@ -186,8 +186,8 @@ for i, m in enumerate(MODULES, start=1):
     f = next(x for x in FILIERES if x["code"] == m["filiere"])
     row = [m["code"], m["nom"], m["filiere"], f["nom"], f["niveau"], f["annee"], m["coefficient"], m["volume"]]
     if i == 3:  # nom de filière orthographié différemment (accent manquant)
-        row[3] = "Ingenierie Logicielle"
-        anomalies_mod.append("L3: nom filière sans accent (Ingenierie Logicielle)")
+        row[3] = "Management et Gouvernance des Systemes d'Information"
+        anomalies_mod.append("L3: nom filière sans accent (Systemes d'Information)")
     if i == 7:  # code filière en minuscules
         row[2] = "sdbdia"
         anomalies_mod.append("L7: code filière en minuscules")
@@ -199,7 +199,7 @@ for i, m in enumerate(MODULES, start=1):
         anomalies_mod.append("L12: année universitaire au format 2026/2027")
     ws.append(row)
 # ligne fantôme : module référencé mais filière inconnue
-ws.append(["IL-999", "Module inconnu", "XX9", "Filière inconnue", "2ème année", "2026-2027", 2, 30])
+ws.append(["MGS-999", "Module inconnu", "XX9", "Filière inconnue", "2ème année", "2026-2027", 2, 30])
 anomalies_mod.append("L13: module et filière inexistants (référence cassée à purger)")
 wb.save(RAW / "Modules_Filieres.xlsx")
 manifeste["fichiers"]["Modules_Filieres.xlsx"] = {"lignes_donnees": 13, "anomalies": anomalies_mod}
@@ -216,7 +216,7 @@ ws.append(["Jour", "Heure début", "Heure fin", "Module", "Filière", "Professeu
 anomalies_hor = []
 seances = []
 idx = 0
-for fil in ["IL", "SDBDIA"]:
+for fil in ["MGSI", "SDBDIA"]:
     mods_fil = [m for m in MODULES if m["filiere"] == fil]
     for m in mods_fil:
         prof = next(p for p in PROFESSEURS if m["code"] in p["modules"])
@@ -231,11 +231,11 @@ for s in seances:
     ws.append(s)
 # conflit volontaire : même prof, même jour, créneaux chevauchants
 c = seances[0]
-ws.append(["Lundi", "09:30", "11:30", "IL-103", "IL", c[5], "B2", "TD"])
+ws.append(["Lundi", "09:30", "11:30", "MGS-103", "MGSI", c[5], "B2", "TD"])
 anomalies_hor.append("L25: conflit d'emploi du temps (même prof lundi 09:30-11:30 chevauche 08:30-10:30)")
 ws.append(["Jeudi", "19:00", "18:00", "SDB-205", "SDBDIA", "P010", "C1", "TD"])
 anomalies_hor.append("L26: heures incohérentes (début 19:00 > fin 18:00)")
-ws.append(["Vendredi", "14:00", "16:00", "IL-104", "IL", "P099", "A3", "TD"])
+ws.append(["Vendredi", "14:00", "16:00", "MGS-104", "MGSI", "P099", "A3", "TD"])
 anomalies_hor.append("L27: professeur inexistant (P099)")
 wb.save(RAW / "Horaires_Enseignement.xlsx")
 manifeste["fichiers"]["Horaires_Enseignement.xlsx"] = {"lignes_donnees": len(seances) + 3, "anomalies": anomalies_hor}
@@ -271,15 +271,15 @@ for i, r in enumerate(refs, start=1):
         row[8] = "P099"
         anomalies_ct.append(f"L{i+1}: surveillant 2 inexistant (P099)")
     if i == 11:
-        row[1] = "IL-999"
-        anomalies_ct.append(f"L{i+1}: module inexistant (IL-999)")
+        row[1] = "MGS-999"
+        anomalies_ct.append(f"L{i+1}: module inexistant (MGS-999)")
     # surveillance simultanée volontaire : le surveillant 1 du contrôle 3 surveille aussi le contrôle 4 à la même heure
     ws.append(row)
 
-# doublon contrôle CT-IL-102 (même référence, date décalée)
+# doublon contrôle CT-MGS-102 (même référence, date décalée)
 r2 = refs[1]
 ws.append([r2[0], r2[1], r2[2], (r2[3] + timedelta(days=45)).strftime("%d/%m/%Y"), r2[4], r2[5], r2[6], r2[7], r2[8], r2[9]])  # V2 : rattrapage mi-janvier 2027
-anomalies_ct.append("L13: doublon de référence CT-IL-102 (session rattrapage non distinguée)")
+anomalies_ct.append("L13: doublon de référence CT-MGS-102 (session rattrapage non distinguée)")
 wb.save(RAW / "Calendrier_Controles.xlsx")
 manifeste["fichiers"]["Calendrier_Controles.xlsx"] = {"lignes_donnees": 13, "anomalies": anomalies_ct}
 
@@ -316,8 +316,8 @@ ws.append(["Matricule étudiant", "Code module", "Type", "Note", "Session", "Ann
 anomalies_nt = []
 row_n = 0
 for e in etudiants:
-    if e["filiere"] == "IL":
-        mods = [m["code"] for m in MODULES if m["filiere"] == "IL"]
+    if e["filiere"] == "MGSI":
+        mods = [m["code"] for m in MODULES if m["filiere"] == "MGSI"]
     else:
         mods = [m["code"] for m in MODULES if m["filiere"] == "SDBDIA"]
     for mc in mods:
@@ -341,11 +341,11 @@ for e in etudiants:
                 row[0] = "E2026999"
                 anomalies_nt.append(f"L{row_n+1}: étudiant inexistant E2026999 ({mc})")
             if row_n == 200:
-                row[1] = "IL-999"
-                anomalies_nt.append(f"L{row_n+1}: module inexistant IL-999 (étudiant {e['matricule']})")
+                row[1] = "MGS-999"
+                anomalies_nt.append(f"L{row_n+1}: module inexistant MGS-999 (étudiant {e['matricule']})")
             if row_n == 233:
-                row[1] = "SDB-201"  # étudiant IL avec module SDIA
-                anomalies_nt.append(f"L{row_n+1}: incohérence filière/module (étudiant IL avec SDB-201)")
+                row[1] = "SDB-201"  # étudiant MGSI avec module SDIA
+                anomalies_nt.append(f"L{row_n+1}: incohérence filière/module (étudiant MGSI avec SDB-201)")
             ws.append(row)
 wb.save(RAW / "Notes.xlsx")
 manifeste["fichiers"]["Notes.xlsx"] = {"lignes_donnees": row_n, "anomalies": anomalies_nt}

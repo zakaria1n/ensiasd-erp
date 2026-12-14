@@ -42,7 +42,7 @@
         </record>
         <record id="param_modele_ia" model="ir.config_parameter">
             <field name="key">ensiasd_school.ai_model</field>
-            <field name="value">mistralai/mistral-large-4-1t-a52b</field>
+            <field name="value">gemini-3.5-flash-lite</field>
         </record>
 
         <!-- Catégories de contacts (module Contacts) : le statut de la personne

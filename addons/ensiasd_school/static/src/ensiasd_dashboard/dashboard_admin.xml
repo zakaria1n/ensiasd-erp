@@ -19,7 +19,7 @@
             </div>
             <div class="row g-3 mb-3">
                 <div class="col-6 col-md-3">
-                    <div class="card border-0 shadow-sm o_ensiasd_kpi" role="button" t-on-click="ouvrirNotes">
+                    <div class="card border-0 shadow-sm o_ensiasd_kpi" role="button" t-on-click="this.ouvrirNotes">
                         <div class="card-body py-3 text-center">
                             <div class="fs-2 fw-bold text-warning" t-out="this.state.kpis.notes_a_saisir ?? '—'"/>
                             <div class="text-muted small">Évaluations avec notes manquantes</div>
@@ -27,7 +27,7 @@
                     </div>
                 </div>
                 <div class="col-6 col-md-3">
-                    <div class="card border-0 shadow-sm o_ensiasd_kpi" role="button" t-on-click="ouvrirResumes">
+                    <div class="card border-0 shadow-sm o_ensiasd_kpi" role="button" t-on-click="this.ouvrirResumes">
                         <div class="card-body py-3 text-center">
                             <div class="fs-4">
                                 <span class="badge text-bg-info me-1" t-out="'attente/en cours : ' + (this.state.kpis.resumes_attente ?? 0)"/>
@@ -39,7 +39,7 @@
                     </div>
                 </div>
                 <div class="col-md-6">
-                    <div class="card border-0 shadow-sm h-100" role="button" t-on-click="ouvrirFilieres">
+                    <div class="card border-0 shadow-sm h-100" role="button" t-on-click="this.ouvrirFilieres">
                         <div class="card-body py-2">
                             <canvas t-ref="this.anneauChart.ref" style="max-height: 170px;"/>
                         </div>

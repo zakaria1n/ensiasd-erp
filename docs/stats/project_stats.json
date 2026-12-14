@@ -1,0 +1,66 @@
+{
+  "genere_le": "2026-12-13",
+  "base": "ensiasd_erp",
+  "annee": "2026-2027",
+  "filieres": [
+    {
+      "code": "MGSI",
+      "nom": "Management et Gouvernance des Systèmes d'Information",
+      "etudiants": 22,
+      "modules": 6,
+      "professeurs": 7,
+      "moyenne": 12.39,
+      "taux_reussite": 76.8
+    },
+    {
+      "code": "SDBDIA",
+      "nom": "Systèmes Distribués, Big Data et Intelligence Artificielle",
+      "etudiants": 18,
+      "modules": 6,
+      "professeurs": 7,
+      "moyenne": 12.78,
+      "taux_reussite": 84.7
+    }
+  ],
+  "etudiants": 40,
+  "professeurs": 10,
+  "modules": 12,
+  "seances_datees": 12,
+  "controles": 11,
+  "examens": 11,
+  "surveillances": 42,
+  "notes_controle": 218,
+  "notes_examen": 220,
+  "notes_importees": 438,
+  "notes_finales": 197,
+  "notes_total_base": 635,
+  "absences_signalees": 1,
+  "modules_valides": 157,
+  "paires_etudiant_module_attendues": 240,
+  "paires_sans_note_finale": 43,
+  "refus_rg18_import": 36,
+  "evenements_agenda": 22,
+  "contacts_scolaires": 50,
+  "employes": 10,
+  "departements": 2,
+  "supports": 3,
+  "resumes_ia": 3,
+  "resumes_ia_publies": 3,
+  "tests": {
+    "total": 38,
+    "echecs": 0,
+    "erreurs": 0,
+    "log": "tests_20261213_205154.log"
+  },
+  "migration": {
+    "source": "data/v2 (7 fichiers, 39 anomalies injectées)",
+    "lignes_brutes_total": 586,
+    "corrections_journal": 6,
+    "corrections_domaine_mail": 39,
+    "rejets_lignes_nettoyage": 16,
+    "decisions_registre": 62,
+    "refus_rg18_import": 36,
+    "finales_calculees": 197,
+    "finales_ignorees_calcul": 23
+  }
+}

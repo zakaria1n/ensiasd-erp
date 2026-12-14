@@ -15,9 +15,9 @@
   },
   "exemples_formats": {
     "Code module": [
-      "IL-101",
-      "IL-102",
-      "IL-103"
+      "MGS-101",
+      "MGS-102",
+      "MGS-103"
     ],
     "Nom module": [
       "Algorithmique avancée",
@@ -25,14 +25,14 @@
       "Génie logiciel"
     ],
     "Code filière": [
-      "IL",
-      "IL",
-      "IL"
+      "MGSI",
+      "MGSI",
+      "MGSI"
     ],
     "Nom filière": [
-      "Ingénierie Logicielle",
-      "Ingénierie Logicielle",
-      "Ingenierie Logicielle"
+      "Management et Gouvernance des Systèmes d'Information",
+      "Management et Gouvernance des Systèmes d'Information",
+      "Management et Gouvernance des Systemes d'Information"
     ],
     "Niveau": [
       "1re année du cycle ingénieur",

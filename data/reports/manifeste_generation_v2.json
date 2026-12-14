@@ -14,7 +14,7 @@
         "L23: date de naissance en format jj.mm.aaaa (30.06.2005)",
         "L27: email manquant",
         "L31: téléphone manquant",
-        "L35: filière avec faute (IL-II)",
+        "L35: filière avec faute (MGSI-II)",
         "L38: ville en majuscules avec espace final",
         "L41: doublon quasi identique de la ligne 5 (même matricule E2026005, téléphone format différent)"
       ]
@@ -31,7 +31,7 @@
     "Modules_Filieres.xlsx": {
       "lignes_donnees": 13,
       "anomalies": [
-        "L3: nom filière sans accent (Ingenierie Logicielle)",
+        "L3: nom filière sans accent (Systemes d'Information)",
         "L7: code filière en minuscules",
         "L9: coefficient manquant",
         "L12: année universitaire au format 2026/2027",
@@ -53,8 +53,8 @@
         "L6: date format jj.mm.aaaa",
         "L9: surveillant 1 manquant",
         "L11: surveillant 2 inexistant (P099)",
-        "L12: module inexistant (IL-999)",
-        "L13: doublon de référence CT-IL-102 (session rattrapage non distinguée)"
+        "L12: module inexistant (MGS-999)",
+        "L13: doublon de référence CT-MGS-102 (session rattrapage non distinguée)"
       ]
     },
     "Calendrier_Examens.xlsx": {
@@ -68,13 +68,13 @@
     "Notes.xlsx": {
       "lignes_donnees": 480,
       "anomalies": [
-        "L18: note 25 > 20 (étudiant E2026002, IL-103 Contrôle)",
-        "L42: note négative -3 (étudiant E2026004, IL-103)",
-        "L74: note manquante (étudiant E2026007, IL-101)",
-        "L100: note = AB (absence, étudiant E2026009, IL-102)",
-        "L151: étudiant inexistant E2026999 (IL-103)",
-        "L201: module inexistant IL-999 (étudiant E2026017)",
-        "L234: incohérence filière/module (étudiant IL avec SDB-201)"
+        "L18: note 25 > 20 (étudiant E2026002, MGS-103 Contrôle)",
+        "L42: note négative -3 (étudiant E2026004, MGS-103)",
+        "L74: note manquante (étudiant E2026007, MGS-101)",
+        "L100: note = AB (absence, étudiant E2026009, MGS-102)",
+        "L151: étudiant inexistant E2026999 (MGS-103)",
+        "L201: module inexistant MGS-999 (étudiant E2026017)",
+        "L234: incohérence filière/module (étudiant MGSI avec SDB-201)"
       ]
     }
   },

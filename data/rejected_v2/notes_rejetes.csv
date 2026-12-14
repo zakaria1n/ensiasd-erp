@@ -1,7 +1,7 @@
 ﻿ligne_brut,etudiant,module,type,motif
-17,E2026002,IL-103,contrôle,note hors bornes (25.0)
-41,E2026004,IL-103,contrôle,note hors bornes (-3.0)
-73,E2026007,IL-101,contrôle,note manquante
-150,E2026999,IL-103,examen,étudiant inexistant (E2026999)
-200,E2026017,IL-999,examen,module inexistant (IL-999)
-233,E2026020,SDB-201,contrôle,"incohérence filière (E2026020 en IL, module SDB-201 en SDBDIA)"
+17,E2026002,MGS-103,contrôle,note hors bornes (25.0)
+41,E2026004,MGS-103,contrôle,note hors bornes (-3.0)
+73,E2026007,MGS-101,contrôle,note manquante
+150,E2026999,MGS-103,examen,étudiant inexistant (E2026999)
+200,E2026017,MGS-999,examen,module inexistant (MGS-999)
+233,E2026020,SDB-201,contrôle,"incohérence filière (E2026020 en MGSI, module SDB-201 en SDBDIA)"

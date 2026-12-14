@@ -43,7 +43,7 @@
                                 </table>
                             </div>
                             <div class="card-footer bg-white">
-                                <button class="btn btn-primary btn-sm" t-on-click="ouvrirNotes">
+                                <button class="btn btn-primary btn-sm" t-on-click="this.ouvrirNotes">
                                     Saisir les notes
                                 </button>
                             </div>
@@ -65,7 +65,7 @@
                                         </span>
                                     </li>
                                 </ul>
-                                <button class="btn btn-outline-primary btn-sm mt-2" t-on-click="ouvrirEdt">
+                                <button class="btn btn-outline-primary btn-sm mt-2" t-on-click="this.ouvrirEdt">
                                     Mon emploi du temps
                                 </button>
                             </div>
@@ -91,11 +91,11 @@
                                     <li class="list-group-item px-0 d-flex justify-content-between" t-foreach="this.state.data.resumes" t-as="r" t-key="r.nom">
                                         <span class="text-truncate" t-out="r.nom"/>
                                         <span>
-                                            <span class="badge" t-att-class="badgeEtat(r.etat)" t-out="r.etat_label"/>
+                                            <span class="badge" t-att-class="this.badgeEtat(r.etat)" t-out="r.etat_label"/>
                                         </span>
                                     </li>
                                 </ul>
-                                <button class="btn btn-outline-primary btn-sm mt-2" t-on-click="ouvrirResumes">
+                                <button class="btn btn-outline-primary btn-sm mt-2" t-on-click="this.ouvrirResumes">
                                     Voir les résumés IA
                                 </button>
                             </div>

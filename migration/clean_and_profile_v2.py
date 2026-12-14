@@ -29,7 +29,7 @@ for d in (CLEAN, REJECT, REPORTS):
     d.mkdir(parents=True, exist_ok=True)
 
 JOURS = {"lundi": "lundi", "mardi": "mardi", "mercredi": "mercredi", "jeudi": "jeudi", "vendredi": "vendredi", "samedi": "samedi"}
-CODES_FILIERES = {"IL", "SDBDIA"}
+CODES_FILIERES = {"MGSI", "SDBDIA"}
 GRADE_MAP = {"PES": "pes", "PH": "ph", "PA": "pa", "VACATAIRE": "vacataire"}
 
 registre = []  # registre de réconciliation exhaustif V2
@@ -64,7 +64,7 @@ report = {
         "Noms/prénoms : normalisation en casse Titre. Emails : minuscules.",
         "Téléphones : conservation des chiffres uniquement ; +212 → 0 ; format cible 06XXXXXXXX.",
         "Dates : formats acceptés objet date Excel, ISO (aaaa-mm-jj), jj/mm/aaaa, jj.mm.aaaa.",
-        "Codes filière : normalisation en majuscules contre le référentiel {IL, SDBDIA}.",
+        "Codes filière : normalisation en majuscules contre le référentiel {MGSI, SDBDIA}.",
         "Modules enseignés : découpage sur virgules, suppression des espaces, normalisation de casse.",
         "Heures : format hh:mm converti en flottant (08:30 → 8.5).",
         "Notes 'AB' (absence) : CONSERVÉES avec absent=1 et valeur 0 — l'absence est "
@@ -102,7 +102,10 @@ def norm_case_name(v):
 
 
 def norm_email(v):
-    return norm_text(v).lower()
+    v = norm_text(v).lower()
+    if v:
+        v = re.sub(r"@(etu\.)?ensiasd\.ac\.ma$", r"@\1ensiasd.uiz.ac.ma", v)  # domaine officiel (A-01)
+    return v
 
 
 def norm_phone(v):
@@ -175,14 +178,15 @@ header, rows = read_sheet(f)
 profile_file(f, header, rows)
 clean_rows, rej_rows = [], []
 seen_mat = {}
-filiere_correction = {"IL-II": "IL"}
+filiere_correction = {"MGSI-II": "MGSI"}
 stats = {"lignes": 0, "corrigees": 0, "rejetees": 0}
-DEMANDE_GROUPE = {"I": "IL", "S": "SDBDIA"}  # préfixe du champ Groupe → filière
+DEMANDE_GROUPE = {"M": "MGSI", "S": "SDBDIA"}  # préfixe du champ Groupe → filière
 for idx, r in enumerate(rows, start=1):
     motif_ligne = []
     mat = norm_text(r.get("Matricule"))
     nom = norm_case_name(r.get("Nom"))
     prenom = norm_case_name(r.get("Prénom"))
+    raw_email = norm_text(r.get("Email")).lower()
     email = norm_email(r.get("Email"))
     tel = norm_phone(r.get("Téléphone"))
     nais = norm_date(r.get("Date de naissance"))
@@ -191,7 +195,7 @@ for idx, r in enumerate(rows, start=1):
     grp = norm_text(r.get("Groupe"))
 
     if fil not in CODES_FILIERES:
-        # correction fondée sur l'évidence du champ Groupe (ex : I-G1 → IL, S-G1 → SDBDIA) ;
+        # correction fondée sur l'évidence du champ Groupe (ex : M-G1 → MGSI, S-G1 → SDBDIA) ;
         # sans évidence exploitable, la ligne est rejetée (information ambiguë non corrigée silencieusement)
         grp_prefix = grp[:1].upper()
         cible = DEMANDE_GROUPE.get(grp_prefix)
@@ -204,7 +208,7 @@ for idx, r in enumerate(rows, start=1):
     if email and "@" not in email:
         email = ""
     if not email:
-        email = f"{mat.lower()}@etu.ensiasd.ac.ma"
+        email = f"{mat.lower()}@etu.ensiasd.uiz.ac.ma"
         enregistrer_corr(f"Étudiants L{idx}: email manquant → email institutionnel généré")
         stats["corrigees"] += 1
     if not tel:
@@ -225,6 +229,10 @@ for idx, r in enumerate(rows, start=1):
         report["rejets"].append(f"Étudiants L{idx}: {'; '.join(motif_ligne)}")
         stats["rejetees"] += 1
         continue
+    if raw_email and "@etu.ensiasd.ac.ma" in raw_email and "@etu.ensiasd.uiz.ac.ma" in email:
+        enregistrer("Etudiants.xlsx", idx, "Email", raw_email,
+                    "domaine officiel @etu.ensiasd.uiz.ac.ma (A-01)", "CORRIGE",
+                    "le système source porte l'ancien domaine")
     clean_rows.append([mat, nom, prenom, email, tel, nais, ville, fil, grp])
     stats["lignes"] += 1
 write_csv(CLEAN / "etudiants.csv", ["matricule", "nom", "prenom", "email", "telephone", "date_naissance", "ville", "filiere", "groupe"], clean_rows)
@@ -237,7 +245,7 @@ header, rows = read_sheet(f)
 profile_file(f, header, rows)
 clean_rows, rej_rows = [], []
 seen_mat = {}
-CODES_MODULES = {"IL-101", "IL-102", "IL-103", "IL-104", "IL-105", "IL-106",
+CODES_MODULES = {"MGS-101", "MGS-102", "MGS-103", "MGS-104", "MGS-105", "MGS-106",
                  "SDB-201", "SDB-202", "SDB-203", "SDB-204", "SDB-205", "SDB-206"}
 stats = {"lignes": 0, "corrigees": 0, "rejetees": 0}
 for idx, r in enumerate(rows, start=1):
@@ -245,6 +253,7 @@ for idx, r in enumerate(rows, start=1):
     mat = norm_text(r.get("Matricule"))
     nom = norm_case_name(r.get("Nom"))
     prenom = norm_case_name(r.get("Prénom"))
+    raw_email = norm_text(r.get("Email")).lower()
     email = norm_email(r.get("Email"))
     tel = norm_phone(r.get("Téléphone"))
     grade = norm_text(r.get("Grade")).upper()
@@ -506,7 +515,6 @@ for idx, r in enumerate(rows, start=1):
     if motif:
         rej_rows.append([idx, etu, mod, typ, "; ".join(motif)])
         report["rejets"].append(f"Notes L{idx}: {'; '.join(motif)}")
-        enregistrer(f, idx, "ligne", None, "rejetée", "REJETE", "; ".join(motif))
         stats["rejetees"] += 1
         continue
     cle = (etu, mod, typ_val)
@@ -527,7 +535,27 @@ report["resume"] = {
     "total_rejets": len(report["rejets"]),
     "notes_finales": "Non importées depuis Excel : calculées dans Odoo par la règle 40/60 configurable (RG, voir DECISIONS.md D-05).",
 }
+# tout rejet du journal est tracé dans le registre (exhaustivité)
+fichier_section = None
+for j in report["rejets"]:
+    m2 = re.match(r"([A-Za-zÀ-ſ_]+) L(\d+): (.*)", j)
+    if m2:
+        enregistrer(m2.group(1), int(m2.group(2)), "ligne", None, "rejetée", "REJETE", m2.group(3))
+
+# domaine mail officiel (A-01) : chaque email source @ensiasd.ac.ma / @etu.ensiasd.ac.ma corrigé est déjà tracé dans la boucle Étudiants
+n_domaine = sum(1 for d in registre if d.get("colonne") == "Email" and d.get("statut_final") == "CORRIGE")
+report["resume"]["corrections_domaine_mail"] = n_domaine
 json_write(REPORTS / "cleaning_report_v2.json", report)
+# déduplication : une même (fichier, ligne, décision) ne peut figurer deux fois
+vus_reg = set()
+registre_unique = []
+for d in registre:
+    cle = (d["fichier"], d["ligne"], d["decision"])
+    if cle not in vus_reg:
+        vus_reg.add(cle)
+        registre_unique.append(d)
+registre = registre_unique
+
 json_write(REPORTS / "registre_reconciliation_v2.json", {
     "version": "2",
     "description": "Registre de réconciliation exhaustif : chaque cellule corrigée "

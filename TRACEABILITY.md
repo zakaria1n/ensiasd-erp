@@ -1,61 +1,58 @@
-# TRACEABILITY.md — Matrice exigences → implémentation → tests → preuves
+# TRACEABILITY.md — Matrice exigences → implémentation → tests → preuves (V2)
 
-État final au 2026-12-13. Statuts : ✅ VALIDÉE / ❌ ÉCHOUÉE / ⬜ NON VÉRIFIÉE / 🚫 BLOQUÉE.
+État vérifié au 2026-12-13. Statuts : ✅ VALIDÉE / ⚠️ PARTIELLE / ⬜ EN ATTENTE HUMAINE.
 
-## Exigences du PDF (REQ-01 → REQ-26)
+## 1. Exigences du cahier des charges (`Projets.pdf`)
 
-| ID | Implémentation | Test | Preuve | Statut |
-|----|---------------|------|--------|--------|
-| REQ-01 Projet ENSIASD, trinôme, rapport ≤ 25 p | Rapport 12 pages, noms exacts | Contrôle visuel des pages | docs/rapport/Rapport_Final_ERP_ENSIASD.pdf (12 p, aucune vide) | ✅ |
-| REQ-02 Remplacer Excel par Odoo centralisé | Base + module installés, données migrées | Navigation réelle 3 profils | captures 02→19, import_report.json | ✅ |
-| REQ-03 Étudiants/profs/contrôles/examens/EDT | 12 modèles métier | 31 tests unitaires | logs/tests_run11.log | ✅ |
-| REQ-04 Résumés de cours IA pour étudiants | ensiasd.resume_ia + workflow 5 états | Génération réelle + consultation | resultats_generation.json, capture 19 | ✅ |
-| REQ-05 7 fichiers Excel bruits | scripts/generate_excel_data.py | 7 fichiers présents et lisibles | data/raw/ | ✅ |
-| REQ-06 Min 30 étu/8 profs/10 modules/2 filières | 40/10/12/2 importés | Comptage post-import | import_report.json (resume) | ✅ |
-| REQ-07 F1 Étudiants | Feuille 41 lignes | Profilage | data/reports/profile_Etudiants.json | ✅ |
-| REQ-08 F2 Professeurs | Feuille 11 lignes | Profilage | data/reports/profile_Professeurs.json | ✅ |
-| REQ-09 F3 Modules et filières | Feuille 13 lignes | Profilage | data/reports/profile_Modules_Filieres.json | ✅ |
-| REQ-10 F4 Horaires | Feuille 15 lignes | Profilage | data/reports/profile_Horaires_Enseignement.json | ✅ |
-| REQ-11 F5 Calendrier contrôles | Feuille 13 lignes | Profilage | data/reports/profile_Calendrier_Controles.json | ✅ |
-| REQ-12 F6 Calendrier examens | Feuille 13 lignes | Profilage | data/reports/profile_Calendrier_Examens.json | ✅ |
-| REQ-13 F7 Notes | Feuille 480 lignes | Profilage | data/reports/profile_Notes.json | ✅ |
-| REQ-14 Imperfections réalistes | 39 anomalies injectées | manifeste + nettoyage | data/reports/manifeste_anomalies.json | ✅ |
-| REQ-15 Cadrage | docs/architecture/cadrage.md | Revue | fichier (AS-IS/TO-BE/acteurs/besoins/risques) | ✅ |
-| REQ-16 Conception | docs/architecture/conception.md + module | Revue + tests | fichier + logs install | ✅ |
-| REQ-17 ≥ 3 modules standard justifiés et réellement utilisés | contacts (50 fiches), calendar (22 événements), hr (10 employés) | Comptages + captures | import_report.json, conceptions §3.2 | ✅ |
-| REQ-18 Module personnalisé | addons/ensiasd_school 20.0.1.0.0 | Install sur 2 bases | ir_module_module=installed | ✅ |
-| REQ-19 Migration complète | profilage→nettoyage→mapping→import→QC | Exécution réelle | cleaning_report.json + import_report.json | ✅ |
-| REQ-20 Tests et recette | 31 tests + matrice + recette visuelle | Exécution réelle | logs/tests_run11.log + captures | ✅ |
-| REQ-21 Déploiement + conduite du changement | docs/guides/deploiement_formation.md | Revue | fichier (formation, résistances, rollback) | ✅ |
-| REQ-22 Module custom : résumé de cours IA | support + résumé + workflow | Tests + dépôt réel | captures 14/15, tests test_ai.py | ✅ |
-| REQ-23 Intégration réelle (bouton, enregistré, consultable) | Bouton Générer + états + persistance | 3 générations réelles | logs/generation_ia2.log, capture 10 | ✅ |
-| REQ-24 Modèle libre justifié + méthode | mistral-large via NVIDIA NIM ; extraction/segmentation/prompt | Comparatif réel de 4 modèles | DECISIONS.md D-06, grille §méthode | ✅ |
-| REQ-25 Évaluation qualité + limites | Grille 4,6/5 sur 3 supports | Lecture comparative résumé↔source | docs/evaluation_ia/grille_evaluation.md | ✅ (évaluation agent ; confirmation humaine restante) |
-| REQ-26 Rapport ≤ 25 p, captures, répartition, lien code | 12 pages, 7 captures, tableau répartition, lien placeholder | Contrôle visuel + comptage | Rapport_Final_ERP_ENSIASD.pdf | ✅ (lien dépôt à renseigner) |
+| ID | Exigence | Implémentation V2 | Preuve / Vérification | Statut |
+|---|---|---|---|---|
+| REQ-01 | Projet ENSIASD Taroudant, trinôme, rapport ≤ 25 pages | Rapport V2 généré en français | [Rapport_Final_ERP_ENSIASD_V2.pdf](file:///d:/Dev/ERP_PROJET/docs/rapport/Rapport_Final_ERP_ENSIASD_V2.pdf) | ✅ |
+| REQ-02 | Remplacer les fichiers Excel par Odoo 20 centralisé | Instance dédiée port 8070, base `ensiasd_erp` | [project_stats.json](file:///d:/Dev/ERP_PROJET/docs/stats/project_stats.json), captures V2 | ✅ |
+| REQ-03 | Gestion étudiants, professeurs, contrôles, examens, EDT | 15 modèles métier (`addons/ensiasd_school/models/`) | 38/38 tests + navigation 3 profils | ✅ |
+| REQ-04 | Service de résumé de cours par IA pour étudiants | `support.py` + `resume.py` + `ai_provider.py` + portail `/my/resume/<id>` | 3 résumés générés et publiés, capture 19 | ✅ |
+| REQ-05 | 7 fichiers Excel bruités réalistes | `scripts/generate_excel_data_v2.py` → `data/v2/` | 7 fichiers `.xlsx` (586 lignes brutes) | ✅ |
+| REQ-06 | Minimum 30 étu., 8 profs, 10 modules, 2 filières | 40 étudiants, 10 professeurs, 12 modules, 2 filières (`MGSI`, `SDBDIA`) | [project_stats.json](file:///d:/Dev/ERP_PROJET/docs/stats/project_stats.json) | ✅ |
+| REQ-07..13 | 7 fichiers sources (Étudiants, Profs, Modules/Filières, Horaires, Contrôles, Examens, Notes) | Profilés et nettoyés par `migration/clean_and_profile_v2.py` | `data/reports/profile_v2_*.json` et `cleaning_report_v2.json` | ✅ |
+| REQ-14 | Imperfections réalistes documentées et traitées | 39 anomalies injectées, registre de réconciliation exhaustif (62 décisions) | `manifeste_generation_v2.json` + `registre_reconciliation_v2.json` | ✅ |
+| REQ-15 | Cadrage, acteurs, AS-IS / TO-BE, besoins | Chapitres 3–5 du rapport V2 + diagramme 01 | `docs/diagrams/01_as_is_to_be.svg` + rapport | ✅ |
+| REQ-16 | Conception, architecture, modèle de données, rôles/droits | Chapitre 6 du rapport V2 + diagrammes 02–04 | `docs/diagrams/02..04.svg` + rapport | ✅ |
+| REQ-17 | ≥ 3 modules standard utilisés et justifiés | Contacts (50 fiches scolaires), Calendrier (22 événements), Employés (10 fiches + 2 départements), Portail (`/my`) | `scripts/preuve_integration.py` (8/8) + rapport | ✅ |
+| REQ-18 | Module personnalisé (`ensiasd_school`) | `addons/ensiasd_school` v20.0.1.0.0 | Installé sur `ensiasd_erp` et `ensiasd_erp_test` | ✅ |
+| REQ-19 | Migration complète : nettoyage, mapping, import, contrôle qualité | `clean_and_profile_v2.py` + `import_ensiasd_v2.py` (idempotent) | 438 notes importées + 197 finales, 16 rejets nettoyage, 36 refus RG-18 | ✅ |
+| REQ-20 | Tests et recette (scénarios et résultats) | 38 tests automatisés + recette navigateur 3 profils | `logs/tests_*.log` (38/38) + captures V2 | ✅ |
+| REQ-21 | Déploiement et conduite du changement | Chapitre 12 du rapport + `docs/guides/deploiement_formation.md` | Plan de formation et parades documentés | ✅ |
+| REQ-22 | Fonction IA intégrée dans le module personnalisé | Workflow 5 états (`attente`, `en_cours`, `a_verifier`, `publie`, `erreur`) + worker immédiat + cron | `test_ia_async.py` + captures 12–14, 18–19 | ✅ |
+| REQ-23 | Intégration IA réelle (bouton, enregistré, consultable) | Bouton « Générer un résumé IA », persistance HTML, vérification professeur, consultation `/my/resume/<id>` | 3 résumés réels `gemini-3.5-flash-lite` (2,55–12,88 s) | ✅ |
+| REQ-24 | Choix du modèle justifié et méthode décrite | `gemini-3.5-flash-lite` (API OpenAI-compatible) après constat de latence >240 s sur Mistral/NVIDIA NIM | `docs/evaluation_ia/grille_evaluation.md` + rapport §9 | ✅ |
+| REQ-25 | Évaluation qualité sur quelques cours et limites | Grille sur 3 cours (`MGS-103`, `SDB-202`, `SDB-203`) | `docs/evaluation_ia/grille_evaluation.md` (confirm. humaine ouverte) | ✅ |
+| REQ-26 | Rapport ≤ 25 p, captures, répartition, lien code | Rapport V2 généré, captures réelles V2, tableau de répartition | Champ URL dépôt GitHub à compléter par le trinôme | ⚠️ (URL GitHub à renseigner) |
 
-## Règles de gestion (RG-01 → RG-14) — toutes ✅ via logs/tests_run11.log (31/31)
+## 2. Règles de gestion (`addons/ensiasd_school/models/regles.py`)
 
-| ID | Règle | Test | Preuve |
-|----|-------|------|--------|
-| RG-01 | Matricule étudiant unique | test_rg01_* | IntegrityError attendu |
-| RG-02 | Matricule prof unique | test_rg02_* | idem |
-| RG-03 | Note 0–20 | test_rg03_* | CHECK SQL |
-| RG-04 | Étudiant/module compatibles | test_rg04_* | ValidationError |
-| RG-05 | Prof limité à ses modules | test_rg05_* + capture 13 | 122 vs 706 notes |
-| RG-06 | Étudiant ne modifie pas | test_rg06_* | AccessError |
-| RG-07 | Étudiant ne voit que ses notes | test_rg07_* + capture 17 | 18/18 notes |
-| RG-08 | Cohérence référentielle | contraintes + tests | restrict/requis |
-| RG-09 | Pas de conflit EDT | test_rg09_* (3 cas) | ValidationError |
-| RG-10 | Pas de surveillance simultanée | test_rg10_* (2 cas) + rejet migration | ValidationError |
-| RG-11 | début < fin | test_rg11_* | ValidationError |
-| RG-12 | Support rattaché à un module | test_rg12_* | required |
-| RG-13 | Résumé lié au support | test_rg13_* | relation |
-| RG-14 | Étudiant : publiés de sa filière | test_rg14_* + captures 18/19 | 1 résumé visible |
+| Code | Règle | Mécanisme serveur | Test associé |
+|---|---|---|---|
+| RG-01 | Matricule étudiant unique | `UNIQUE(matricule)` (`etudiant.py`) | Contrainte SQL |
+| RG-02 | Identifiant professeur unique | `UNIQUE(matricule)` (`professeur.py`) | Contrainte SQL |
+| RG-03 | Note comprise entre 0 et 20 (absence `AB` ≠ 0) | `CHECK(valeur >= 0 AND valeur <= 20)` + champ `absent` (`note.py`) | `test_calcul_finale_formule_exacte_et_absence_ignoree` |
+| RG-04 | Compatibilité filière étudiant / module | `@api.constrains("etudiant_id", "module_id")` (`note.py`) | `test_rg04_etudiant_hors_filiere_refuse` |
+| RG-05 | Professeur limité aux notes de ses modules | Domaine `ir.access` + garde serveur `create`/`write` (`note.py`) | `test_professeur_limite_aux_notes_de_ses_modules` |
+| RG-06 | Étudiant en lecture seule sur ses notes | ACL `r` + profil Portail (`ir.access.csv`) | `test_etudiant_ne_cree_ni_ne_modifie_une_note` |
+| RG-07 | Étudiant ne consulte que ses propres notes | Domaine `etudiant_id.user_id = user.id` | `test_etudiant_lit_ses_notes_seulement` |
+| RG-08 | Cohérence référentielle | `ondelete="restrict"` / `"cascade"` + champs `required` | Contraintes ORM |
+| RG-09 | Pas de conflit d'emploi du temps (prof, salle, filière) | Moteur unifié `activite.py` (`create` et `write`, créneaux adjacents autorisés) | `test_rg09_*` (3 tests) |
+| RG-10 | Pas de double surveillance ni surveillance pendant son cours | `activite.py` + `surveillance.py` | `test_rg10_*` (2 tests) |
+| RG-11 | Heure de fin strictement postérieure au début | `activite.py` + `CHECK SQL` (`seance.py`, `evaluation.py`) | `test_rg11_fin_avant_debut` |
+| RG-12 | Dépôt de support limité aux modules du professeur | Garde serveur `support.py` | `test_rg12_support_hors_modules_refuse` |
+| RG-13 | Résumé rattaché au support (`ondelete="cascade"`) | `support_id` requis (`resume.py`) | `test_rg13_cascade_support_resume` |
+| RG-14 | Étudiant ne voit que les supports/résumés publiés de sa filière | Domaines `ir.access` + contrôleur `portal.py` | `test_etudiant_ne_voit_que_les_*` (3 tests) |
+| RG-15 | Une seule note par étudiant, module, type et session | `UNIQUE(etudiant_id, module_id, type, session)` (`note.py`) | `test_rg15_double_saisie_refusee` |
+| RG-16 | Seul un professeur du module assure séance ou évaluation | Moteur `activite.py` | `test_rg16_professeur_hors_module_refuse` |
+| RG-17 | Date d'activité dans l'année universitaire | `_date_dans_periode` (`annee.py` + `activite.py`) | `test_rg17_date_hors_periode_academique` |
+| RG-18 | Note rattachée à une évaluation passée et non annulée | `_verifier_vals_pre_creation` (`note.py`, y compris sous `sudo`) | `test_rg18_*` (2 tests) + 36 refus migration |
+| RG-19 | Note finale protégée ; calcul réservé à l'administration | Garde `create`/`write`/`calculer_notes_finales` (`note.py`) | `test_rg19_finale_protegee_contre_le_professeur` |
+| RG-20 | Pas de partage de salle/filière entre séance et évaluation | Moteur unifié `activite.py` | `test_rg20_salle_partagee_entre_seance_et_evaluation` |
 
-## Validations humaines restantes (identifiées)
+## 3. Actions humaines restantes avant remise
 
-- Confirmation de la répartition prévisionnelle du travail par le trinôme.
-- Renseignement de l'URL du dépôt distant avant remise (dépôt Git local initialisé).
-- Nom de l'enseignant sur la page de garde (champ « à compléter » volontaire).
-- Confirmation pédagogique des résumés IA par un enseignant.
-- Vérification finale du rapport par les trois membres.
+- Compléter le nom de l'enseignant encadrant et l'URL du dépôt GitHub sur la page de garde / section 15 du rapport si souhaité.
+- Confirmer la grille d'évaluation pédagogique humaine des 3 résumés IA et le tableau de répartition du travail entre les 3 membres.

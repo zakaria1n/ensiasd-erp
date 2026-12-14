@@ -39,7 +39,7 @@ centralisant la scolarité et offrant aux étudiants des résumés de cours gén
 
 **Limites constatées** : fichiers dispersés et concurrents, pas de contrôle d'accès
 (notes visibles par tous), formats incohérents (dates, téléphones), doublons
-(matricules), valeurs manquantes, références cassées (professeur P099, module GI-999),
+(matricules), valeurs manquantes, références cassées (professeur P099, module MGS-999),
 pas d'historique ni de traçabilité, calculs manuels d'erreur-prone, aucune automatisation
 des résumés de cours.
 

@@ -31,7 +31,7 @@ SEMAINE_COURS = {
     "vendredi": date(2026, 12, 18),
 }
 
-stats = {"created": {}, "skipped": {}, "erreurs": []}
+stats = {"created": {}, "updated": {}, "skipped": {}, "erreurs": []}
 
 
 def read_csv(name):
@@ -92,8 +92,13 @@ def import_professeurs():
     M = env["ensiasd.module"].sudo()
     for row in read_csv("professeurs.csv")[1:]:
         mat, nom, prenom, email, tel, grade, mods = row[:7]
-        if P.search([("matricule", "=", mat)], limit=1):
-            stats["skipped"]["professeurs"] = stats["skipped"].get("professeurs", 0) + 1
+        existant = P.search([("matricule", "=", mat)], limit=1)
+        if existant:
+            if email and existant.email != email:
+                existant.write({"email": email})
+                stats["updated"]["professeurs"] = stats["updated"].get("professeurs", 0) + 1
+            else:
+                stats["skipped"]["professeurs"] = stats["skipped"].get("professeurs", 0) + 1
             continue
         module_ids = [(6, 0, [M.search([("code", "=", c)], limit=1).id
                               for c in _split_pipe(mods)])]
@@ -107,8 +112,13 @@ def import_etudiants():
     E = env["ensiasd.etudiant"].sudo()
     for row in read_csv("etudiants.csv")[1:]:
         mat, nom, prenom, email, tel, nais, ville, fil, grp = row[:9]
-        if E.search([("matricule", "=", mat)], limit=1):
-            stats["skipped"]["etudiants"] = stats["skipped"].get("etudiants", 0) + 1
+        existant = E.search([("matricule", "=", mat)], limit=1)
+        if existant:
+            if email and existant.email != email:
+                existant.write({"email": email})
+                stats["updated"]["etudiants"] = stats["updated"].get("etudiants", 0) + 1
+            else:
+                stats["skipped"]["etudiants"] = stats["skipped"].get("etudiants", 0) + 1
             continue
         E.create({"matricule": mat, "nom": nom, "prenom": prenom, "email": email,
                   "telephone": tel, "date_naissance": nais or False, "ville": ville,
@@ -183,12 +193,14 @@ def import_notes():
             stats["skipped"]["notes"] = stats["skipped"].get("notes", 0) + 1
             continue
         try:
-            N.create({
-                "etudiant_id": _id("ensiasd.etudiant", [("matricule", "=", etu)]),
-                "module_id": _id("ensiasd.module", [("code", "=", mod)]),
-                "type": typ, "session": "normale",
-                "valeur": float(val), "absent": bool(int(absent or 0)),
-            })
+            # savepoint : un refus RG ne laisse aucune ligne partielle
+            with env.cr.savepoint():
+                N.create({
+                    "etudiant_id": _id("ensiasd.etudiant", [("matricule", "=", etu)]),
+                    "module_id": _id("ensiasd.module", [("code", "=", mod)]),
+                    "type": typ, "session": "normale",
+                    "valeur": float(val), "absent": bool(int(absent or 0)),
+                })
             stats["created"]["notes"] = stats["created"].get("notes", 0) + 1
         except Exception as err:
             stats["erreurs"].append(f"Note {etu}/{mod}/{typ}: {err}")
@@ -211,7 +223,7 @@ stats["seances_total"] = env["ensiasd.seance"].sudo().search_count([])
 stats["notes_total"] = env["ensiasd.note"].sudo().search_count([])
 stats["surveillances_total"] = env["ensiasd.surveillance"].sudo().search_count([])
 stats["evenements_agenda"] = env["calendar.event"].sudo().search_count(
-    [("name", "ilike", "IL-%")]) + env["calendar.event"].sudo().search_count(
+    [("name", "ilike", "MGS-%")]) + env["calendar.event"].sudo().search_count(
     [("name", "ilike", "SDB-%")])
 
 json.dump(stats, open(REPORT, "w", encoding="utf-8"), ensure_ascii=False, indent=2)

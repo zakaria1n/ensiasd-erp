@@ -1,85 +1,127 @@
 # -*- coding: utf-8 -*-
-"""Création des comptes de démonstration du projet ENSIASD-ERP.
+"""Création / mise en cohérence des comptes de démonstration V2 du projet ENSIASD-ERP.
 
-À exécuter depuis Odoo Shell :
-  python odoo-bin shell -c config\odoo_ensiasd.conf -d ensiasd_erp < scripts\setup_demo_users.py
+À exécuter depuis Odoo Shell (avec les variables .env chargées) :
+  python odoo-bin shell -c config\\odoo_ensiasd.conf -d ensiasd_erp < scripts\\setup_demo_users.py
 
-Comptes (environnement de démonstration académique, mot de passe à changer en production) :
-  - admin.ensiasd   : Administration scolarité (Admin2026!)
-  - a.elmansouri    : Professeur P001 Ahmed El Mansouri (Prof2026!)
-  - e2026001        : Étudiant 1 E2026001 GI2 (Etu2026!)
-  - e2026023        : Étudiant 2 E2026023 SDIA2 (Etu2026!)
-Idempotent : les comptes existants sont laissés inchangés.
+Comptes de démonstration (environnement académique local uniquement) :
+  - admin.ensiasd                        : Administration scolarité
+  - a.elmansouri@ensiasd.uiz.ac.ma       : Professeur P001 (MGS-101, MGS-103)
+  - n.lahlou@ensiasd.uiz.ac.ma           : Professeur P006 (SDB-201, SDB-206)
+  - mohamed.alaoui@etu.ensiasd.uiz.ac.ma : Étudiant E2026001 (filière MGSI, portail /my)
+  - aya.sabri@etu.ensiasd.uiz.ac.ma      : Étudiant E2026023 (filière SDBDIA, portail /my)
+Idempotent : réexécutable sans duplication.
 """
 import json
+import os
 from pathlib import Path
 
 ROOT = Path(r"D:\Dev\ERP_PROJET")
 REPORT = ROOT / "data" / "reports" / "demo_users.json"
 
+
+def _load_dotenv(path: Path):
+    if not path.exists():
+        return
+    for line in path.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        k, v = line.split("=", 1)
+        os.environ.setdefault(k.strip(), v.strip())
+
+
+_load_dotenv(ROOT / ".env")
+
 Users = env["res.users"].sudo()
 result = {}
 
-# Activer le français si nécessaire (chargé mais pas activé lors de la création de la base)
 lang_fr = env["res.lang"].sudo().with_context(active_test=False).search([("code", "=", "fr_FR")], limit=1)
 if lang_fr and not lang_fr.active:
     lang_fr.write({"active": True})
-    env.cr.commit()
     result["langue"] = "fr_FR activé"
 
 g_admin = env.ref("ensiasd_school.group_ensiasd_admin")
 g_prof = env.ref("ensiasd_school.group_ensiasd_professeur")
 g_etu = env.ref("ensiasd_school.group_ensiasd_etudiant")
 g_internal = env.ref("base.group_user")
+g_portal = env.ref("base.group_portal")
 
-
-def creer_ou_verifier(login, nom, password, groups, lien=None):
-    user = Users.search([("login", "=", login)], limit=1)
-    if user:
-        result[login] = "existant"
-        return user
-    user = Users.create({
-        "name": nom,
-        "login": login,
-        "password": password,
-        "email": login,
-        "lang": "fr_FR",
-        "group_ids": [(6, 0, [g.id for g in groups])],
-    })
-    result[login] = "créé"
-    return user
-
+pwd_admin = os.environ.get("ENSIASD_DEMO_PASSWORD_ADMIN") or "Admin2026!"
+pwd_prof = os.environ.get("ENSIASD_DEMO_PASSWORD_PROF") or "Prof2026!"
+pwd_etu = os.environ.get("ENSIASD_DEMO_PASSWORD_ETU") or "Etu2026!"
 
 # 1. Administration scolarité
-admin = creer_ou_verifier("admin.ensiasd", "Administration Scolarité ENSIASD", "Admin2026!", [g_internal, g_admin])
+admin = Users.search([("login", "=", "admin.ensiasd")], limit=1)
+if not admin:
+    admin = Users.create({
+        "name": "Administration Scolarité ENSIASD",
+        "login": "admin.ensiasd",
+        "password": pwd_admin,
+        "email": "scolarite@ensiasd.uiz.ac.ma",
+        "lang": "fr_FR",
+        "tz": "Africa/Casablanca",
+        "group_ids": [(6, 0, [g_internal.id, g_admin.id])],
+    })
+    result["admin.ensiasd"] = "créé"
+else:
+    admin.write({
+        "password": pwd_admin,
+        "group_ids": [(6, 0, [g_internal.id, g_admin.id])],
+        "lang": "fr_FR",
+    })
+    result["admin.ensiasd"] = "vérifié"
 
-# 2. Professeur P001 (El Mansouri Ahmed, GI-101 + GI-103)
-prof = env["ensiasd.professeur"].sudo().search([("matricule", "=", "P001")], limit=1)
-u_prof = creer_ou_verifier("a.elmansouri", "Ahmed El Mansouri", "Prof2026!", [g_internal, g_prof])
-if prof and not prof.user_id:
-    prof.write({"user_id": u_prof.id})
-    result["lien_professeur"] = "P001 → " + u_prof.login
 
-# 3. Étudiant 1 : E2026001 (GI2)
-etu1 = env["ensiasd.etudiant"].sudo().search([("matricule", "=", "E2026001")], limit=1)
-u_etu1 = creer_ou_verifier("e2026001", "Alaoui Mohamed", "Etu2026!", [g_internal, g_etu])
-if etu1 and not etu1.user_id:
-    etu1.write({"user_id": u_etu1.id, "email": "e2026001@etu.ensiasd.ac.ma"})
-    result["lien_etudiant1"] = "E2026001 → " + u_etu1.login
+def _lier_ou_creer_personne(model, matricule, groupe, pwd, old_logins=()):
+    rec = env[model].sudo().search([("matricule", "=", matricule)], limit=1)
+    if not rec:
+        result[matricule] = "fiche introuvable"
+        return
+    # Recherche d'un compte existant (email courant, ou ancien domaine .ac.ma)
+    candidats = [rec.email] + [
+        rec.email.replace(".uiz.ac.ma", ".ac.ma") if rec.email else ""
+    ] + list(old_logins)
+    user = Users.search([("login", "in", [c for c in candidats if c])], limit=1)
+    is_portal = (groupe == g_etu)
+    target_groups = [g_portal.id, groupe.id] if is_portal else [g_internal.id, groupe.id]
+    if user:
+        user.write({
+            "name": rec._nom_complet(),
+            "login": rec.email,
+            "email": rec.email,
+            "partner_id": rec.partner_id.id,
+            "password": pwd,
+            "lang": "fr_FR",
+            "tz": "Africa/Casablanca",
+            "group_ids": [(6, 0, target_groups)],
+        })
+        rec.write({"user_id": user.id})
+        if hasattr(rec, "employee_id") and rec.employee_id and rec.employee_id.user_id != user:
+            rec.employee_id.write({"user_id": user.id})
+        result[rec.email] = f"lié à {matricule} (existant mis à jour)"
+    else:
+        rec.action_creer_compte()
+        if rec.user_id:
+            rec.user_id.write({"password": pwd, "group_ids": [(6, 0, target_groups)]})
+        result[rec.email] = f"créé et lié à {matricule}"
 
-# 4. Étudiant 2 : E2026023 (SDIA2)
-etu2 = env["ensiasd.etudiant"].sudo().search([("matricule", "=", "E2026023")], limit=1)
-u_etu2 = creer_ou_verifier("e2026023", "Nada Sabri", "Etu2026!", [g_internal, g_etu])
-if etu2 and not etu2.user_id:
-    etu2.write({"user_id": u_etu2.id, "email": "e2026023@etu.ensiasd.ac.ma"})
-    result["lien_etudiant2"] = "E2026023 → " + u_etu2.login
 
-# admin interne (id 2) en français + profil administration pour la démo
+# 2. Professeurs démo
+_lier_ou_creer_personne("ensiasd.professeur", "P001", g_prof, pwd_prof)
+_lier_ou_creer_personne("ensiasd.professeur", "P006", g_prof, pwd_prof)
+
+# 3. Étudiants démo (1 MGSI + 1 SDBDIA, profil PORTAL)
+_lier_ou_creer_personne("ensiasd.etudiant", "E2026001", g_etu, pwd_etu)
+_lier_ou_creer_personne("ensiasd.etudiant", "E2026023", g_etu, pwd_etu)
+
+# Admin technique Odoo (id=2) : groupe admin ENSIASD + français
 u_admin_odoo = Users.browse(2)
-if not u_admin_odoo.has_group("ensiasd_school.group_ensiasd_admin"):
-    u_admin_odoo.write({"group_ids": [(4, g_admin.id)], "lang": "fr_FR"})
-    result["admin_odoo"] = "groupe administration ajouté"
+if u_admin_odoo.exists():
+    if not u_admin_odoo.has_group("ensiasd_school.group_ensiasd_admin"):
+        u_admin_odoo.write({"group_ids": [(4, g_admin.id)]})
+    result["admin_odoo"] = "ok"
 
 env.cr.commit()
 REPORT.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
-print("COMPTES DE DÉMO :", json.dumps(result, ensure_ascii=False))
+print("COMPTES DE DÉMO V2 :", json.dumps(result, ensure_ascii=False))

@@ -21,6 +21,7 @@ AUTORISES_DEMO = {
 MOTIFS_DEMO = re.compile(r"(Admin2026!|Prof2026!|Etu2026!)")
 MOTIFS_SECRETS = {
     "cle NVIDIA (nvapi-…)": re.compile(r"nvapi-[A-Za-z0-9_-]{12,}"),
+    "cle Google (AIza…)": re.compile(r"AIza[0-9A-Za-z_-]{30,}"),
     "cle OpenAI (sk-…)": re.compile(r"\bsk-[A-Za-z0-9_-]{20,}"),
     "jeton JWT": re.compile(r"\beyJ[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]{20,}"),
     "mot de passe en clair dans du code": re.compile(

@@ -1,32 +1,32 @@
 [
   {
     "titre": "Résumé IA — Génie logiciel : modélisation UML et cycle de développement",
-    "module": "GI-103",
+    "module": "MGS-103",
     "etat": "publie",
-    "modele": "mistralai/mistral-large-4-1t-a52b",
-    "temps_s": 101.45,
+    "modele": "gemini-3.5-flash-lite",
+    "temps_s": 2.55,
     "segments": 1,
-    "caracteres_resume": 3698,
-    "resume_extrait": "<h3>Introduction</h3>\n<p>Le génie logiciel applique une approche systématique, disciplinée et mesurable au développement, à l'exploitation et à la maintenance des logiciels, couvrant l'analyse, la conception, la programmation, les tests et la gestion de projet. Ce cours présente les fondamentaux de la modélisation UML, la traduction des modèles vers l'implémentation technique, ainsi que les pratiques agiles et d'intégration continue garantissant la qualité logicielle.</p>\n\n<h3>Concepts essentiels</h3>\n<ul>\n<li>Qualité logicielle évaluée selon des attributs externes (correction fonctionnelle, fiabilité, performance, utilisabilité) et internes (maintenabilité, testabilité, réutilisabilité)</li>\n<li>UML comme langage de modélisation visuelle standardisé pour représenter le système sous différ"
-  },
-  {
-    "titre": "Résumé IA — Administration de bases de données : sauvegarde, sécurité et performances",
-    "module": "SD-202",
-    "etat": "publie",
-    "modele": "mistralai/mistral-large-4-1t-a52b",
-    "temps_s": 146.3,
-    "segments": 1,
-    "caracteres_resume": 3522,
-    "resume_extrait": "<h3>Introduction</h3>\n<p>L'administrateur de bases de données (DBA) est garant de la disponibilité, de l'intégrité, de la sécurité et des performances du SGBD, en couvrant la conception physique, la gestion des droits, les sauvegardes et l'optimisation. Ce document présente trois piliers fondamentaux de son activité : la stratégie de sauvegarde et de restauration, la sécurisation des accès et la protection des données, ainsi que l'optimisation des performances.</p>\n\n<h3>Concepts essentiels</h3>\n<ul>\n<li>Responsabilités du DBA : disponibilité, intégrité, sécurité et performances du système, incluant la cohérence entre environnements (développement, test, production)</li>\n<li>Stratégies de sauvegarde mixtes combinant sauvegardes complètes, différentielles et incrémentales</li>\n<li>Principe d"
+    "caracteres_resume": 2991,
+    "resume_extrait": "<h3>Introduction</h3>\n<p>Le génie logiciel applique une approche systématique et mesurable pour concevoir, développer, exploiter et maintenir des applications de qualité. Ce résumé présente les concepts fondamentaux du génie logiciel, l'utilisation des diagrammes UML, le passage du modèle à l'implémentation, ainsi que les méthodes agiles.</p>\n\n<h3>Concepts essentiels</h3>\n<ul>\n  <li>Évaluation de la qualité logicielle à travers des attributs externes (correction, fiabilité, performance, utilisabilité) et internes (maintenabilité, testabilité, réutilisabilité).</li>\n  <li>Modélisation visuelle standardisée par le langage UML pour représenter les cas d'utilisation, la structure statique, les interactions temporelles et le cycle de vie des objets.</li>\n  <li>Traduction de la conception détaillée en schéma de base de données relationnel et mise en œuvre des contraintes métier.</li>\n  <li>Stratégie de test structurée comprenant les tests unitaires, les tests d'intégration et la recette fonctionnelle.</li>\n  <li>Organisation du développement via les méthodes agiles et l'intégration continue pour garantir des livraisons fréquentes et un retour utilisateur continu.</li>\n</ul>\n\n<h3>Définiti"
   },
   {
     "titre": "Résumé IA — Intégration d'un ERP : méthodologie et bonnes pratiques",
-    "module": "SD-203",
+    "module": "SDB-203",
     "etat": "publie",
-    "modele": "mistralai/mistral-large-4-1t-a52b",
-    "temps_s": 141.78,
+    "modele": "gemini-3.5-flash-lite",
+    "temps_s": 12.88,
     "segments": 1,
-    "caracteres_resume": 3711,
-    "resume_extrait": "<h3>Introduction</h3>\n<p>Un système ERP (Enterprise Resource Planning) est un logiciel intégré qui couvre l'ensemble des processus d'une organisation (achats, ventes, stocks, production, comptabilité, ressources humaines) sur une base de données unique et des processus standardisés. L'intégration ERP désigne l'ensemble des travaux permettant d'adapter le progiciel standard aux besoins spécifiques de l'organisation, incluant le paramétrage, les personnalisations, les migrations de données, les interfaces et la formation des utilisateurs. Ce document présente la méthodologie structurée en phases et les bonnes pratiques associées à ce type de projet.</p>\n\n<h3>Concepts essentiels</h3>\n<ul>\n<li>Base de données unique et processus standardisés, contrairement à une juxtaposition d'applications is"
+    "caracteres_resume": 2955,
+    "resume_extrait": "<h3>Introduction</h3>\n<p>Un système ERP (Enterprise Resource Planning) est un logiciel intégré unifiant l'ensemble des processus organisationnels autour d'une base de données unique. L'intégration de cet outil englobe le paramétrage, la personnalisation, la migration des données, les interfaces et la formation des utilisateurs pour adapter le progiciel standard aux besoins de l'organisation.</p>\n\n<h3>Concepts essentiels</h3>\n<ul>\n  <li>Couverture globale des processus d'entreprise : achats, ventes, stocks, production, comptabilité et ressources humaines.</li>\n  <li>Déroulement du projet par phases structurées, allant du cadrage initial jusqu'au déploiement.</li>\n  <li>Architecture de développement moderne reposant sur un ORM, des modèles déclaratifs et des vues en XML.</li>\n  <li>Sécurité et intégrité des données assurées à la fois au niveau des serveurs, des ACL et du filtrage des enregistrements.</li>\n  <li>Gestion rigoureuse des risques majeurs, notamment la complexité de la migration et la résistance au changement.</li>\n</ul>\n\n<h3>Définitions importantes</h3>\n<ul>\n  <li><strong>Intégration ERP :</strong> Ensemble des travaux permettant d'adapter le progiciel standard aux spécif"
+  },
+  {
+    "titre": "Résumé IA — Administration de bases de données : sauvegarde, sécurité et performances",
+    "module": "SDB-202",
+    "etat": "publie",
+    "modele": "gemini-3.5-flash-lite",
+    "temps_s": 2.62,
+    "segments": 1,
+    "caracteres_resume": 3091,
+    "resume_extrait": "<h3>Introduction</h3>\n<p>L'administration de bases de données est une fonction essentielle pour garantir la disponibilité, l'intégrité, la sécurité et l'efficacité des systèmes. Ce cours présente les missions fondamentales de l'administrateur (DBA) articulées autour de trois piliers : la stratégie de sauvegarde, la sécurité des accès et l'optimisation des performances.</p>\n\n<h3>Concepts essentiels</h3>\n<ul>\n  <li><strong>Rôle du DBA :</strong> Gestion de la disponibilité, de l'intégrité, de la sécurité et des performances, incluant la conception physique, la gestion des droits, la surveillance et la cohérence entre environnements.</li>\n  <li><strong>Stratégie de sauvegarde :</strong> Combinaison de sauvegardes complètes, différentielles, incrémentales et utilisation du journal des transactions pour la récupération.</li>\n  <li><strong>Principe du moindre privilège :</strong> Attribution stricte des droits nécessaires via des rôles plutôt que par des attributions directes.</li>\n  <li><strong>Protection et traçabilité :</strong> Authentification robuste, chiffrement (connexions et données au repos), journalisation et audits réguliers.</li>\n  <li><strong>Optimisation :</strong> Analyse"
   }
 ]

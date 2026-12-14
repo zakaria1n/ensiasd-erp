@@ -17,19 +17,19 @@
   },
   "exemples_formats": {
     "Référence": [
-      "CT-IL-101",
-      "CT-IL-102",
-      "CT-IL-103"
+      "CT-MGS-101",
+      "CT-MGS-102",
+      "CT-MGS-103"
     ],
     "Module": [
-      "IL-101",
-      "IL-102",
-      "IL-103"
+      "MGS-101",
+      "MGS-102",
+      "MGS-103"
     ],
     "Filière": [
-      "IL",
-      "IL",
-      "IL"
+      "MGSI",
+      "MGSI",
+      "MGSI"
     ],
     "Date": [
       "2026-11-16 00:00:00",

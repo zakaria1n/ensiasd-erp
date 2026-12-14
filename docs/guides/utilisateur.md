@@ -1,48 +1,33 @@
-# Guide utilisateur — ENSIASD-ERP
+# Guide utilisateur — ENSIASD-ERP (V2)
 
-## Administration scolarité
+## 1. Profil Administration scolarité
 
-**Tableaux de bord** : « Vue d'ensemble des filières » (kanban : effectifs, modules,
-moyenne générale par filière) et « Statistiques des notes » (pivot/graph par module et type).
+- **Tableau de bord Administration** : vue OWL temps réel (filières `MGSI` et `SDBDIA`, effectifs 22/18, moyennes générales 12,39 et 12,78 /20, taux de réussite, accès rapides) + « Vue d'ensemble des filières » (kanban) et « Statistiques des notes » (pivot/graph).
+- **Scolarité** :
+  - *Étudiants* : 40 fiches (`@etu.ensiasd.uiz.ac.ma`), création de compte portail, suivi des notes.
+  - *Professeurs* : 10 fiches, liaison automatique `res.users`, `hr.employee` et `res.partner`.
+  - *Filières / Modules* : rattachement des 12 modules (`MGS-101`..`106`, `SDB-201`..`206`), coefficients et enseignants.
+- **Pédagogie** :
+  - *Emplois du temps* : séances datées (`calendar`, vue semaine). Conflits enseignant/salle/filière bloqués côté serveur (RG-09).
+  - *Contrôles & Examens* : calendrier mensuel + surveillants (`42` surveillances générées) + création automatique d'événements `calendar.event` (RG-10 bloque les doubles surveillances simultanées).
+  - *Notes* : `218` notes de contrôle, `220` notes d'examen et `197` notes finales calculées (40 % contrôle + 60 % examen, configurable) = `635` notes. La note finale est en lecture seule (RG-19) et « AB » est tracé comme absence distincte de 0.
+- **Contenus & Configuration** : supervision des supports PDF (≤ 10 Mo), des résumés IA, des années universitaires et des paramètres IA/poids.
 
-**Scolarité**
-- *Étudiants* : créer un étudiant (matricule unique, filière obligatoire) ; bouton
-  « Créer le compte utilisateur » pour donner accès à l'espace étudiant ; onglet Notes.
-- *Professeurs* : fiche professeur (matricule unique), modules enseignés, compte
-  utilisateur, fiche employé et contact créées automatiquement.
-- *Filières / Modules* : rattachement modules ↔ filière, coefficients, volumes,
-  professeurs affectés (le premier devient responsable par défaut).
+## 2. Profil Professeur (Espace Professeur)
 
-**Pédagogie**
-- *Emplois du temps* : séances par filière (vue calendrier semaine). Les conflits
-  prof/salle/filière sont bloqués à la saisie (RG-09).
-- *Contrôles / Examens* : calendrier mensuel, professeur responsable + surveillants ;
-  un professeur ne peut pas surveiller deux évaluations simultanées (RG-10) ;
-  un événement d'agenda est créé automatiquement pour les professeurs concernés.
-- *Surveillances* : liste générée automatiquement depuis les évaluations.
-- *Notes* : contrôles, examens et **notes finales** (bouton sur une note finale :
-  « Recalculer les finales du module » ; formule 40 % contrôle + 60 % examen configurable
-  dans Configuration → Paramètres).
+- **Ma journée (Dashboard Professeur)** : vue synthétique des prochaines séances, surveillances et résumés en attente de relecture.
+- **Mes enseignements & Emploi du temps** : uniquement les modules et séances du professeur connecté.
+- **Saisie des notes** : lecture/écriture restreinte à ses propres modules (RG-05), bornée sur `[0, 20]` (RG-03), interdiction d'éditer les notes finales calculées (RG-19).
+- **Supports de cours & Résumés IA** :
+  1. Déposer un support PDF (≤ 10 Mo) et le publier (`Action → Publier`).
+  2. Cliquer sur **Générer le résumé IA** → un résumé passe en file d'attente (`En attente` → `En cours` → `À vérifier`) via un worker asynchrone non bloquant avec verrou SQL (`SKIP LOCKED`) et repli cron.
+  3. Relire/éditer le texte généré, cliquer sur **Marquer vérifié** (traçabilité obligatoire du relecteur humain + horodatage, jamais OdooBot), puis **Publier aux étudiants**.
+  4. En cas d'échec réseau/quota/API : état `Erreur` explicite avec motif et bouton **Relancer la génération**.
 
-**Contenus** : supports pédagogiques (PDF ≤ 10 Mo) et résumés IA (tous les profils).
+## 3. Profil Étudiant (Portail web `/my`)
 
-**Configuration** : années universitaires, poids contrôle/examen, fournisseur IA.
-
-## Professeur
-
-- *Mon emploi du temps* : vos séances uniquement.
-- *Saisie des notes* : uniquement les notes de vos modules affectés (lecture + écriture,
-  pas de suppression) ; notes bornées 0–20 à la saisie.
-- *Mes supports* : déposer un PDF de cours (brouillon → Publier), générer un résumé IA.
-- *Résumés IA* : bouton **Générer le résumé** (état « En génération » → « À vérifier »),
-  relire le contenu, **Marquer vérifié** puis **Publier aux étudiants**. En cas d'erreur
-  (clé manquante, réseau, timeout) : état « Erreur » avec le motif, bouton « Retenter ».
-
-## Étudiant
-
-- *Mon emploi du temps* : les séances de votre filière (vue calendrier).
-- *Mes contrôles / Mes examens* : calendriers de votre filière.
-- *Mes notes* : **vos** notes uniquement (contrôle, examen, note finale, appréciation) ;
-  lecture seule.
-- *Supports de cours* : uniquement les supports publiés de votre filière.
-- *Résumés IA* : uniquement les résumés publiés de votre filière (lecture seule).
+L'étudiant se connecte sur le portail web natif d'Odoo (`/my`) et dispose de quatre tuiles dédiées :
+- **Mon emploi du temps (`/my/emploi-du-temps`)** : séances datées et évaluations de sa filière uniquement.
+- **Mes notes (`/my/notes`)** : uniquement ses propres notes (contrôle, examen, note finale calculée, mention/validation) en lecture seule (RG-07).
+- **Supports de cours (`/my/supports`)** : supports publiés de sa filière avec téléchargement PDF et lien vers le résumé IA associé s'il est publié.
+- **Consultation du résumé (`/my/resume/<id>`)** : lecture seule des résumés IA validés et publiés pour sa filière (RG-14 : cloisonnement strict entre `MGSI` et `SDBDIA`).

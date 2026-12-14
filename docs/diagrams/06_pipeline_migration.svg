@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="455" viewBox="0 0 980 455">
+<rect width="980" height="455" fill="#FFFFFF"/>
+<text x="490.0" y="28" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="18" font-weight="bold" fill="#17365D">Pipeline de migration Excel vers Odoo (données V2 vérifiées)</text>
+<rect x="30" y="68" width="210" height="260" rx="8" fill="#FEF3C7" stroke="#B45309" stroke-width="1.5"/>
+<path d="M 38 68 H 232 Q 240 68 240 76 V 96 H 30 V 76 Q 30 68 38 68 Z" fill="#B45309"/>
+<text x="135.0" y="87" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="bold" fill="#FFFFFF">1. Sources brutes (Excel)</text>
+<text x="42" y="114" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#1E293B">• 7 fichiers (année 2026-2027)</text>
+<text x="42" y="131" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#1E293B">• 586 lignes brutes au total :</text>
+<text x="42" y="148" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#1E293B">  - Étudiants (41), Profs (11)</text>
+<text x="42" y="165" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#1E293B">  - Modules/Filières (13)</text>
+<text x="42" y="182" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#1E293B">  - Horaires (15)</text>
+<text x="42" y="199" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#1E293B">  - Contrôles (13), Examens (13)</text>
+<text x="42" y="216" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#1E293B">  - Notes (480)</text>
+<text x="42" y="233" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#1E293B">• 39 anomalies injectées</text>
+<rect x="270" y="68" width="225" height="260" rx="8" fill="#EBF2F7" stroke="#2B5B84" stroke-width="1.5"/>
+<path d="M 278 68 H 487 Q 495 68 495 76 V 96 H 270 V 76 Q 270 68 278 68 Z" fill="#2B5B84"/>
+<text x="382.5" y="87" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="bold" fill="#FFFFFF">2. Profilage &amp; Nettoyage</text>
+<text x="282" y="114" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#1E293B">• Normalisation : dates, tél.,</text>
+<text x="282" y="131" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#1E293B">  casse, domaine .uiz.ac.ma</text>
+<text x="282" y="148" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#1E293B">• Note « AB » → absent = vrai</text>
+<text x="282" y="165" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#1E293B">• 6 corrections de cellules</text>
+<text x="282" y="182" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#1E293B">• 39 domaines email migrés</text>
+<text x="282" y="199" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#1E293B">• 16 lignes rejetées (CSV)</text>
+<text x="282" y="216" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#1E293B">• Registre de réconciliation</text>
+<text x="282" y="233" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#1E293B">  exhaustif : 62 décisions</text>
+<rect x="525" y="68" width="215" height="260" rx="8" fill="#CCFBF1" stroke="#0F766E" stroke-width="1.5"/>
+<path d="M 533 68 H 732 Q 740 68 740 76 V 96 H 525 V 76 Q 525 68 533 68 Z" fill="#0F766E"/>
+<text x="632.5" y="87" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="bold" fill="#FFFFFF">3. Import ORM idempotent</text>
+<text x="537" y="114" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#1E293B">• Ordre référentiel strict :</text>
+<text x="537" y="131" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#1E293B">  Filières (2) → Modules (12)</text>
+<text x="537" y="148" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#1E293B">  → Profs (10) → Étudiants (40)</text>
+<text x="537" y="165" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#1E293B">  → Évaluations (11 CT + 11 EX)</text>
+<text x="537" y="182" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#1E293B">  → Séances datées (12)</text>
+<text x="537" y="199" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#1E293B">  → Notes (438 importées)</text>
+<text x="537" y="216" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#1E293B">• 36 refus RG-18 sur notes</text>
+<text x="537" y="233" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#1E293B">  d&#x27;évaluations rejetées</text>
+<rect x="770" y="68" width="185" height="260" rx="8" fill="#DCFCE7" stroke="#15803D" stroke-width="1.5"/>
+<path d="M 778 68 H 947 Q 955 68 955 76 V 96 H 770 V 76 Q 770 68 778 68 Z" fill="#15803D"/>
+<text x="862.5" y="87" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="bold" fill="#FFFFFF">4. Calculs &amp; Contrôle</text>
+<text x="782" y="114" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#1E293B">• Calcul 40 % CT + 60 % EX :</text>
+<text x="782" y="131" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#1E293B">  197 notes finales calculées</text>
+<text x="782" y="148" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#1E293B">  (23 ignorées dont AB)</text>
+<text x="782" y="165" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#1E293B">• 50 contacts créés</text>
+<text x="782" y="182" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#1E293B">• 10 fiches employés RH</text>
+<text x="782" y="199" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#1E293B">• 22 événements Calendrier</text>
+<text x="782" y="216" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#1E293B">• 42 surveillances miroirs</text>
+<text x="782" y="233" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#1E293B">• 2e passage = 0 création</text>
+<line x1="240" y1="198" x2="264.0" y2="198.0" stroke="#17365D" stroke-width="2.4"/>
+<polygon points="270.0,198.0 262.2,202.5 262.2,193.5" fill="#17365D"/>
+<line x1="495" y1="198" x2="519.0" y2="198.0" stroke="#17365D" stroke-width="2.4"/>
+<polygon points="525.0,198.0 517.2,202.5 517.2,193.5" fill="#17365D"/>
+<line x1="740" y1="198" x2="764.0" y2="198.0" stroke="#17365D" stroke-width="2.4"/>
+<polygon points="770.0,198.0 762.2,202.5 762.2,193.5" fill="#17365D"/>
+<rect x="30" y="352" width="925" height="76" rx="8" fill="#F8FAFC" stroke="#17365D" stroke-width="1.5"/>
+<path d="M 38 352 H 947 Q 955 352 955 360 V 380 H 30 V 360 Q 30 352 38 352 Z" fill="#17365D"/>
+<text x="492.5" y="371" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="bold" fill="#FFFFFF">RÉCONCILIATION DES CHIFFRES DE MIGRATION</text>
+<text x="42" y="398" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#1E293B">• 586 brutes − 16 rejets nettoyage = 570 nettoyées − 36 refus RG-18 = 534 lignes sources importées dans Odoo.</text>
+<text x="42" y="415" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#1E293B">• 438 notes importées (218 contrôles + 220 examens) + 197 notes finales calculées = 635 enregistrements de notes en base.</text>
+</svg>

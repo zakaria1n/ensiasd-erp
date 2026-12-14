@@ -1,90 +1,58 @@
-# Plan de déploiement et conduite du changement — ENSIASD-ERP
+# Plan de déploiement et conduite du changement — ENSIASD-ERP (V2)
 
-> Contexte : ce plan décrit le déploiement **cible** dans l'établissement. La réalisation
-> du projet est restée, conformément au cadre autorisé, sur l'environnement local
-> (instance dédiée port 8070). Aucun déploiement réel dans l'infrastructure de l'ENSIASD
-> n'a été effectué.
+> Contexte : ce plan décrit le déploiement **cible** à l'ENSIASD Taroudant (Université Ibn Zohr). Dans le cadre de ce projet académique, le système fonctionne exclusivement en local sur une instance dédiée (`http://localhost:8070`, base `ensiasd_erp`) avec des données fictives.
 
 ## 1. Préparation de l'environnement cible
 
-1. Serveur dédié (ou VM) avec Odoo 20 Community + PostgreSQL 16, sauvegardes automatiques.
-2. Environnements séparés : **test** (recette), **production**. Aucun accès direct de
-   développement à la production.
-3. Configuration durcie : `list_db = False`, `dbfilter` explicite, workers adaptés,
-   HTTPS par proxy inverse, limites mémoire, `admin_passwd` fort.
-4. Module `ensiasd_school` déployé depuis le dépôt Git versionné (aucune copie manuelle).
-5. Paramétrage établissement : filières/modules réels, années, départements HR, logo officiel.
+1. Serveur dédié (ou VM) avec Odoo 20 Community + PostgreSQL 16 et sauvegardes quotidiennes automatisées.
+2. Séparation stricte des environnements : **test / recette** (`ensiasd_erp_test`) et **production** (`ensiasd_erp`).
+3. Durcissement de la configuration : `list_db = False`, `dbfilter` explicite, workers adaptés, proxy inverse HTTPS, `admin_passwd` fort, secrets externes dans `.env` / variables système.
+4. Déploiement du module `ensiasd_school` depuis le dépôt Git versionné (sans modification du cœur Odoo).
+5. Paramétrage établissement : filières réelles (`MGSI`, `SDBDIA`, etc.), coefficients, année universitaire et identité visuelle officielle.
 
 ## 2. Reprise des données réelles
 
-1. Extraction des fichiers Excel réels de l'administration (les 7 types de fichiers).
-2. Rejouer le pipeline : `migration/clean_and_profile.py` → revue humaine du rapport de
-   nettoyage (les lignes rejetées sont arbitrées par l'administration, pas corrigées en
-   silence) → import ORM → contrôle de qualité (comptages, échantillons, intégrité).
-3. Congélation des sources : fichiers originaux archivés en lecture seule.
+1. Collecte des 7 fichiers Excel source de la scolarité (figés en lecture seule).
+2. Exécution du pipeline `migration/clean_and_profile_v2.py` → arbitrage humain des lignes rejetées (aucune correction silencieuse sur données ambiguës) → import ORM idempotent (`migration/import_ensiasd_v2.py`).
+3. Contrôle de cohérence poste à poste : effectifs, absence de doublons, calcul des notes finales (40 % / 60 %).
 
 ## 3. Validation préalable (recette)
 
-- Rejouer les 31 tests automatisés sur l'environnement de test avec les données réelles.
-- Recette métier par profil (scénarios du guide de démonstration) signée par :
-  l'administration scolarité, 2-3 professeurs volontaires, représentants étudiants.
-- Test de charge simple : saisie simultanée des notes en période de contrôle.
+- Exécution des **38 tests automatisés** (`scripts/run_tests.ps1`) sur l'environnement de recette (`0 failed, 0 error(s)`).
+- Recette métier des 3 profils (Administration, Professeur, Portail Étudiant `/my`) avec scénarios réels.
+- Contrôle de non-exposition des secrets (`scripts/check_secrets.py`).
 
 ## 4. Sauvegardes et retour arrière
 
-- Sauvegarde complète base + filestore avant chaque étape ; rétention 30 jours.
-- **Plan de retour arrière** : en cas d'incident bloquant en production, restauration de
-  la base de la veille et retour au fonctionnement Excel en parallèle pendant la résolution
-  (l'ancien processus n'est arrêté qu'après la bascule confirmée).
+- Sauvegarde base PostgreSQL + filestore avant toute mise à jour ; rétention 30 jours.
+- **Plan de retour arrière** : en cas d'anomalie bloquante au démarrage, maintien temporaire des feuilles Excel en lecture de secours et restauration de la sauvegarde de la veille.
 
 ## 5. Déploiement pilote
 
-- Périmètre réduit : **2 filières** (les plus impliquées), 1 semestre.
-- Saisie des notes des contrôles dans Odoo ; examens en double contrôle papier/Odoo.
-- Point hebdomadaire anomalies (registre + gravité + correctif).
-- Critères d'extension : zéro anomalie bloquante, satisfaction ≥ 3/5, données fiables
-  (écarts Excel/Odoo = 0).
+- Démarrage progressif sur 2 filières pilotes (`MGSI` et `SDBDIA`) durant un semestre.
+- Point hebdomadaire sur les anomalies et ajustement des exports/vues sans double saisie.
 
 ## 6. Risques et parades
 
 | Risque | Impact | Parade |
 |---|---|---|
-| Qualité des données réelles pire que prévu | Migration retardée | Profilage en amont + arbitrages administratifs documentés |
-| Résistance des enseignants | Adoption faible | Formation courte, accompagnement en salle des profs, « ambassadeurs » par filière |
-| Pic de charge en période d'examens | Lenteurs | Dimensionnement workers, saisie étalée, suivi indicateurs |
-| Dépendance au fournisseur IA | Résumés indisponibles | Architecture pluggable (provider interchangeable), mode dégradé clair, clé de secours |
-| Perte de confiance après un incident | Retour Excel | Communication transparente + correctifs tracés + double contrôle temporaire |
+| Données Excel hétérogènes ou incomplètes | Retards de bascule | Profilage amont + registre de réconciliation tracé + rejets explicites |
+| Résistance des enseignants au changement | Saisies tardives | Accompagnement court (1 h), dashboard « Ma journée » simplifié, calcul automatique des finales |
+| Indisponibilité ou quota du fournisseur IA | Résumés en attente | Architecture pluggable (changement de fournisseur via configuration/ENV sans toucher au code), état `Erreur` + relance |
+| Fuite accidentelle de clé API ou donnée personnelle | Non-conformité | Clés uniquement dans `.env`, interdiction d'inclure des noms d'étudiants dans les prompts IA |
 
-## 7. Gestion des résistances
+## 7. Plan de formation et conduite du changement
 
-- Impliquer tôt les acteurs (ateliers de recette), montrer le gain concret
-  (fin des doubles saisies, calcul automatique des finales).
-- Période de **double fonctionnement maîtrisée** (Excel = source secondaire), arrêt
-  progressif par étapes signées.
-- Canal d'écoute : formulaire d'incidents + référent par filière ; traiter les irritants
-  mineurs vite (ils font échouer les projets ERP plus que les gros).
-
-## 8. Plan de formation
-
-| Public | Durée | Contenu | Support |
+| Public | Durée | Contenu principal | Support |
 |---|---|---|---|
-| Administration scolarité | 2 × 2 h | Cycle complet : étudiants, emplois du temps, évaluations, notes finales, tableau de bord, rejets de migration | `utilisateur.md` + TP guidé |
-| Professeurs (par filière) | 1 h + 30 min Q/R | Saisie des notes, dépôt de support, génération/vérification/publication du résumé IA, agenda | Fiche recto-verso + captures |
-| Étudiants | 20 min (prérentrée) | Consulter notes/EDT/contrôles, supports et résumés publiés | Vidéo courte + guide d'une page |
-| Administrateur technique | 1 jour | Sauvegardes/restauration, logs, clés IA, mises à jour du module, gestion des accès | `installation.md` + runbook |
+| Administration scolarité | 2 × 2 h | Gestion étudiants/professeurs, emplois du temps sans conflit, évaluations/surveillances, recalcul des notes finales, traitement des rejets de migration | `utilisateur.md` + atelier pratique |
+| Professeurs (par filière) | 1 h + 30 min Q/R | Dashboard « Ma journée », saisie des notes, dépôt PDF, génération IA asynchrone, relecture humaine (`Marquer vérifié`) et publication | Fiche pratique + démonstration |
+| Étudiants | 15 min (réunion de rentrée) | Accès portail `/my` : notes, emploi du temps daté, téléchargement des supports et lecture des résumés publiés | Guide 1 page |
+| Administrateur technique | 1 jour | Configuration `.env`, sauvegardes, `start_instance.ps1`, exécution des 38 tests et contrôle secrets | `installation.md` + `lancement.md` |
 
-## 9. Support et maintenance
+## 8. Indicateurs de suivi après bascule
 
-- Niveau 1 : administration scolarité (questions d'usage).
-- Niveau 2 : administrateur technique (comptes, accès, anomalies).
-- Niveau 3 : équipe d'intégration (correctifs module, mises à jour).
-- Routine : sauvegarde quotidienne testée mensuellement ; revue des accès chaque semestre ;
-  mise à jour du module sur la base de test avant production.
-
-## 10. Indicateurs de réussite
-
-- 100 % des notes du semestre saisies dans Odoo (zéro double saisie).
-- Écart Excel/Odoo = 0 sur un échantillon contrôlé.
-- ≥ 1 support publié avec résumé IA vérifié par module et par semestre (cible réaliste).
-- Délai moyen de génération IA < 3 min accepté par les professeurs.
-- Tickets incidents < 5/semaine après 2 mois ; satisfaction utilisateurs ≥ 3,5/5.
+- 100 % des notes de contrôle et d'examen saisies dans Odoo (0 fichier Excel parallèle).
+- 0 divergence sur les moyennes et notes finales calculées.
+- ≥ 1 support publié avec résumé IA relu et validé par module sur la période pilote.
+- Temps de génération IA constaté compatible avec l'usage courant (< 30 s avec `gemini-3.5-flash-lite`, relance possible en un clic).
