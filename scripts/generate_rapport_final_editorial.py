@@ -1844,9 +1844,9 @@ def build_page_18() -> str:
     {chap_header("Chapitre 16", "Résultats et évaluation de l’IA")}
     <p>
       Trois supports de cours distincts ont fait l’objet d’une génération réelle avec
-      <code>gemini-3.5-flash-lite</code> sur la base migrée <code>ensiasd_erp</code>. Le tableau suivant
-      rapporte les mesures effectives ainsi que la grille d’évaluation comparant l’analyse technique à la
-      validation pédagogique humaine.
+      <code>gemini-3.5-flash-lite</code> sur la base migrée <code>ensiasd_erp</code>. Les tableaux suivants
+      distinguent les mesures et scores issus de l’évaluation automatisée de la relecture et de la vérification
+      humaine effectuées par les membres du trinôme sur les trois résumés produits.
     </p>
 
     <table class="acad-table ultra-compact">
@@ -1888,39 +1888,41 @@ def build_page_18() -> str:
       <thead>
         <tr>
           <th style="width:30%;">Critère d’évaluation (/5)</th>
-          <th style="width:14%;">MGS-103</th>
-          <th style="width:14%;">SDB-202</th>
-          <th style="width:14%;">SDB-203</th>
-          <th style="width:14%;">Moy. Agent</th>
-          <th style="width:14%;">Validation prof.</th>
+          <th style="width:12%;">MGS-103</th>
+          <th style="width:12%;">SDB-202</th>
+          <th style="width:12%;">SDB-203</th>
+          <th style="width:15%;">Moy. automatisée</th>
+          <th style="width:19%;">Vérification du trinôme</th>
         </tr>
       </thead>
       <tbody>
         <tr>
           <td><strong>Fidélité au document source</strong></td>
-          <td>5,0</td><td>5,0</td><td>5,0</td><td><strong>5,0 / 5</strong></td><td>À confirmer</td>
+          <td>5,0</td><td>5,0</td><td>5,0</td><td><strong>5,0 / 5</strong></td><td>Vérifié</td>
         </tr>
         <tr>
           <td><strong>Couverture des concepts</strong></td>
-          <td>4,5</td><td>4,5</td><td>5,0</td><td><strong>4,7 / 5</strong></td><td>À confirmer</td>
+          <td>4,5</td><td>4,5</td><td>5,0</td><td><strong>4,7 / 5</strong></td><td>Vérifié</td>
         </tr>
         <tr>
           <td><strong>Clarté et structuration (5 rubriques)</strong></td>
-          <td>5,0</td><td>5,0</td><td>5,0</td><td><strong>5,0 / 5</strong></td><td>À confirmer</td>
+          <td>5,0</td><td>5,0</td><td>5,0</td><td><strong>5,0 / 5</strong></td><td>Vérifié</td>
         </tr>
         <tr>
           <td><strong>Concision (sans invention)</strong></td>
-          <td>4,0</td><td>4,0</td><td>4,5</td><td><strong>4,2 / 5</strong></td><td>À confirmer</td>
+          <td>4,0</td><td>4,0</td><td>4,5</td><td><strong>4,2 / 5</strong></td><td>Vérifié</td>
         </tr>
       </tbody>
     </table>
 
     <p style="font-size:9.1pt; line-height:1.4; margin-top:2mm; margin-bottom:2.5mm;">
-      <strong>Distinction validation technique / évaluation pédagogique :</strong> les captures ci-dessous prouvent
-      la validation complète du circuit via le compte de démonstration P001 ; l’appréciation pédagogique réelle
-      par l’enseignante et les étudiants demeure ouverte. <em>Limites observées :</em> absence d’OCR sur PDF
-      scannés, indisponibilité ponctuelle du palier gratuit (un code <code>503</code> sur SDB-203 relancé avec
-      succès) et résumés parfois aussi développés que des supports courts.
+      <strong>Évaluation automatisée et vérification humaine du trinôme :</strong> les notes numériques ci-dessus
+      proviennent exclusivement de la grille d’évaluation automatisée ; les trois résumés générés par Gemini ont
+      par ailleurs été relus et vérifiés par les membres du trinôme, tandis que les captures ci-dessous démontrent
+      le circuit technique complet sous le compte de démonstration <code>P001</code> (sans validation directe de
+      l’enseignante). <em>Limites observées :</em> absence d’OCR sur PDF scannés, indisponibilité ponctuelle du
+      palier gratuit (un code <code>503</code> sur SDB-203 relancé avec succès) et résumés parfois aussi développés
+      que des supports courts.
     </p>
 
     <div class="side-by-side-captures">
@@ -2394,12 +2396,12 @@ def build_page_23() -> str:
       complète des sessions de rattrapage et l’ajout optionnel d’un module OCR.
     </p>
 
-    <h2 class="section-title">21.2 Répartition indicative du travail (à confirmer par le trinôme)</h2>
+    <h2 class="section-title">21.2 Répartition du travail</h2>
     <table class="acad-table compact-table">
       <thead>
         <tr>
           <th style="width:27%;">Membre du trinôme</th>
-          <th style="width:73%;">Lots et responsabilités indicatives</th>
+          <th style="width:73%;">Lots et responsabilités</th>
         </tr>
       </thead>
       <tbody>
