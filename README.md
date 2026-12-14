@@ -68,11 +68,17 @@
 
 ## Architecture générale
 
+L’architecture privilégie une intégration directe et isolée sur poste Windows natif, séparant clairement les accès utilisateurs, le serveur applicatif Odoo 20, la persistance PostgreSQL/filestore et le fournisseur IA externe :
+
 <p align="center">
-  <img src="docs/diagrams/02_architecture_generale.png" alt="Architecture générale ENSIASD-ERP" width="760" />
+  <img src="docs/diagrams/02_architecture_generale.png" alt="Architecture technique ENSIASD-ERP" width="840" />
 </p>
 
-L’instance dédiée écoute exclusivement en local (`127.0.0.1:8070`, filtre `dbfilter = ^ensiasd_erp$`, `list_db = False`) afin de préserver les éventuels services Odoo existants sur le port `8069`. Les détails de conception et les 20 règles de gestion sont documentés dans [docs/architecture/cadrage.md](docs/architecture/cadrage.md) et [docs/architecture/conception.md](docs/architecture/conception.md).
+- **Couche applicative Odoo 20 (`127.0.0.1:8070`)** : instance locale dédiée (`dbfilter = ^ensiasd_erp$`, `list_db = False`) hébergeant le module personnalisé `ensiasd_school`, les quatre modules standard paramétrés (*Contacts*, *Calendrier*, *Employés*, *Portail*) et le portail web étudiant `/my`.
+- **Persistance locale et stockage documentaire** : base PostgreSQL 16 isolée (`ensiasd_erp`, complétée par `ensiasd_erp_test` pour la recette) et *filestore* local pour les supports PDF (≤ 10 Mo), sans interaction avec les bases historiques ni avec le port `8069`.
+- **Service IA externe (HTTPS)** : traitement asynchrone des résumés via **Google Gemini** (`gemini-3.5-flash-lite`) en utilisant une clé API stockée hors Git dans `.env`, avec transmission exclusive du texte pédagogique extrait (aucune donnée nominative d’étudiant) et validation humaine obligatoire avant publication.
+
+Les détails complets de modélisation, la matrice des droits et les 20 règles de gestion sont documentés dans [docs/architecture/cadrage.md](docs/architecture/cadrage.md) et [docs/architecture/conception.md](docs/architecture/conception.md).
 
 ---
 
