@@ -2,7 +2,7 @@
 """
 Générateur du rapport académique final ENSIASD-ERP (23 pages).
 Direction artistique universitaire validée :
-  - Page 1 conservée à l'identique depuis docs/rapport/Rapport_Final_ERP_ENSIASD_Logo.pdf
+  - Page 1 conservée à l'identique depuis docs/rapport/assets/couverture_ensiasd.pdf
   - Pages 2 à 23 composées en HTML/CSS (Playwright Chromium -> A4 PDF)
   - Palette issue de la couverture : bleu marine #173B58, accent sarcelle #168779, fond blanc #FFFFFF
   - Illustrations hybrides (Nano Banana + logos SVG officiels + tracés vectoriels)
@@ -25,7 +25,7 @@ import fitz
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT_DIR = ROOT / "docs" / "rapport"
-COVER_PDF = OUT_DIR / "Rapport_Final_ERP_ENSIASD_Logo.pdf"
+COVER_PDF = OUT_DIR / "assets" / "couverture_ensiasd.pdf"
 FINAL_PDF = OUT_DIR / "Rapport_Final_ERP_ENSIASD.pdf"
 
 ASSETS_LOGOS = OUT_DIR / "assets" / "logos"
@@ -2661,7 +2661,7 @@ def main():
         )
         browser.close()
 
-    # Assemblage final : Page 1 exacte de Rapport_Final_ERP_ENSIASD_Logo.pdf + Pages 2..23
+    # Assemblage final : Page 1 exacte de couverture_ensiasd.pdf + Pages 2..23
     cover_doc = fitz.open(str(COVER_PDF))
     body_doc = fitz.open(str(body_pdf))
     out_doc = fitz.open()

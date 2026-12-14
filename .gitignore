@@ -1,37 +1,55 @@
-# Secrets (configurations générées par setup_config.py : jamais versions)
+# Secrets et configurations locales (jamais versionnés)
 .env
+.env.*
+!.env.example
 config/odoo_ensiasd.conf
 config/odoo_ensiasd_test.conf
+config/*.conf
 
-# Python
+# Python & tests
 __pycache__/
-*.pyc
+*.py[cod]
+*$py.class
 .venv/
+.pytest_cache/
+.coverage
 
-# Données sensibles / lourdes
+# Données d'exécution et journaux Odoo
 data/odoo_data/
 data/sessions/
 logs/
 *.log
 addons/ensiasd_school/tests/*.attach
 
-# Sauvegardes de bases
+# Sauvegardes PostgreSQL privées
 backups/
 *.dump
 *.sql
 
-# Rapport source intermédiaire et aperçus locaux
+# Générations et aperçus intermédiaires du rapport
 docs/rapport/build/
 docs/rapport/_build_final/
 docs/rapport/_crops/
 docs/rapport/final_previews/
 docs/rapport/prototype/
 
-# Odoo
-addons/*/__pycache__/
+# IDE, OS et fichiers de travail temporaires
+.vscode/
+.idea/
+.cursor/
+.claude/
+Thumbs.db
+.DS_Store
+*.tmp
+*.bak
+*.swp
+_archive*/
+AGENTS.md
+CLAUDE.md
+GEMINI.md
+video_presentation/
+docs/video/
 
-# Binaires exterieurs (ex. plantuml.jar) : jamais versions
+# Binaires externes (ex. wkhtmltopdf, plantuml)
 tools/
 *.jar
-# Rapports d'audit temporaires
-audits/*.log

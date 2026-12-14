@@ -89,10 +89,32 @@ les listes, et les méthodes métier (`ensiasd.note.create/write`) lèvent `User
 même en accès direct. Champ `res.users` calculé (`ensiasd_professeur_id`,
 `ensiasd_etudiant_id`) pour exprimer les domaines.
 
-## 5. Règles de gestion (RG-01 → RG-20)
+## 5. Règles de gestion (`RG-01` → `RG-20`)
 
-Voir `TRACEABILITY.md` — chacune est implémentée au niveau serveur et couverte par
-la suite de tests automatisés (38 tests, 0 échec).
+Chacune des 20 règles métier est appliquée côté serveur (`addons/ensiasd_school/models/regles.py` et modèles associés) et couverte par la suite de 38 tests automatisés :
+
+| Code | Règle métier | Mécanisme serveur | Suite / Test associé |
+|---|---|---|---|
+| `RG-01` | Matricule étudiant unique | `UNIQUE(matricule)` (`etudiant.py`) | Contrainte SQL |
+| `RG-02` | Identifiant professeur unique | `UNIQUE(matricule)` (`professeur.py`) | Contrainte SQL |
+| `RG-03` | Note comprise entre `0` et `20` (`AB` ≠ `0`) | `CHECK(valeur >= 0 AND valeur <= 20)` + `absent` (`note.py`) | `test_calcul_finale_formule_exacte_et_absence_ignoree` |
+| `RG-04` | Compatibilité filière étudiant / module | `@api.constrains("etudiant_id", "module_id")` (`note.py`) | `test_rg04_etudiant_hors_filiere_refuse` |
+| `RG-05` | Professeur limité aux notes de ses modules | Domaine `ir.access` + garde `create`/`write` (`note.py`) | `test_professeur_limite_aux_notes_de_ses_modules` |
+| `RG-06` | Étudiant en lecture seule sur ses notes | ACL `r` (`ir.access.csv`) | `test_etudiant_ne_cree_ni_ne_modifie_une_note` |
+| `RG-07` | Étudiant ne consulte que ses propres notes | Domaine `etudiant_id.user_id = user.id` | `test_etudiant_lit_ses_notes_seulement` |
+| `RG-08` | Intégrité référentielle | `ondelete="restrict"` / `"cascade"` + champs `required` | Contraintes ORM |
+| `RG-09` | Pas de conflit d'emploi du temps (prof, salle, filière) | Moteur unifié `activite.py` (`create`/`write`, contigus acceptés) | `test_rg09_*` (3 tests) |
+| `RG-10` | Pas de double surveillance ni surveillance pendant son cours | `activite.py` + `surveillance.py` | `test_rg10_*` (2 tests) |
+| `RG-11` | Heure de fin strictement postérieure au début | `activite.py` + `CHECK SQL` (`seance.py`, `evaluation.py`) | `test_rg11_fin_avant_debut` |
+| `RG-12` | Dépôt de support limité aux modules du professeur | Garde serveur (`support.py`) | `test_rg12_support_hors_modules_refuse` |
+| `RG-13` | Résumé rattaché au support (`ondelete="cascade"`) | `support_id` requis (`resume.py`) | `test_rg13_cascade_support_resume` |
+| `RG-14` | Étudiant limité aux supports/résumés publiés de sa filière | Domaines `ir.access` + contrôleur `portal.py` | `test_etudiant_ne_voit_que_les_*` (3 tests) |
+| `RG-15` | Unicité de la note par étudiant, module, type et session | `UNIQUE(etudiant_id, module_id, type, session)` (`note.py`) | `test_rg15_double_saisie_refusee` |
+| `RG-16` | Seul un professeur du module assure séance ou évaluation | Moteur `activite.py` | `test_rg16_professeur_hors_module_refuse` |
+| `RG-17` | Date d'activité dans l'année universitaire active | `_date_dans_periode` (`annee.py` + `activite.py`) | `test_rg17_date_hors_periode_academique` |
+| `RG-18` | Note rattachée à une évaluation passée et non annulée | `_verifier_vals_pre_creation` (`note.py`) | `test_rg18_*` (2 tests) + 36 refus migration |
+| `RG-19` | Note finale calculée et protégée (administration seule) | Garde `create`/`write`/`calculer_notes_finales` (`note.py`) | `test_rg19_finale_protegee_contre_le_professeur` |
+| `RG-20` | Pas de partage de salle/filière entre séance et évaluation | Moteur unifié `activite.py` | `test_rg20_salle_partagee_entre_seance_et_evaluation` |
 
 ## 6. Architecture du service IA (`services/ai_provider.py`)
 

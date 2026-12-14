@@ -33,4 +33,4 @@ Se connecter sur `/my` avec `mohamed.alaoui@etu.ensiasd.uiz.ac.ma` (`Etu2026!`, 
 4. Optionnel : se connecter avec `aya.sabri@etu.ensiasd.uiz.ac.ma` (`SDBDIA`) pour prouver qu'aucun contenu `MGSI` n'est visible (RG-14).
 
 ## 6. Tests et sécurité (1 min)
-Montrer `TRACEABILITY.md` et le journal `scripts/run_tests.ps1` : **38 tests**, **0 échec**, **0 erreur** (règles métier RG-01..RG-20, portail, isolation et sécurité serveur), plus `scripts/check_secrets.py` (aucun secret dans le dépôt).
+Montrer `docs/architecture/conception.md` et le journal `scripts/run_tests.ps1` : **38 tests**, **0 échec**, **0 erreur** (règles métier RG-01..RG-20, portail, isolation et sécurité serveur), plus `scripts/check_secrets.py` (aucun secret dans le dépôt).

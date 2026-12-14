@@ -18,7 +18,7 @@ python -I scripts\setup_config.py
 Fichiers concernés :
 - `config\odoo_ensiasd.conf.example` — modèle versionné (sans secret)
 - `.env` — `ENSIASD_DB_PASSWORD`, `ENSIASD_DB_ADMIN_PASSWD`, clés IA, mots de passe démo (à créer depuis `.env.example`, ne pas versionner)
-- `config\odoo_ensiasd.conf` et `config\odoo_ensiasd_test.conf` — générés (ports 8070/8071 et 8099/8072, `dbfilter = ^ensiasd_erp.*$`, filestore `data\odoo_data`, ignorés par Git)
+- `config\odoo_ensiasd.conf` et `config\odoo_ensiasd_test.conf` — générés (ports 8070/8071 et 8099/8072, `dbfilter = ^ensiasd_erp$` et `^ensiasd_erp_test$`, filestore `data\odoo_data`, ignorés par Git)
 
 ## 2. Création des bases du projet
 

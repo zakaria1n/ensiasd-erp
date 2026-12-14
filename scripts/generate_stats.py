@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Génère docs/stats/project_stats.json depuis la base réelle ensiasd_erp et les rapports V2.
 
-Source unique des statistiques pour le rapport académique V2, TRACEABILITY.md et les guides.
+Source unique des statistiques pour le rapport académique final et les guides.
 À exécuter depuis Odoo Shell :
   python odoo-bin shell -c config\\odoo_ensiasd.conf -d ensiasd_erp --no-http < scripts\\generate_stats.py
 """

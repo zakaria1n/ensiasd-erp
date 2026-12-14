@@ -6,7 +6,7 @@
 .\scripts\start_instance.ps1
 ```
 
-- URL : **http://localhost:8070** (base `ensiasd_erp`, filière `dbfilter = ^ensiasd_erp.*$`)
+- URL : **http://localhost:8070** (base `ensiasd_erp`, filtre `dbfilter = ^ensiasd_erp$`)
 - Le service Odoo historique (port 8069) et les bases `TP_zakaria` / `ensiasdt1` restent intacts.
 - Journal d'exécution : `logs\odoo_ensiasd.log`
 
@@ -33,6 +33,6 @@ Les mots de passe ci-dessous correspondent aux valeurs par défaut configurées 
 
 ## Vérifier l'isolation
 
-- La page de connexion ne sert que `ensiasd_erp` (`list_db = False` côté config de prod recommandée, `dbfilter = ^ensiasd_erp.*$` localement).
+- La page de connexion ne sert que `ensiasd_erp` (`list_db = False`, `dbfilter = ^ensiasd_erp$`).
 - Les étudiants ne passent pas par le backend Odoo : ils accèdent exclusivement au portail web `/my`.
 - Aucune donnée ou menu des bases `TP_zakaria` et `ensiasdt1` n'apparaît.
