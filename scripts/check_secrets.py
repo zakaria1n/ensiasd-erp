@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 # Fichiers autorisés à mentionner des identifiants de DÉMONSTRATION (jamais en production)
 AUTORISES_DEMO = {
     "README.md", ".env.example", "scripts/setup_demo_users.py",
-    "docs/guides/lancement.md", "docs/guides/demo_soutenance.md", "docs/guides/installation.md",
+    "docs/guides/lancement.md", "docs/guides/installation.md",
 }
 MOTIFS_DEMO = re.compile(r"(Admin2026!|Prof2026!|Etu2026!)")
 MOTIFS_SECRETS = {

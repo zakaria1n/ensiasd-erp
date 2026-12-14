@@ -114,7 +114,7 @@ L’instance dédiée écoute exclusivement en local (`127.0.0.1:8070`, filtre `
     ├── architecture/                  # Cadrage, conception et règles de gestion RG-01..RG-20
     ├── diagrams/                      # 6 diagrammes vectoriels (SVG et PNG)
     ├── evaluation_ia/                 # Résultats réels et grille d'évaluation des 3 synthèses Gemini
-    ├── guides/                        # Guides d'installation, lancement, utilisation, soutenance, déploiement
+    ├── guides/                        # Guides d'installation, lancement, utilisation et déploiement
     ├── rapport/                       # Rapport académique final (23 pages) et ressources visuelles
     ├── screenshots/v2/                # Captures réelles des 3 profils et des 4 modules standard
     ├── stats/                         # Statistiques vérifiées en JSON (project_stats.json)
@@ -198,4 +198,4 @@ python -X utf8 scripts\check_secrets.py
 ## Documentation et rapport académique
 
 - **Rapport académique final (23 pages)** : [docs/rapport/Rapport_Final_ERP_ENSIASD.pdf](docs/rapport/Rapport_Final_ERP_ENSIASD.pdf)
-- **Guides complémentaires** : [installation](docs/guides/installation.md) · [lancement](docs/guides/lancement.md) · [utilisation](docs/guides/utilisateur.md) · [démonstration](docs/guides/demo_soutenance.md) · [déploiement](docs/guides/deploiement_formation.md)
+- **Guides complémentaires** : [installation](docs/guides/installation.md) · [lancement](docs/guides/lancement.md) · [utilisation](docs/guides/utilisateur.md) · [déploiement](docs/guides/deploiement_formation.md)
