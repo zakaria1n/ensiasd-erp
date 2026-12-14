@@ -1,0 +1,82 @@
+{
+  "version": "2",
+  "annee": "2026-2027",
+  "anomalies": [],
+  "fichiers": {
+    "Etudiants.xlsx": {
+      "lignes_donnees": 41,
+      "anomalies": [
+        "L3: espaces inutiles dans le nom ('Sabri')",
+        "L7: casse incohérente (prénom/email en majuscules)",
+        "L11: téléphone au format international avec espaces (+212 621 49 83 82)",
+        "L15: téléphone avec tirets (0680-40-74-19)",
+        "L19: date de naissance en format jj/aaaa texte (13/04/2004)",
+        "L23: date de naissance en format jj.mm.aaaa (30.06.2005)",
+        "L27: email manquant",
+        "L31: téléphone manquant",
+        "L35: filière avec faute (MGSI-II)",
+        "L38: ville en majuscules avec espace final",
+        "L41: doublon quasi identique de la ligne 5 (même matricule E2026005, téléphone format différent)"
+      ]
+    },
+    "Professeurs.xlsx": {
+      "lignes_donnees": 11,
+      "anomalies": [
+        "L4: modules enseignés avec espaces et casse minuscule",
+        "L6: téléphone manquant",
+        "L8: domaine email en casse mixte",
+        "L11: doublon de la ligne 2 (même matricule P002, nom en majuscules)"
+      ]
+    },
+    "Modules_Filieres.xlsx": {
+      "lignes_donnees": 13,
+      "anomalies": [
+        "L3: nom filière sans accent (Systemes d'Information)",
+        "L7: code filière en minuscules",
+        "L9: coefficient manquant",
+        "L12: année universitaire au format 2026/2027",
+        "L13: module et filière inexistants (référence cassée à purger)"
+      ]
+    },
+    "Horaires_Enseignement.xlsx": {
+      "lignes_donnees": 15,
+      "anomalies": [
+        "L25: conflit d'emploi du temps (même prof lundi 09:30-11:30 chevauche 08:30-10:30)",
+        "L26: heures incohérentes (début 19:00 > fin 18:00)",
+        "L27: professeur inexistant (P099)"
+      ]
+    },
+    "Calendrier_Controles.xlsx": {
+      "lignes_donnees": 13,
+      "anomalies": [
+        "L3: date format jj/mm/aaaa texte",
+        "L6: date format jj.mm.aaaa",
+        "L9: surveillant 1 manquant",
+        "L11: surveillant 2 inexistant (P099)",
+        "L12: module inexistant (MGS-999)",
+        "L13: doublon de référence CT-MGS-102 (session rattrapage non distinguée)"
+      ]
+    },
+    "Calendrier_Examens.xlsx": {
+      "lignes_donnees": 13,
+      "anomalies": [
+        "L5: date format jj/mm/aaaa",
+        "L10: professeur responsable manquant",
+        "L13: conflit de surveillance (P003 surveille EX-SDB-201 et cet examen le même jour à 08:30)"
+      ]
+    },
+    "Notes.xlsx": {
+      "lignes_donnees": 480,
+      "anomalies": [
+        "L18: note 25 > 20 (étudiant E2026002, MGS-103 Contrôle)",
+        "L42: note négative -3 (étudiant E2026004, MGS-103)",
+        "L74: note manquante (étudiant E2026007, MGS-101)",
+        "L100: note = AB (absence, étudiant E2026009, MGS-102)",
+        "L151: étudiant inexistant E2026999 (MGS-103)",
+        "L201: module inexistant MGS-999 (étudiant E2026017)",
+        "L234: incohérence filière/module (étudiant MGSI avec SDB-201)"
+      ]
+    }
+  },
+  "total_anomalies": 39
+}

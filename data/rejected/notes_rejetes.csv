@@ -1,8 +1,0 @@
-﻿ligne_brut,etudiant,module,type,motif
-17,E2026002,GI-103,contrôle,note hors bornes (25.0)
-41,E2026004,GI-103,contrôle,note hors bornes (-3.0)
-73,E2026007,GI-101,contrôle,note manquante
-99,E2026009,GI-102,contrôle,note 'AB' (absence) : cas ambiguë non corrigée automatiquement
-150,E2026999,GI-103,examen,étudiant inexistant (E2026999)
-200,E2026017,GI-999,examen,module inexistant (GI-999)
-233,E2026020,SD-201,contrôle,"incohérence filière (E2026020 en GI2, module SD-201 en SDIA2)"

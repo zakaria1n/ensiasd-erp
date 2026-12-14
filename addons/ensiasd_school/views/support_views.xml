@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_ensiasd_support_list" model="ir.ui.view">
+        <field name="name">ensiasd.support.list</field>
+        <field name="model">ensiasd.support</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="module_id"/>
+                <field name="professeur_id"/>
+                <field name="etat" widget="badge" decoration-success="etat == 'publie'" decoration-info="etat == 'brouillon'"/>
+                <field name="date_depot"/>
+                <field name="nb_resumes" string="Résumés IA"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_ensiasd_support_form" model="ir.ui.view">
+        <field name="name">ensiasd.support.form</field>
+        <field name="model">ensiasd.support</field>
+        <field name="arch" type="xml">
+            <form string="Support pédagogique">
+                <header>
+                    <button name="action_generer_resume_ia" type="object" class="btn-primary"
+                            string="Générer un résumé IA"/>
+                    <button name="action_publier" type="object" string="Publier"
+                            invisible="etat != 'brouillon'"/>
+                    <button name="action_depublier" type="object" string="Dépublier"
+                            invisible="etat != 'publie'"/>
+                    <field name="etat" widget="statusbar" statusbar_visible="brouillon,publie"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="module_id"/>
+                            <field name="professeur_id"/>
+                        </group>
+                        <group>
+                            <field name="date_depot" readonly="1"/>
+                            <field name="date_publication" readonly="1"/>
+                            <field name="fichier_nom" invisible="1"/>
+                            <field name="fichier" filename="fichier_nom"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Résumés IA">
+                            <field name="resume_ids">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="etat" widget="badge"
+                                           decoration-success="etat == 'publie'"
+                                           decoration-warning="etat == 'a_verifier'"
+                                           decoration-info="etat in ('attente', 'en_cours')"
+                                           decoration-danger="etat == 'erreur'"/>
+                                    <field name="modele_utilise"/>
+                                    <field name="nb_segments" optional="show"/>
+                                    <field name="verifie_par" optional="show"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids"/>
+                        <field name="activity_ids"/>
+                        <field name="message_ids"/>
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_ensiasd_support_kanban" model="ir.ui.view">
+        <field name="name">ensiasd.support.kanban</field>
+        <field name="model">ensiasd.support</field>
+        <field name="arch" type="xml">
+            <kanban>
+                <field name="name"/>
+                <field name="module_id"/>
+                <field name="etat"/>
+                <field name="professeur_id"/>
+                <field name="nb_resumes"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="p-2">
+                            <div class="d-flex justify-content-between">
+                                <strong class="text-truncate"><t t-out="record.name.value"/></strong>
+                                <span t-att-class="record.etat.value === 'Publié' ? 'badge text-bg-success' : 'badge text-bg-info'"><t t-out="record.etat.value"/></span>
+                            </div>
+                            <div class="text-muted"><t t-out="record.module_id.value"/></div>
+                            <div class="text-muted small"><t t-out="record.professeur_id.value"/> · <t t-out="record.nb_resumes.value"/> résumé(s)</div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+    <record id="action_ensiasd_support" model="ir.actions.act_window">
+        <field name="name">Supports pédagogiques</field>
+        <field name="res_model">ensiasd.support</field>
+        <field name="view_mode">kanban,list,form</field>
+    </record>
+</odoo>

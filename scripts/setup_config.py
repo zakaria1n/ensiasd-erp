@@ -1,9 +1,11 @@
 # -*- coding: utf-8 -*-
-"""Génère config/odoo_ensiasd.conf depuis le modèle et .env (mots de passe hors Git).
+"""Génère les configurations Odoo dédiées du projet depuis les modèles + .env (secrets hors Git).
 
-Réexécutable sans effet de bord : réécrit simplement la config concrète.
-Aucun secret n'est codé en dur : les valeurs obligatoires doivent figurer dans .env
-(copié depuis .env.example). Le script refusera de générer une configuration incomplète.
+  config/odoo_ensiasd.conf       -> instance de démonstration (base ensiasd_erp uniquement)
+  config/odoo_ensiasd_test.conf  -> exécution des tests (base précisée par -d en ligne de commande)
+
+Réexécutable sans effet de bord. Aucun secret n'est codé en dur : les valeurs obligatoires
+doivent figurer dans .env (copié depuis .env.example), sinon le script refuse de continuer.
 """
 import sys
 from pathlib import Path
@@ -31,11 +33,19 @@ def main():
         print("ERREUR : variables manquantes dans .env : " + ", ".join(manquants))
         print("Copiez .env.example vers .env et renseignez-les (jamais dans le code).")
         sys.exit(2)
-    modele = (ROOT / "config" / "odoo_ensiasd.conf.example").read_text(encoding="utf-8")
-    contenu = (modele.replace("%DB_PASSWORD%", env["ENSIASD_DB_PASSWORD"])
-                    .replace("%ADMIN_PASSWD%", env["ENSIASD_DB_ADMIN_PASSWD"]))
-    (ROOT / "config" / "odoo_ensiasd.conf").write_text(contenu, encoding="utf-8")
-    print("config/odoo_ensiasd.conf generee (secrets lus depuis .env)")
+    substitutions = {
+        "%DB_PASSWORD%": env["ENSIASD_DB_PASSWORD"],
+        "%ADMIN_PASSWD%": env["ENSIASD_DB_ADMIN_PASSWD"],
+        "%ODOO_ROOT%": env.get("ENSIASD_ODOO_ROOT", "C:/Program Files/Odoo 20.0.20261005"),
+        "%PROJECT_ROOT%": ROOT.as_posix(),
+    }
+    for nom in ("odoo_ensiasd.conf", "odoo_ensiasd_test.conf"):
+        modele = (ROOT / "config" / (nom + ".example")).read_text(encoding="utf-8")
+        contenu = modele
+        for cle, valeur in substitutions.items():
+            contenu = contenu.replace(cle, valeur)
+        (ROOT / "config" / nom).write_text(contenu, encoding="utf-8")
+        print(f"config/{nom} generes")
 
 
 if __name__ == "__main__":

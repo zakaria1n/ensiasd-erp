@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="535" viewBox="0 0 960 535">
+<rect width="960" height="535" fill="#FFFFFF"/>
+<text x="480.0" y="28" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="18" font-weight="bold" fill="#17365D">Architecture générale du système ENSIASD-ERP</text>
+<rect x="60" y="52" width="840" height="88" rx="8" fill="#EBF2F7" stroke="#2B5B84" stroke-width="1.5"/>
+<path d="M 68 52 H 892 Q 900 52 900 60 V 80 H 60 V 60 Q 60 52 68 52 Z" fill="#17365D"/>
+<text x="480.0" y="71" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="bold" fill="#FFFFFF">COUCHE PRÉSENTATION — Navigateurs Web</text>
+<text x="72" y="98" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#1E293B">• Administration &amp; Professeurs : Interface Odoo 20 + Tableaux de bord interactifs (indicateurs et graphiques)</text>
+<text x="72" y="115" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#1E293B">• Étudiants : Portail étudiant dédié /my (emploi du temps, notes, supports et résumés IA publiés)</text>
+<line x1="480" y1="140" x2="480.0" y2="178.0" stroke="#2B5B84" stroke-width="2.2"/>
+<polygon points="480.0,184.0 475.5,176.2 484.5,176.2" fill="#2B5B84"/>
+<rect x="330" y="148" width="300" height="22" rx="4" fill="#FFF"/>
+<text x="480" y="163" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" fill="#17365D">HTTP local — Instance dédiée (port 8070, base isolée)</text>
+<rect x="60" y="186" width="840" height="178" rx="10" fill="#F8FAFC" stroke="#17365D" stroke-width="2"/>
+<rect x="60" y="186" width="840" height="28" rx="8" fill="#17365D"/>
+<text x="480" y="205" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" fill="#FFF">SERVEUR APPLICATIF — Odoo 20 Community (Windows natif)</text>
+<rect x="80" y="224" width="240" height="128" rx="8" fill="#FFFFFF" stroke="#8FB0CC" stroke-width="1.5"/>
+<path d="M 88 224 H 312 Q 320 224 320 232 V 252 H 80 V 232 Q 80 224 88 224 Z" fill="#2B5B84"/>
+<text x="200.0" y="243" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="bold" fill="#FFFFFF">Modules standard Odoo</text>
+<text x="92" y="270" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#1E293B">• Contacts : fiches personnes</text>
+<text x="92" y="287" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#1E293B">• Calendrier : agenda évaluations</text>
+<text x="92" y="304" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#1E293B">• Employés : fiches enseignants</text>
+<text x="92" y="321" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#1E293B">• Portail &amp; Mail : accès /my, suivi</text>
+<rect x="340" y="224" width="290" height="128" rx="8" fill="#F0FDF9" stroke="#0F766E" stroke-width="1.5"/>
+<path d="M 348 224 H 622 Q 630 224 630 232 V 252 H 340 V 232 Q 340 224 348 224 Z" fill="#0F766E"/>
+<text x="485.0" y="243" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="bold" fill="#FFFFFF">Module personnalisé (ensiasd_school)</text>
+<text x="352" y="270" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#1E293B">• Gestion scolaire &amp; notes (40/60)</text>
+<text x="352" y="287" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#1E293B">• Moteur unifié de conflits datés</text>
+<text x="352" y="304" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#1E293B">• Sécurité 3 profils (ACL + domaines)</text>
+<text x="352" y="321" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#1E293B">• Tableaux de bord &amp; portail étudiant</text>
+<rect x="650" y="224" width="230" height="128" rx="8" fill="#EFF6FF" stroke="#2B5B84" stroke-width="1.5"/>
+<path d="M 658 224 H 872 Q 880 224 880 232 V 252 H 650 V 232 Q 650 224 658 224 Z" fill="#2B5B84"/>
+<text x="765.0" y="243" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="bold" fill="#FFFFFF">Service IA &amp; File asynchrone</text>
+<text x="662" y="270" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#1E293B">• Extraction texte PDF</text>
+<text x="662" y="287" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#1E293B">• Segmentation documents longs</text>
+<text x="662" y="304" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#1E293B">• Tâche planifiée (file d&#x27;attente)</text>
+<text x="662" y="321" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#1E293B">• Interface fournisseur pluggable</text>
+<line x1="270" y1="364" x2="270.0" y2="406.0" stroke="#2B5B84" stroke-width="2.2"/>
+<polygon points="270.0,412.0 265.5,404.2 274.5,404.2" fill="#2B5B84"/>
+<line x1="740" y1="364" x2="740.0" y2="406.0" stroke="#0F766E" stroke-width="2.2"/>
+<polygon points="740.0,412.0 735.5,404.2 744.5,404.2" fill="#0F766E"/>
+<rect x="60" y="414" width="420" height="100" rx="8" fill="#F8FAFC" stroke="#17365D" stroke-width="1.5"/>
+<path d="M 68 414 H 472 Q 480 414 480 422 V 442 H 60 V 422 Q 60 414 68 414 Z" fill="#17365D"/>
+<text x="270.0" y="433" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="bold" fill="#FFFFFF">COUCHE DONNÉES — PostgreSQL 16 + Filestore dédié</text>
+<text x="72" y="460" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#1E293B">• Base unique isolée : ensiasd_erp (test : ensiasd_erp_test)</text>
+<text x="72" y="477" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#1E293B">• Filestore séparé pour les supports PDF déposés</text>
+<text x="72" y="494" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#1E293B">• Aucun impact sur les autres bases ni sur le port 8069</text>
+<rect x="520" y="414" width="380" height="100" rx="8" fill="#F0FDF9" stroke="#0F766E" stroke-width="1.5"/>
+<path d="M 528 414 H 892 Q 900 414 900 422 V 442 H 520 V 422 Q 520 414 528 414 Z" fill="#0F766E"/>
+<text x="710.0" y="433" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="bold" fill="#FFFFFF">FOURNISSEUR IA EXTERNE — API compatible OpenAI</text>
+<text x="532" y="460" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#1E293B">• Modèle : Google Gemini (gemini-3.5-flash-lite)</text>
+<text x="532" y="477" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#1E293B">• Clé API dans variables d&#x27;environnement (.env hors code)</text>
+<text x="532" y="494" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#1E293B">• Confidentialité : texte de cours seul, aucun nom d&#x27;étudiant</text>
+</svg>

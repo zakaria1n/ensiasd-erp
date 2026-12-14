@@ -1,0 +1,13 @@
+﻿code,nom,filiere,coefficient,volume_horaire
+MGS-101,Algorithmique Avancée,MGSI,3,42
+MGS-102,Bases De Données,MGSI,4,48
+MGS-103,Génie Logiciel,MGSI,3,42
+MGS-104,Réseaux Informatiques,MGSI,3,42
+MGS-105,Systèmes D'Exploitation,MGSI,3,42
+MGS-106,Programmation Web,MGSI,2,36
+SDB-201,Apprentissage Automatique,SDBDIA,4,48
+SDB-202,Administration De Bases De Données,SDBDIA,3,42
+SDB-203,Erp Et Systèmes D'Information,SDBDIA,1,42
+SDB-204,Big Data,SDBDIA,3,42
+SDB-205,Statistiques Appliquées,SDBDIA,2,36
+SDB-206,Intelligence Artificielle Symbolique,SDBDIA,2,36

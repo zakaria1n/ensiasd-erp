@@ -1,0 +1,27 @@
+[options]
+; Configuration DEDIEE AUX TESTS du projet ENSIASD-ERP (generee par scripts/setup_config.py).
+; La base est precisee en ligne de commande (-d ensiasd_erp_test) ; aucune base n'est servie.
+addons_path = %ODOO_ROOT%/server/odoo/addons,%PROJECT_ROOT%/addons
+data_dir = %PROJECT_ROOT%/data/odoo_data
+bin_path = %ODOO_ROOT%/thirdparty
+pg_path = %ODOO_ROOT%/PostgreSQL/bin
+
+; --- PostgreSQL de l'installation existante (jamais reinitialisee) ---
+db_host = localhost
+db_port = 5432
+db_user = odoo
+db_password = %DB_PASSWORD%
+
+dbfilter = ^ensiasd_erp_test$
+list_db = False
+
+http_interface = 127.0.0.1
+http_port = 8099
+gevent_port = 8098
+proxy_mode = False
+admin_passwd = %ADMIN_PASSWD%
+
+workers = 0
+max_cron_threads = 0
+log_handler = :INFO
+logfile =

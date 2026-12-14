@@ -1,11 +1,8 @@
 {
-  "langue": "fr_FR activé",
-  "admin.ensiasd": "créé",
-  "a.elmansouri": "créé",
-  "lien_professeur": "P001 → a.elmansouri",
-  "e2026001": "créé",
-  "lien_etudiant1": "E2026001 → e2026001",
-  "e2026023": "créé",
-  "lien_etudiant2": "E2026023 → e2026023",
-  "admin_odoo": "groupe administration ajouté"
+  "admin.ensiasd": "vérifié",
+  "a.elmansouri@ensiasd.uiz.ac.ma": "lié à P001 (existant mis à jour)",
+  "n.lahlou@ensiasd.uiz.ac.ma": "lié à P006 (existant mis à jour)",
+  "mohamed.alaoui@etu.ensiasd.uiz.ac.ma": "lié à E2026001 (existant mis à jour)",
+  "aya.sabri@etu.ensiasd.uiz.ac.ma": "lié à E2026023 (existant mis à jour)",
+  "admin_odoo": "ok"
 }

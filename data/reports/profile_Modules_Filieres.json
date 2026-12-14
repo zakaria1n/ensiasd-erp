@@ -15,9 +15,9 @@
   },
   "exemples_formats": {
     "Code module": [
-      "GI-101",
-      "GI-102",
-      "GI-103"
+      "MGS-101",
+      "MGS-102",
+      "MGS-103"
     ],
     "Nom module": [
       "Algorithmique avancée",
@@ -25,19 +25,19 @@
       "Génie logiciel"
     ],
     "Code filière": [
-      "GI2",
-      "GI2",
-      "GI2"
+      "MGSI",
+      "MGSI",
+      "MGSI"
     ],
     "Nom filière": [
-      "Génie Informatique",
-      "Génie Informatique",
-      "Genie Informatique"
+      "Management et Gouvernance des Systèmes d'Information",
+      "Management et Gouvernance des Systèmes d'Information",
+      "Management et Gouvernance des Systemes d'Information"
     ],
     "Niveau": [
-      "2ème année",
-      "2ème année",
-      "2ème année"
+      "1re année du cycle ingénieur",
+      "1re année du cycle ingénieur",
+      "1re année du cycle ingénieur"
     ],
     "Année universitaire": [
       "2026-2027",

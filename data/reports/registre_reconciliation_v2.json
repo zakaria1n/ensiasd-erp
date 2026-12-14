@@ -1,0 +1,565 @@
+{
+  "version": "2",
+  "description": "Registre de réconciliation exhaustif : chaque cellule corrigée ou ligne rejetée des 7 fichiers sources data/v2.",
+  "total_decisions": 62,
+  "decisions": [
+    {
+      "fichier": "Etudiants.xlsx",
+      "ligne": 1,
+      "colonne": "Email",
+      "valeur_initiale": "mohamed.alaoui@etu.ensiasd.ac.ma",
+      "decision": "domaine officiel @etu.ensiasd.uiz.ac.ma (A-01)",
+      "statut_final": "CORRIGE",
+      "motif": "le système source porte l'ancien domaine"
+    },
+    {
+      "fichier": "Etudiants.xlsx",
+      "ligne": 2,
+      "colonne": "Email",
+      "valeur_initiale": "yassine.bennani@etu.ensiasd.ac.ma",
+      "decision": "domaine officiel @etu.ensiasd.uiz.ac.ma (A-01)",
+      "statut_final": "CORRIGE",
+      "motif": "le système source porte l'ancien domaine"
+    },
+    {
+      "fichier": "Etudiants.xlsx",
+      "ligne": 3,
+      "colonne": "Email",
+      "valeur_initiale": "amine.sabri@etu.ensiasd.ac.ma",
+      "decision": "domaine officiel @etu.ensiasd.uiz.ac.ma (A-01)",
+      "statut_final": "CORRIGE",
+      "motif": "le système source porte l'ancien domaine"
+    },
+    {
+      "fichier": "Etudiants.xlsx",
+      "ligne": 4,
+      "colonne": "Email",
+      "valeur_initiale": "sara.idrissi@etu.ensiasd.ac.ma",
+      "decision": "domaine officiel @etu.ensiasd.uiz.ac.ma (A-01)",
+      "statut_final": "CORRIGE",
+      "motif": "le système source porte l'ancien domaine"
+    },
+    {
+      "fichier": "Etudiants.xlsx",
+      "ligne": 5,
+      "colonne": "Email",
+      "valeur_initiale": "hajar.kabbaj@etu.ensiasd.ac.ma",
+      "decision": "domaine officiel @etu.ensiasd.uiz.ac.ma (A-01)",
+      "statut_final": "CORRIGE",
+      "motif": "le système source porte l'ancien domaine"
+    },
+    {
+      "fichier": "Etudiants.xlsx",
+      "ligne": 6,
+      "colonne": "Email",
+      "valeur_initiale": "walid.moujahid@etu.ensiasd.ac.ma",
+      "decision": "domaine officiel @etu.ensiasd.uiz.ac.ma (A-01)",
+      "statut_final": "CORRIGE",
+      "motif": "le système source porte l'ancien domaine"
+    },
+    {
+      "fichier": "Etudiants.xlsx",
+      "ligne": 7,
+      "colonne": "Email",
+      "valeur_initiale": "nada.elamrani@etu.ensiasd.ac.ma",
+      "decision": "domaine officiel @etu.ensiasd.uiz.ac.ma (A-01)",
+      "statut_final": "CORRIGE",
+      "motif": "le système source porte l'ancien domaine"
+    },
+    {
+      "fichier": "Etudiants.xlsx",
+      "ligne": 8,
+      "colonne": "Email",
+      "valeur_initiale": "anas.rharbi@etu.ensiasd.ac.ma",
+      "decision": "domaine officiel @etu.ensiasd.uiz.ac.ma (A-01)",
+      "statut_final": "CORRIGE",
+      "motif": "le système source porte l'ancien domaine"
+    },
+    {
+      "fichier": "Etudiants.xlsx",
+      "ligne": 9,
+      "colonne": "Email",
+      "valeur_initiale": "sofia.naciri@etu.ensiasd.ac.ma",
+      "decision": "domaine officiel @etu.ensiasd.uiz.ac.ma (A-01)",
+      "statut_final": "CORRIGE",
+      "motif": "le système source porte l'ancien domaine"
+    },
+    {
+      "fichier": "Etudiants.xlsx",
+      "ligne": 10,
+      "colonne": "Email",
+      "valeur_initiale": "ilias.bouzoubaa@etu.ensiasd.ac.ma",
+      "decision": "domaine officiel @etu.ensiasd.uiz.ac.ma (A-01)",
+      "statut_final": "CORRIGE",
+      "motif": "le système source porte l'ancien domaine"
+    },
+    {
+      "fichier": "Etudiants.xlsx",
+      "ligne": 11,
+      "colonne": "Email",
+      "valeur_initiale": "salma.sqalli@etu.ensiasd.ac.ma",
+      "decision": "domaine officiel @etu.ensiasd.uiz.ac.ma (A-01)",
+      "statut_final": "CORRIGE",
+      "motif": "le système source porte l'ancien domaine"
+    },
+    {
+      "fichier": "Etudiants.xlsx",
+      "ligne": 12,
+      "colonne": "Email",
+      "valeur_initiale": "hamza.zeroual@etu.ensiasd.ac.ma",
+      "decision": "domaine officiel @etu.ensiasd.uiz.ac.ma (A-01)",
+      "statut_final": "CORRIGE",
+      "motif": "le système source porte l'ancien domaine"
+    },
+    {
+      "fichier": "Etudiants.xlsx",
+      "ligne": 13,
+      "colonne": "Email",
+      "valeur_initiale": "mariam.boukhris@etu.ensiasd.ac.ma",
+      "decision": "domaine officiel @etu.ensiasd.uiz.ac.ma (A-01)",
+      "statut_final": "CORRIGE",
+      "motif": "le système source porte l'ancien domaine"
+    },
+    {
+      "fichier": "Etudiants.xlsx",
+      "ligne": 14,
+      "colonne": "Email",
+      "valeur_initiale": "ayoub.lamrani@etu.ensiasd.ac.ma",
+      "decision": "domaine officiel @etu.ensiasd.uiz.ac.ma (A-01)",
+      "statut_final": "CORRIGE",
+      "motif": "le système source porte l'ancien domaine"
+    },
+    {
+      "fichier": "Etudiants.xlsx",
+      "ligne": 15,
+      "colonne": "Email",
+      "valeur_initiale": "rim.cherkaoui@etu.ensiasd.ac.ma",
+      "decision": "domaine officiel @etu.ensiasd.uiz.ac.ma (A-01)",
+      "statut_final": "CORRIGE",
+      "motif": "le système source porte l'ancien domaine"
+    },
+    {
+      "fichier": "Etudiants.xlsx",
+      "ligne": 16,
+      "colonne": "Email",
+      "valeur_initiale": "zakaria.benjelloun@etu.ensiasd.ac.ma",
+      "decision": "domaine officiel @etu.ensiasd.uiz.ac.ma (A-01)",
+      "statut_final": "CORRIGE",
+      "motif": "le système source porte l'ancien domaine"
+    },
+    {
+      "fichier": "Etudiants.xlsx",
+      "ligne": 17,
+      "colonne": "Email",
+      "valeur_initiale": "lina.ouazzani@etu.ensiasd.ac.ma",
+      "decision": "domaine officiel @etu.ensiasd.uiz.ac.ma (A-01)",
+      "statut_final": "CORRIGE",
+      "motif": "le système source porte l'ancien domaine"
+    },
+    {
+      "fichier": "Etudiants.xlsx",
+      "ligne": 18,
+      "colonne": "Email",
+      "valeur_initiale": "bilal.tahiri@etu.ensiasd.ac.ma",
+      "decision": "domaine officiel @etu.ensiasd.uiz.ac.ma (A-01)",
+      "statut_final": "CORRIGE",
+      "motif": "le système source porte l'ancien domaine"
+    },
+    {
+      "fichier": "Etudiants.xlsx",
+      "ligne": 19,
+      "colonne": "Email",
+      "valeur_initiale": "ghita.mrini@etu.ensiasd.ac.ma",
+      "decision": "domaine officiel @etu.ensiasd.uiz.ac.ma (A-01)",
+      "statut_final": "CORRIGE",
+      "motif": "le système source porte l'ancien domaine"
+    },
+    {
+      "fichier": "Etudiants.xlsx",
+      "ligne": 20,
+      "colonne": "Email",
+      "valeur_initiale": "reda.jaidi@etu.ensiasd.ac.ma",
+      "decision": "domaine officiel @etu.ensiasd.uiz.ac.ma (A-01)",
+      "statut_final": "CORRIGE",
+      "motif": "le système source porte l'ancien domaine"
+    },
+    {
+      "fichier": "Etudiants.xlsx",
+      "ligne": 21,
+      "colonne": "Email",
+      "valeur_initiale": "kenza.alaoui@etu.ensiasd.ac.ma",
+      "decision": "domaine officiel @etu.ensiasd.uiz.ac.ma (A-01)",
+      "statut_final": "CORRIGE",
+      "motif": "le système source porte l'ancien domaine"
+    },
+    {
+      "fichier": "Etudiants.xlsx",
+      "ligne": 22,
+      "colonne": "Email",
+      "valeur_initiale": "otmane.bennani@etu.ensiasd.ac.ma",
+      "decision": "domaine officiel @etu.ensiasd.uiz.ac.ma (A-01)",
+      "statut_final": "CORRIGE",
+      "motif": "le système source porte l'ancien domaine"
+    },
+    {
+      "fichier": "Etudiants.xlsx",
+      "ligne": 23,
+      "colonne": "Email",
+      "valeur_initiale": "aya.sabri@etu.ensiasd.ac.ma",
+      "decision": "domaine officiel @etu.ensiasd.uiz.ac.ma (A-01)",
+      "statut_final": "CORRIGE",
+      "motif": "le système source porte l'ancien domaine"
+    },
+    {
+      "fichier": "Etudiants.xlsx",
+      "ligne": 24,
+      "colonne": "Email",
+      "valeur_initiale": "marouane.idrissi@etu.ensiasd.ac.ma",
+      "decision": "domaine officiel @etu.ensiasd.uiz.ac.ma (A-01)",
+      "statut_final": "CORRIGE",
+      "motif": "le système source porte l'ancien domaine"
+    },
+    {
+      "fichier": "Etudiants.xlsx",
+      "ligne": 25,
+      "colonne": "Email",
+      "valeur_initiale": "douae.kabbaj@etu.ensiasd.ac.ma",
+      "decision": "domaine officiel @etu.ensiasd.uiz.ac.ma (A-01)",
+      "statut_final": "CORRIGE",
+      "motif": "le système source porte l'ancien domaine"
+    },
+    {
+      "fichier": "Etudiants.xlsx",
+      "ligne": 26,
+      "colonne": "Email",
+      "valeur_initiale": "soufiane.moujahid@etu.ensiasd.ac.ma",
+      "decision": "domaine officiel @etu.ensiasd.uiz.ac.ma (A-01)",
+      "statut_final": "CORRIGE",
+      "motif": "le système source porte l'ancien domaine"
+    },
+    {
+      "fichier": "Étudiants",
+      "ligne": 27,
+      "colonne": "cellule",
+      "valeur_initiale": null,
+      "decision": "email manquant → email institutionnel généré",
+      "statut_final": "CORRIGE",
+      "motif": "normalisation/qualification (règle de nettoyage V2)"
+    },
+    {
+      "fichier": "Etudiants.xlsx",
+      "ligne": 28,
+      "colonne": "Email",
+      "valeur_initiale": "ismail.rharbi@etu.ensiasd.ac.ma",
+      "decision": "domaine officiel @etu.ensiasd.uiz.ac.ma (A-01)",
+      "statut_final": "CORRIGE",
+      "motif": "le système source porte l'ancien domaine"
+    },
+    {
+      "fichier": "Etudiants.xlsx",
+      "ligne": 29,
+      "colonne": "Email",
+      "valeur_initiale": "imane.naciri@etu.ensiasd.ac.ma",
+      "decision": "domaine officiel @etu.ensiasd.uiz.ac.ma (A-01)",
+      "statut_final": "CORRIGE",
+      "motif": "le système source porte l'ancien domaine"
+    },
+    {
+      "fichier": "Etudiants.xlsx",
+      "ligne": 30,
+      "colonne": "Email",
+      "valeur_initiale": "adam.bouzoubaa@etu.ensiasd.ac.ma",
+      "decision": "domaine officiel @etu.ensiasd.uiz.ac.ma (A-01)",
+      "statut_final": "CORRIGE",
+      "motif": "le système source porte l'ancien domaine"
+    },
+    {
+      "fichier": "Étudiants",
+      "ligne": 31,
+      "colonne": "cellule",
+      "valeur_initiale": null,
+      "decision": "téléphone manquant → laissé vide",
+      "statut_final": "CORRIGE",
+      "motif": "normalisation/qualification (règle de nettoyage V2)"
+    },
+    {
+      "fichier": "Etudiants.xlsx",
+      "ligne": 31,
+      "colonne": "Email",
+      "valeur_initiale": "rania.sqalli@etu.ensiasd.ac.ma",
+      "decision": "domaine officiel @etu.ensiasd.uiz.ac.ma (A-01)",
+      "statut_final": "CORRIGE",
+      "motif": "le système source porte l'ancien domaine"
+    },
+    {
+      "fichier": "Etudiants.xlsx",
+      "ligne": 32,
+      "colonne": "Email",
+      "valeur_initiale": "younes.zeroual@etu.ensiasd.ac.ma",
+      "decision": "domaine officiel @etu.ensiasd.uiz.ac.ma (A-01)",
+      "statut_final": "CORRIGE",
+      "motif": "le système source porte l'ancien domaine"
+    },
+    {
+      "fichier": "Etudiants.xlsx",
+      "ligne": 33,
+      "colonne": "Email",
+      "valeur_initiale": "assia.boukhris@etu.ensiasd.ac.ma",
+      "decision": "domaine officiel @etu.ensiasd.uiz.ac.ma (A-01)",
+      "statut_final": "CORRIGE",
+      "motif": "le système source porte l'ancien domaine"
+    },
+    {
+      "fichier": "Etudiants.xlsx",
+      "ligne": 34,
+      "colonne": "Email",
+      "valeur_initiale": "hicham.lamrani@etu.ensiasd.ac.ma",
+      "decision": "domaine officiel @etu.ensiasd.uiz.ac.ma (A-01)",
+      "statut_final": "CORRIGE",
+      "motif": "le système source porte l'ancien domaine"
+    },
+    {
+      "fichier": "Étudiants",
+      "ligne": 35,
+      "colonne": "cellule",
+      "valeur_initiale": null,
+      "decision": "filière illisible 'MGSI-II' → SDBDIA (déduite du groupe S-G1)",
+      "statut_final": "CORRIGE",
+      "motif": "normalisation/qualification (règle de nettoyage V2)"
+    },
+    {
+      "fichier": "Etudiants.xlsx",
+      "ligne": 35,
+      "colonne": "Email",
+      "valeur_initiale": "bahae.cherkaoui@etu.ensiasd.ac.ma",
+      "decision": "domaine officiel @etu.ensiasd.uiz.ac.ma (A-01)",
+      "statut_final": "CORRIGE",
+      "motif": "le système source porte l'ancien domaine"
+    },
+    {
+      "fichier": "Etudiants.xlsx",
+      "ligne": 36,
+      "colonne": "Email",
+      "valeur_initiale": "achraf.benjelloun@etu.ensiasd.ac.ma",
+      "decision": "domaine officiel @etu.ensiasd.uiz.ac.ma (A-01)",
+      "statut_final": "CORRIGE",
+      "motif": "le système source porte l'ancien domaine"
+    },
+    {
+      "fichier": "Etudiants.xlsx",
+      "ligne": 37,
+      "colonne": "Email",
+      "valeur_initiale": "nouhaila.ouazzani@etu.ensiasd.ac.ma",
+      "decision": "domaine officiel @etu.ensiasd.uiz.ac.ma (A-01)",
+      "statut_final": "CORRIGE",
+      "motif": "le système source porte l'ancien domaine"
+    },
+    {
+      "fichier": "Etudiants.xlsx",
+      "ligne": 38,
+      "colonne": "Email",
+      "valeur_initiale": "yahya.tahiri@etu.ensiasd.ac.ma",
+      "decision": "domaine officiel @etu.ensiasd.uiz.ac.ma (A-01)",
+      "statut_final": "CORRIGE",
+      "motif": "le système source porte l'ancien domaine"
+    },
+    {
+      "fichier": "Etudiants.xlsx",
+      "ligne": 39,
+      "colonne": "Email",
+      "valeur_initiale": "fatine.mrini@etu.ensiasd.ac.ma",
+      "decision": "domaine officiel @etu.ensiasd.uiz.ac.ma (A-01)",
+      "statut_final": "CORRIGE",
+      "motif": "le système source porte l'ancien domaine"
+    },
+    {
+      "fichier": "Etudiants.xlsx",
+      "ligne": 40,
+      "colonne": "Email",
+      "valeur_initiale": "omar.jaidi@etu.ensiasd.ac.ma",
+      "decision": "domaine officiel @etu.ensiasd.uiz.ac.ma (A-01)",
+      "statut_final": "CORRIGE",
+      "motif": "le système source porte l'ancien domaine"
+    },
+    {
+      "fichier": "Professeurs",
+      "ligne": 4,
+      "colonne": "cellule",
+      "valeur_initiale": null,
+      "decision": "module inconnu 'GI-101' ignoré",
+      "statut_final": "CORRIGE",
+      "motif": "normalisation/qualification (règle de nettoyage V2)"
+    },
+    {
+      "fichier": "Modules_Filieres",
+      "ligne": 9,
+      "colonne": "cellule",
+      "valeur_initiale": null,
+      "decision": "coefficient manquant → défaut 1",
+      "statut_final": "CORRIGE",
+      "motif": "normalisation/qualification (règle de nettoyage V2)"
+    },
+    {
+      "fichier": "controles",
+      "ligne": 10,
+      "colonne": "cellule",
+      "valeur_initiale": null,
+      "decision": "surveillant inconnu 'P099' ignoré",
+      "statut_final": "CORRIGE",
+      "motif": "normalisation/qualification (règle de nettoyage V2)"
+    },
+    {
+      "fichier": "Notes.xlsx",
+      "ligne": 99,
+      "colonne": "Note",
+      "valeur_initiale": "AB",
+      "decision": "conservée avec absent=1, valeur 0",
+      "statut_final": "CORRIGE",
+      "motif": "hypothèse du projet : l'absence ne vaut pas zéro"
+    },
+    {
+      "fichier": "Étudiants",
+      "ligne": 41,
+      "colonne": "ligne",
+      "valeur_initiale": null,
+      "decision": "rejetée",
+      "statut_final": "REJETE",
+      "motif": "doublon de matricule E2026005 (déjà vu ligne 5)"
+    },
+    {
+      "fichier": "Professeurs",
+      "ligne": 11,
+      "colonne": "ligne",
+      "valeur_initiale": null,
+      "decision": "rejetée",
+      "statut_final": "REJETE",
+      "motif": "doublon de matricule P002 (déjà vu ligne 2)"
+    },
+    {
+      "fichier": "Modules_Filieres",
+      "ligne": 13,
+      "colonne": "ligne",
+      "valeur_initiale": null,
+      "decision": "rejetée",
+      "statut_final": "REJETE",
+      "motif": "module MGS-999 rejeté (filière inconnue XX9)"
+    },
+    {
+      "fichier": "Horaires",
+      "ligne": 13,
+      "colonne": "ligne",
+      "valeur_initiale": null,
+      "decision": "rejetée",
+      "statut_final": "REJETE",
+      "motif": "conflit d'emploi du temps (prof déjà occupé)"
+    },
+    {
+      "fichier": "Horaires",
+      "ligne": 14,
+      "colonne": "ligne",
+      "valeur_initiale": null,
+      "decision": "rejetée",
+      "statut_final": "REJETE",
+      "motif": "heure fin (18.0) <= début (19.0)"
+    },
+    {
+      "fichier": "Horaires",
+      "ligne": 15,
+      "colonne": "ligne",
+      "valeur_initiale": null,
+      "decision": "rejetée",
+      "statut_final": "REJETE",
+      "motif": "professeur inexistant (P099)"
+    },
+    {
+      "fichier": "controles",
+      "ligne": 11,
+      "colonne": "ligne",
+      "valeur_initiale": null,
+      "decision": "rejetée",
+      "statut_final": "REJETE",
+      "motif": "module inconnu (MGS-999)"
+    },
+    {
+      "fichier": "controles",
+      "ligne": 13,
+      "colonne": "ligne",
+      "valeur_initiale": null,
+      "decision": "rejetée",
+      "statut_final": "REJETE",
+      "motif": "référence dupliquée (CT-MGS-102)"
+    },
+    {
+      "fichier": "examens",
+      "ligne": 9,
+      "colonne": "ligne",
+      "valeur_initiale": null,
+      "decision": "rejetée",
+      "statut_final": "REJETE",
+      "motif": "professeur responsable manquant"
+    },
+    {
+      "fichier": "examens",
+      "ligne": 13,
+      "colonne": "ligne",
+      "valeur_initiale": null,
+      "decision": "rejetée",
+      "statut_final": "REJETE",
+      "motif": "conflit de surveillance RG-10 (P007 déjà sur EX-MGS-102 le 2026-12-01 à 8.5h)"
+    },
+    {
+      "fichier": "Notes",
+      "ligne": 17,
+      "colonne": "ligne",
+      "valeur_initiale": null,
+      "decision": "rejetée",
+      "statut_final": "REJETE",
+      "motif": "note hors bornes (25.0)"
+    },
+    {
+      "fichier": "Notes",
+      "ligne": 41,
+      "colonne": "ligne",
+      "valeur_initiale": null,
+      "decision": "rejetée",
+      "statut_final": "REJETE",
+      "motif": "note hors bornes (-3.0)"
+    },
+    {
+      "fichier": "Notes",
+      "ligne": 73,
+      "colonne": "ligne",
+      "valeur_initiale": null,
+      "decision": "rejetée",
+      "statut_final": "REJETE",
+      "motif": "note manquante"
+    },
+    {
+      "fichier": "Notes",
+      "ligne": 150,
+      "colonne": "ligne",
+      "valeur_initiale": null,
+      "decision": "rejetée",
+      "statut_final": "REJETE",
+      "motif": "étudiant inexistant (E2026999)"
+    },
+    {
+      "fichier": "Notes",
+      "ligne": 200,
+      "colonne": "ligne",
+      "valeur_initiale": null,
+      "decision": "rejetée",
+      "statut_final": "REJETE",
+      "motif": "module inexistant (MGS-999)"
+    },
+    {
+      "fichier": "Notes",
+      "ligne": 233,
+      "colonne": "ligne",
+      "valeur_initiale": null,
+      "decision": "rejetée",
+      "statut_final": "REJETE",
+      "motif": "incohérence filière (E2026020 en MGSI, module SDB-201 en SDBDIA)"
+    }
+  ]
+}

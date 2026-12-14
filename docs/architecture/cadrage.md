@@ -39,7 +39,7 @@ centralisant la scolarité et offrant aux étudiants des résumés de cours gén
 
 **Limites constatées** : fichiers dispersés et concurrents, pas de contrôle d'accès
 (notes visibles par tous), formats incohérents (dates, téléphones), doublons
-(matricules), valeurs manquantes, références cassées (professeur P099, module GI-999),
+(matricules), valeurs manquantes, références cassées (professeur P099, module MGS-999),
 pas d'historique ni de traçabilité, calculs manuels d'erreur-prone, aucune automatisation
 des résumés de cours.
 
@@ -108,5 +108,5 @@ OCR des PDF scannés, multi-établissements, application mobile.
 
 ## 10. Critères de réussite
 
-Voir `TRACEABILITY.md` : 26 exigences du PDF + 14 règles de gestion, chacune avec
-implémentation, test et preuve ; Definition of Done vérifiée dans `FINAL_AUDIT.md`.
+Voir `docs/architecture/conception.md` : 20 règles de gestion (`RG-01` à `RG-20`) appliquées
+côté serveur et couvertes par les 38 tests automatisés (`0 failed, 0 error(s)`).

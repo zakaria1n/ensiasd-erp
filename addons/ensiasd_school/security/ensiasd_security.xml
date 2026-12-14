@@ -20,15 +20,19 @@
             <field name="sequence">20</field>
             <field name="privilege_id" ref="res_groups_privilege_ensiasd"/>
             <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
-            <field name="comment">Saisie des notes de ses modules, dépôt de supports, génération et publication de résumés IA, consultation de son emploi du temps et de ses surveillances.</field>
+            <field name="comment">Saisie des notes de ses modules (hors notes finales calculées par le système), dépôt de supports, génération et publication de résumés IA, consultation de son emploi du temps et de ses surveillances.</field>
         </record>
 
+        <!-- Correctif A-11 (audit V2) : l'étudiant est un utilisateur PORTAL.
+             Il n'hérite plus des droits internes (lecture de tous les contacts,
+             employés...) : il accède à son espace via le portail /my et ne voit
+             que les enregistrements scolaires de sa filière. -->
         <record id="group_ensiasd_etudiant" model="res.groups">
             <field name="name">Étudiant</field>
             <field name="sequence">30</field>
             <field name="privilege_id" ref="res_groups_privilege_ensiasd"/>
-            <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
-            <field name="comment">Consultation de ses informations, son emploi du temps, ses notes, les supports et résumés publiés de sa filière.</field>
+            <field name="implied_ids" eval="[(4, ref('base.group_portal'))]"/>
+            <field name="comment">Portail étudiant (/my) : consultation de ses notes, de son emploi du temps et des supports et résumés publiés de sa filière. Aucun accès au back-office ni aux contacts d'autres personnes.</field>
         </record>
     </data>
 </odoo>

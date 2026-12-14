@@ -1,0 +1,260 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ==================================================== CARTE D'ACCUEIL /my -->
+    <template id="portal_my_home_ensiasd" name="Espace étudiant ENSIASD (accueil)"
+              inherit_id="portal.portal_my_home">
+        <xpath expr="//div[hasclass('o_portal_docs')]" position="before">
+            <t t-if="ensiasd_etudiant">
+                <div class="o_portal_docs mb-3" id="ensiasd_portal_home">
+                    <div class="row g-3">
+                        <div class="col-12">
+                            <div class="p-3 bg-white rounded-3 border shadow-sm">
+                                <h4 class="mb-1">
+                                    <span class="text-primary fw-bold">ENSIASD Taroudant</span>
+                                    — Bonjour <t t-out="ensiasd_etudiant.prenom"/> !
+                                </h4>
+                                <div class="text-muted">
+                                    <t t-out="ensiasd_etudiant.filiere_id.display_name"/>
+                                    · Année <t t-out="ensiasd_etudiant.annee_id.name"/>
+                                </div>
+                                <div class="row g-2 mt-2">
+                                    <div class="col-md-3 col-6">
+                                        <div class="border rounded-3 p-2 text-center h-100">
+                                            <div class="fs-3 fw-bold text-primary"
+                                                 t-out="'%.2f' % ensiasd_moyenne">0.00</div>
+                                            <div class="small text-muted">Moyenne pondérée</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3 col-6">
+                                        <div class="border rounded-3 p-2 text-center h-100">
+                                            <div class="fs-3 fw-bold text-success" t-out="ensiasd_valides"/>
+                                            <div class="small text-muted">Modules validés</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3 col-6">
+                                        <div class="border rounded-3 p-2 text-center h-100">
+                                            <div class="fs-3 fw-bold text-warning" t-out="ensiasd_attente"/>
+                                            <div class="small text-muted">Modules en attente</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3 col-6">
+                                        <div class="border rounded-3 p-2 text-center h-100">
+                                            <div class="fs-3 fw-bold text-info" t-out="ensiasd_edt_a_venir"/>
+                                            <div class="small text-muted">Séances à venir</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="d-flex flex-wrap gap-2 mt-3">
+                                    <a href="/my/notes" class="btn btn-primary btn-sm">
+                                        <i class="oi oi-fact-check"/> Mes notes
+                                    </a>
+                                    <a href="/my/emploi-du-temps" class="btn btn-outline-primary btn-sm">
+                                        <i class="oi oi-calendar"/> Mon emploi du temps
+                                    </a>
+                                    <a href="/my/supports" class="btn btn-outline-primary btn-sm">
+                                        <i class="oi oi-book"/> Supports &amp; résumés IA
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </t>
+        </xpath>
+    </template>
+
+    <!-- ==================================================== MES NOTES -->
+    <template id="portal_my_home_notes" name="Mes notes">
+        <t t-call="portal.portal_layout">
+            <div class="container o_portal_my_home">
+                <div class="d-flex align-items-center justify-content-between mb-3">
+                    <h3 class="mb-0"><i class="oi oi-fact-check text-primary"/> Mes notes</h3>
+                    <a href="/my" class="btn btn-secondary btn-sm"><i class="oi oi-arrow-left"/> Accueil</a>
+                </div>
+                <div class="row g-3 mb-4">
+                    <div class="col-md-4">
+                        <div class="p-3 bg-white border rounded-3 text-center">
+                            <div class="fs-2 fw-bold text-primary" t-out="'%.2f / 20' % moyenne"/>
+                            <div class="text-muted small">Moyenne générale pondérée par les coefficients</div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="p-3 bg-white border rounded-3 text-center">
+                            <div class="fs-2 fw-bold text-success" t-out="valides"/>
+                            <div class="text-muted small">Modules validés (note finale ≥ 10/20)</div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="p-3 bg-white border rounded-3 text-center">
+                            <div class="fs-2 fw-bold text-warning" t-out="attente"/>
+                            <div class="text-muted small">Modules en attente de note finale</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="table-responsive bg-white border rounded-3">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Module</th>
+                                <th class="text-center">Coefficient</th>
+                                <th class="text-center">Contrôle</th>
+                                <th class="text-center">Examen</th>
+                                <th class="text-center">Note finale</th>
+                                <th class="text-center">Statut</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr t-foreach="lignes" t-as="ligne">
+                                <td><strong t-out="ligne['code']"/> — <t t-out="ligne['module']"/></td>
+                                <td class="text-center" t-out="ligne['coefficient']"/>
+                                <td class="text-center" t-out="ligne['controle']"/>
+                                <td class="text-center">
+                                    <span t-if="ligne['examen'] == 'AB'" class="badge text-bg-danger">AB</span>
+                                    <t t-else="" t-out="ligne['examen']"/>
+                                </td>
+                                <td class="text-center fw-bold">
+                                    <span t-if="ligne['finale'] != '—'"
+                                          t-att-class="ligne['finale'] &gt;= 10 and 'text-success' or 'text-danger'"
+                                          t-out="'%.2f' % ligne['finale']"/>
+                                    <t t-else="">—</t>
+                                </td>
+                                <td class="text-center">
+                                    <span t-if="ligne['finale'] != '—' and ligne['finale'] &gt;= 10"
+                                          class="badge text-bg-success">Validé</span>
+                                    <span t-elif="ligne['finale'] != '—'"
+                                          class="badge text-bg-danger">Non validé</span>
+                                    <span t-else="" class="badge text-bg-warning">En attente</span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="text-muted small mt-2">
+                    Hypothèse de simulation : note finale = 40 % contrôle + 60 % examen ; module validé à
+                    partir de 10/20 ; une absence (AB) ne vaut pas zéro et bloque le calcul tant qu'elle
+                    n'est pas régularisée.
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <!-- ==================================================== EMPLOI DU TEMPS -->
+    <template id="portal_my_home_edt" name="Mon emploi du temps">
+        <t t-call="portal.portal_layout">
+            <div class="container o_portal_my_home">
+                <div class="d-flex align-items-center justify-content-between mb-3">
+                    <h3 class="mb-0"><i class="oi oi-calendar text-primary"/> Mon emploi du temps</h3>
+                    <a href="/my" class="btn btn-secondary btn-sm"><i class="oi oi-arrow-left"/> Accueil</a>
+                </div>
+
+                <h5 class="mt-3">Prochaines évaluations</h5>
+                <div class="table-responsive bg-white border rounded-3 mb-4" t-if="evaluations">
+                    <table class="table align-middle mb-0">
+                        <thead class="table-light">
+                            <tr><th>Date</th><th>Heures</th><th>Type</th><th>Session</th><th>Module</th><th>Salle</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr t-foreach="evaluations" t-as="ev">
+                                <td t-out="ev['date']"/>
+                                <td t-out="ev['heure']"/>
+                                <td><span t-att-class="'badge ' + ('text-bg-danger' if ev['type'] == 'Examen' else 'text-bg-warning')"
+                                          t-out="ev['type']"/></td>
+                                <td t-out="ev['session']"/>
+                                <td t-out="ev['module']"/>
+                                <td t-out="ev['salle']"/>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div t-else="" class="text-muted mb-4">Aucune évaluation planifiée pour votre filière.</div>
+
+                <h5 class="mt-3">Séances (semaine écoulée et 3 semaines à venir)</h5>
+                <div t-foreach="jours" t-as="jour" class="bg-white border rounded-3 mb-3 overflow-hidden">
+                    <div class="px-3 py-2 table-light border-bottom fw-bold" t-out="jour['date']"/>
+                    <table class="table table-sm align-middle mb-0">
+                        <tbody>
+                            <tr t-foreach="jour['seances']" t-as="seance">
+                                <td class="text-nowrap px-3" t-out="seance['heure']"/>
+                                <td>
+                                    <span t-att-class="'badge me-2 ' + {'cours': 'text-bg-primary', 'td': 'text-bg-info', 'tp': 'text-bg-success'}[seance['type_key']]"
+                                          t-out="seance['type']"/>
+                                    <strong t-out="seance['module']"/>
+                                </td>
+                                <td class="text-muted" t-out="seance['salle']"/>
+                                <td class="text-muted" t-out="seance['professeur']"/>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div t-if="not jours" class="text-muted">Aucune séance planifiée sur cette période.</div>
+            </div>
+        </t>
+    </template>
+
+    <!-- ==================================================== SUPPORTS & RÉSUMÉS -->
+    <template id="portal_my_home_supports" name="Supports de cours">
+        <t t-call="portal.portal_layout">
+            <div class="container o_portal_my_home">
+                <div class="d-flex align-items-center justify-content-between mb-3">
+                    <h3 class="mb-0"><i class="oi oi-book text-primary"/> Supports de cours &amp; résumés IA</h3>
+                    <a href="/my" class="btn btn-secondary btn-sm"><i class="oi oi-arrow-left"/> Accueil</a>
+                </div>
+                <div t-if="not supports" class="text-muted">Aucun support publié pour votre filière pour l'instant.</div>
+                <div class="row g-3">
+                    <div class="col-md-6" t-foreach="supports" t-as="support">
+                        <div class="bg-white border rounded-3 p-3 h-100 shadow-sm">
+                            <h5 class="mb-1" t-out="support.name"/>
+                            <div class="text-muted small mb-2">
+                                <t t-out="support.module_id.display_name"/>
+                                · publié le <t t-out="support.date_publication" t-options='{"widget": "datetime"}'/>
+                            </div>
+                            <div class="mb-1">
+                                <t t-set="resume_publie" t-value="support.resume_ids.filtered(lambda r: r.etat == 'publie')[:1]"/>
+                                <a t-if="resume_publie" class="btn btn-primary btn-sm me-2"
+                                   t-attf-href="/my/resume/#{resume_publie.id}">
+                                    <i class="oi oi-lightbulb"/> Lire le résumé IA
+                                </a>
+                                <span t-else="" class="text-muted small">Pas encore de résumé IA publié.</span>
+                            </div>
+                            <a class="btn btn-outline-secondary btn-sm"
+                               t-attf-href="/web/content/ensiasd.support/#{support.id}/fichier/#{support.fichier_nom}?download=true">
+                                <i class="oi oi-data-sheet-download"/> Télécharger le PDF
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <!-- ==================================================== LECTURE D'UN RÉSUMÉ IA -->
+    <template id="portal_my_home_resume_page" name="Résumé IA">
+        <t t-call="portal.portal_layout">
+            <div class="container o_portal_my_home">
+                <div class="d-flex align-items-center justify-content-between mb-3">
+                    <h3 class="mb-0"><i class="oi oi-lightbulb text-primary"/> <t t-out="resume.name"/></h3>
+                    <a href="/my/supports" class="btn btn-secondary btn-sm"><i class="oi oi-arrow-left"/> Supports</a>
+                </div>
+                <div class="bg-white border rounded-3 p-4 shadow-sm">
+                    <div class="text-muted small mb-3">
+                        Support : <strong t-out="resume.support_id.name"/>
+                        · <t t-out="resume.module_id.display_name"/>
+                        · généré par <t t-out="resume.modele_utilise"/>
+                        · relu et validé par <t t-out="resume.verifie_par.name"/>
+                        <t t-if="resume.nb_segments"> · document découpé en <t t-out="resume.nb_segments"/> segment(s)</t>
+                    </div>
+                    <div class="ensiasd_resume_reading">
+                        <t t-out="resume.resume"/>
+                    </div>
+                    <hr/>
+                    <div class="d-flex gap-2">
+                        <a class="btn btn-outline-secondary btn-sm"
+                           t-attf-href="/web/content/ensiasd.support/#{resume.support_id.id}/fichier/#{resume.support_id.fichier_nom}?download=true">
+                            <i class="oi oi-data-sheet-download"/> Document source (PDF)
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>
